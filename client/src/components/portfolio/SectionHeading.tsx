@@ -15,18 +15,14 @@ export function SectionHeading({
   children,
 }: SectionHeadingProps) {
   return (
-    <Reveal className="mb-10 grid gap-4 border-t border-line pt-6 md:grid-cols-12 md:gap-8 lg:mb-12">
-      <p className="eyebrow md:col-span-3">{eyebrow}</p>
-      <div className="md:col-span-9">
-        <h2 className="section-title text-balance text-frost" id={id}>
-          {title}
-        </h2>
-        {children ? (
-          <div className="mt-4 max-w-2xl text-pretty leading-relaxed text-mist">
-            {children}
-          </div>
-        ) : null}
-      </div>
+    <Reveal className="mb-10 max-w-3xl lg:mb-14">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 className="section-title mt-3 text-balance" id={id}>
+        {title}
+      </h2>
+      {children ? (
+        <div className="lede mt-4 max-w-2xl text-pretty">{children}</div>
+      ) : null}
     </Reveal>
   );
 }

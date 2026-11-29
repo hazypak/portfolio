@@ -9,12 +9,12 @@ import { useCallback, useEffect, useState } from "react";
 export type Theme = "dark" | "light";
 
 const THEME_COLORS: Record<Theme, string> = {
-  dark: "#05070b",
-  light: "#eef2f7",
+  dark: "#1a1917",
+  light: "#faf9f5",
 };
 
 function readTheme(): Theme {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 function applyTheme(theme: Theme) {

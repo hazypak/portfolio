@@ -6,6 +6,7 @@
  */
 import { Check, Copy, Mail, Send } from "lucide-react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
+import { MacWindow } from "@/components/portfolio/MacWindow";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { contactEmail, profile } from "@/data/portfolio";
 import { useCopyEmail } from "@/hooks/useCopyEmail";
@@ -180,209 +181,202 @@ function ContactTerminal({ enabled }: { enabled: boolean | null }) {
             : "bg-mist";
 
   return (
-    <div className="terminal">
-      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-        <div aria-hidden="true" className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-danger/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-patina/70" />
-        </div>
-        <p className="truncate text-[0.72rem] text-mist">
-          contact@hazqeel: ~/inbox
-        </p>
-        <p className="flex items-center gap-2 text-[0.72rem] text-frost">
+    <MacWindow
+      accessory={
+        <p className="flex items-center gap-1.5 font-mono text-[0.7rem] text-mist">
           <span
             aria-hidden="true"
-            className={`h-2 w-2 rounded-full ${dotTone}`}
+            className={`h-1.5 w-1.5 rounded-full ${dotTone}`}
           />
           {online || enabled === null ? phaseLabel[phase] : "offline"}
         </p>
+      }
+      bodyClassName="space-y-5 p-5 text-sm sm:p-6"
+      className="terminal"
+      title="hazqeel — contact — zsh"
+    >
+      <div>
+        <p className="text-mist">
+          <span className="text-glacier">$</span> echo $EMAIL
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <span className="text-frost">{email || "loading…"}</span>
+          <button
+            aria-live="polite"
+            className="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-2.5 py-1 text-[0.72rem] text-frost transition-colors hover:bg-sand"
+            onClick={copy}
+            type="button"
+          >
+            {copied ? (
+              <Check aria-hidden="true" size={13} />
+            ) : (
+              <Copy aria-hidden="true" size={13} />
+            )}
+            {copied ? "copied" : "copy"}
+          </button>
+          {email ? (
+            <a
+              className="inline-flex items-center gap-1.5 text-[0.72rem] text-mist hover:text-frost"
+              href={`mailto:${email}`}
+            >
+              <Mail aria-hidden="true" size={13} /> open mail app
+            </a>
+          ) : null}
+        </div>
       </div>
 
-      <div className="space-y-5 p-5 text-sm sm:p-6">
-        <div>
-          <p className="text-mist">
-            <span className="text-glacier">$</span> echo $EMAIL
-          </p>
-          <div className="mt-2 flex flex-wrap items-center gap-3">
-            <span className="text-frost">{email || "loading…"}</span>
+      <div>
+        <p className="text-mist">
+          <span className="text-glacier">$</span> ls inquiries/
+        </p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {prompts.map(p => (
             <button
-              aria-live="polite"
-              className="inline-flex items-center gap-1.5 rounded-md border border-glacier/40 px-2.5 py-1 text-[0.72rem] text-glacier transition-[box-shadow,border-color] hover:border-glacier hover:shadow-[0_0_14px_rgba(64,224,240,0.35)]"
-              onClick={copy}
+              className="chip font-mono transition-colors hover:bg-line-strong hover:text-frost disabled:opacity-50"
+              disabled={!online || busy}
+              key={p.id}
+              onClick={() => applyPrompt(p.text)}
               type="button"
             >
-              {copied ? (
-                <Check aria-hidden="true" size={13} />
-              ) : (
-                <Copy aria-hidden="true" size={13} />
-              )}
-              {copied ? "copied" : "copy"}
+              {p.label}
             </button>
-            {email ? (
-              <a
-                className="inline-flex items-center gap-1.5 text-[0.72rem] text-mist hover:text-frost"
-                href={`mailto:${email}`}
-              >
-                <Mail aria-hidden="true" size={13} /> open mail app
-              </a>
-            ) : null}
-          </div>
+          ))}
         </div>
+      </div>
 
-        <div>
+      {enabled === false ? (
+        <p className="text-mist">
+          <span className="text-amber">!</span> messaging is offline right now.
+          Copy the email above, or reach me on{" "}
+          <a
+            className="text-link"
+            href={profile.github}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            GitHub
+          </a>
+          .
+        </p>
+      ) : (
+        <form className="relative space-y-4" onSubmit={submit}>
           <p className="text-mist">
-            <span className="text-glacier">$</span> ls inquiries/
+            <span className="text-glacier">$</span> ./send-message
           </p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {prompts.map(p => (
-              <button
-                className="rounded-md border border-violet/30 bg-violet/5 px-2.5 py-1 text-[0.72rem] text-lilac transition-[border-color,box-shadow] hover:border-violet hover:shadow-[0_0_14px_rgba(167,139,250,0.35)] disabled:opacity-50"
-                disabled={!online || busy}
-                key={p.id}
-                onClick={() => applyPrompt(p.text)}
-                type="button"
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                className="text-[0.72rem] text-mist"
+                htmlFor="contact-name"
               >
-                {p.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {enabled === false ? (
-          <p className="text-mist">
-            <span className="text-amber">!</span> messaging is offline right
-            now. Copy the email above, or reach me on{" "}
-            <a
-              className="text-link"
-              href={profile.github}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              GitHub
-            </a>
-            .
-          </p>
-        ) : (
-          <form className="relative space-y-4" onSubmit={submit}>
-            <p className="text-mist">
-              <span className="text-glacier">$</span> ./send-message
-            </p>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label
-                  className="text-[0.72rem] text-mist"
-                  htmlFor="contact-name"
-                >
-                  name ›
-                </label>
-                <input
-                  autoComplete="name"
-                  className="term-input"
-                  maxLength={80}
-                  minLength={2}
-                  placeholder="Your name"
-                  required
-                  type="text"
-                  {...field("name")}
-                />
-                {fieldError("name")}
-              </div>
-              <div>
-                <label
-                  className="text-[0.72rem] text-mist"
-                  htmlFor="contact-email"
-                >
-                  email ›
-                </label>
-                <input
-                  autoComplete="email"
-                  className="term-input"
-                  maxLength={254}
-                  placeholder="you@company.com"
-                  required
-                  type="email"
-                  {...field("email")}
-                />
-                {fieldError("email")}
-              </div>
+                name ›
+              </label>
+              <input
+                autoComplete="name"
+                className="term-input"
+                maxLength={80}
+                minLength={2}
+                placeholder="Your name"
+                required
+                type="text"
+                {...field("name")}
+              />
+              {fieldError("name")}
             </div>
             <div>
               <label
                 className="text-[0.72rem] text-mist"
-                htmlFor="contact-message"
+                htmlFor="contact-email"
               >
-                message ›
+                email ›
               </label>
-              <textarea
-                className="term-input min-h-28 resize-y"
-                maxLength={4000}
-                minLength={20}
-                placeholder="What are you building, and where is it stuck?"
-                ref={messageRef}
-                required
-                rows={4}
-                {...field("message")}
-              />
-              {fieldError("message")}
-            </div>
-            <div aria-hidden="true" className="trap">
-              <label htmlFor="contact-company">Company</label>
               <input
-                autoComplete="off"
-                id="contact-company"
-                name="company"
-                tabIndex={-1}
-                type="text"
+                autoComplete="email"
+                className="term-input"
+                maxLength={254}
+                placeholder="you@company.com"
+                required
+                type="email"
+                {...field("email")}
               />
+              {fieldError("email")}
             </div>
-            <button
-              className="btn btn-primary"
-              disabled={!online || busy}
-              type="submit"
+          </div>
+          <div>
+            <label
+              className="text-[0.72rem] text-mist"
+              htmlFor="contact-message"
             >
-              <Send aria-hidden="true" size={15} />
-              {busy
-                ? `${phaseLabel[phase]}…`
-                : phase === "sent"
-                  ? "Send another"
-                  : "Transmit message"}
-            </button>
-          </form>
-        )}
+              message ›
+            </label>
+            <textarea
+              className="term-input min-h-28 resize-y"
+              maxLength={4000}
+              minLength={20}
+              placeholder="What are you building, and where is it stuck?"
+              ref={messageRef}
+              required
+              rows={4}
+              {...field("message")}
+            />
+            {fieldError("message")}
+          </div>
+          <div aria-hidden="true" className="trap">
+            <label htmlFor="contact-company">Company</label>
+            <input
+              autoComplete="off"
+              id="contact-company"
+              name="company"
+              tabIndex={-1}
+              type="text"
+            />
+          </div>
+          <button
+            className="btn btn-primary"
+            disabled={!online || busy}
+            type="submit"
+          >
+            <Send aria-hidden="true" size={15} />
+            {busy
+              ? `${phaseLabel[phase]}…`
+              : phase === "sent"
+                ? "Send another"
+                : "Transmit message"}
+          </button>
+        </form>
+      )}
 
-        <div
-          aria-live="polite"
-          className="min-h-6 space-y-1 border-t border-line pt-4 text-[0.78rem]"
-        >
-          {log.length === 0 ? (
-            <p className="caret text-mist">
-              {online
-                ? "awaiting input"
-                : enabled === null
-                  ? "connecting"
-                  : "standing by"}
+      <div
+        aria-live="polite"
+        className="min-h-6 space-y-1 border-t border-line pt-4 text-[0.78rem]"
+      >
+        {log.length === 0 ? (
+          <p className="caret text-mist">
+            {online
+              ? "awaiting input"
+              : enabled === null
+                ? "connecting"
+                : "standing by"}
+          </p>
+        ) : (
+          log.map((line, i) => (
+            <p
+              className={
+                line.tone === "ok"
+                  ? "text-patina"
+                  : line.tone === "err"
+                    ? "text-danger"
+                    : "text-glacier"
+              }
+              key={`${i}-${line.text}`}
+            >
+              {line.tone === "ok" ? "✓" : line.tone === "err" ? "✗" : "›"}{" "}
+              {line.text}
             </p>
-          ) : (
-            log.map((line, i) => (
-              <p
-                className={
-                  line.tone === "ok"
-                    ? "text-patina"
-                    : line.tone === "err"
-                      ? "text-danger"
-                      : "text-glacier"
-                }
-                key={`${i}-${line.text}`}
-              >
-                {line.tone === "ok" ? "✓" : line.tone === "err" ? "✗" : "›"}{" "}
-                {line.text}
-              </p>
-            ))
-          )}
-        </div>
+          ))
+        )}
       </div>
-    </div>
+    </MacWindow>
   );
 }
 
@@ -392,21 +386,16 @@ export function ContactSection() {
   return (
     <section
       aria-labelledby="contact-heading"
-      className="pt-24 sm:pt-32"
+      className="scroll-mt-20 pt-24 sm:pt-32"
       id="contact"
     >
-      <div className="grid gap-10 border-t border-line pt-6 lg:grid-cols-12 lg:gap-12">
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
         <Reveal className="lg:col-span-5">
           <p className="eyebrow">Contact</p>
-          <h2
-            className="section-title mt-4 text-balance lg:text-[clamp(1.9rem,2.8vw,2.6rem)]"
-            id="contact-heading"
-          >
-            <span className="gradient-text">
-              Need a booking flow, a website, or an AI system that just works?
-            </span>
+          <h2 className="section-title mt-3 text-balance" id="contact-heading">
+            Need a booking flow, a website, or an AI system that just works?
           </h2>
-          <p className="mt-5 max-w-md text-pretty leading-relaxed text-mist">
+          <p className="lede mt-5 max-w-md text-pretty">
             Tell me what the business does and where it's stuck. Pick a prompt
             to start, or write your own.
           </p>

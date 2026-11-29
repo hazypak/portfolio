@@ -1,6 +1,5 @@
-/** A discipline group rendered as an asymmetric bento grid of project cards. */
+/** A group of projects as a calm two-up grid of cards. */
 import { ArrowUpRight, Lock } from "lucide-react";
-import type { PointerEvent } from "react";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { SectionHeading } from "@/components/portfolio/SectionHeading";
 import type {
@@ -15,61 +14,30 @@ const spans: Record<ProjectSize, string> = {
   full: "md:col-span-12",
 };
 
-function trackPointer(event: PointerEvent<HTMLElement>) {
-  if (event.pointerType === "touch") return;
-  const card = event.currentTarget;
-  const bounds = card.getBoundingClientRect();
-  card.style.setProperty("--mx", `${event.clientX - bounds.left}px`);
-  card.style.setProperty("--my", `${event.clientY - bounds.top}px`);
-}
-
 function hostname(href: string) {
   return new URL(href).hostname.replace(/^www\./, "");
 }
 
 function ProjectCard({ project }: { project: PortfolioProject }) {
-  const isFeature = project.size !== "narrow";
-
   return (
     <article
       aria-labelledby={`${project.id}-title`}
-      className="glass neon-card flex h-full flex-col p-6 sm:p-8"
-      onPointerMove={trackPointer}
+      className="surface surface-link flex h-full flex-col p-7 sm:p-8"
     >
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <p className="font-mono text-xs text-glacier">{project.kind}</p>
-        {project.location ? (
-          <p className="font-mono text-xs text-mist">{project.location}</p>
-        ) : null}
-      </div>
-
+      <p className="eyebrow">{project.kind}</p>
       <h3
-        className={`card-title mt-5 text-balance text-frost ${isFeature ? "text-3xl sm:text-[2.35rem]" : "text-2xl sm:text-[1.75rem]"}`}
+        className="card-title mt-3 text-balance text-2xl sm:text-[1.65rem]"
         id={`${project.id}-title`}
       >
         {project.title}
       </h3>
-      <p className="mt-2 text-sm text-mist">{project.role}</p>
+      <p className="mt-1 text-sm text-mist">{project.role}</p>
       <p className="mt-5 max-w-2xl text-pretty leading-relaxed text-frost/80">
         {project.summary}
       </p>
 
-      {project.highlights?.length ? (
-        <ul className="mt-5 space-y-2 text-sm text-frost/80">
-          {project.highlights.map(item => (
-            <li className="flex gap-3" key={item}>
-              <span
-                aria-hidden="true"
-                className="mt-[0.6rem] h-px w-3 shrink-0 bg-glacier"
-              />
-              {item}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
       <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-8">
-        <ul aria-label="Scope" className="flex flex-wrap gap-2">
+        <ul aria-label="Scope" className="flex flex-wrap gap-1.5">
           {project.tags.map(tag => (
             <li className="chip" key={tag}>
               {tag}
@@ -79,21 +47,17 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
         {project.href ? (
           <a
             aria-label={`Visit ${project.title} (opens in a new tab)`}
-            className="group inline-flex items-center gap-1.5 font-mono text-xs text-frost transition-colors hover:text-glacier"
+            className="text-link inline-flex items-center gap-1 text-sm font-medium"
             href={project.href}
             rel="noopener noreferrer"
             target="_blank"
           >
             {hostname(project.href)}
-            <ArrowUpRight
-              aria-hidden="true"
-              className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              size={14}
-            />
+            <ArrowUpRight aria-hidden="true" size={14} />
           </a>
         ) : (
-          <p className="inline-flex items-center gap-1.5 font-mono text-xs text-mist">
-            <Lock aria-hidden="true" size={12} /> No public link
+          <p className="inline-flex items-center gap-1.5 text-sm text-mist">
+            <Lock aria-hidden="true" size={13} /> Private
           </p>
         )}
       </div>
@@ -111,7 +75,7 @@ export function ProjectSection({ group }: { group: ProjectGroup }) {
       id={group.anchor}
     >
       <SectionHeading
-        eyebrow={`${group.eyebrow} · ${group.projects.length}`}
+        eyebrow={group.eyebrow}
         id={headingId}
         title={group.title}
       >
@@ -121,7 +85,7 @@ export function ProjectSection({ group }: { group: ProjectGroup }) {
         {group.projects.map((project, index) => (
           <Reveal
             className={spans[project.size]}
-            delay={index * 0.06}
+            delay={index * 0.05}
             key={project.id}
           >
             <ProjectCard project={project} />

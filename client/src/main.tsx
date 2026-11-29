@@ -1,7 +1,7 @@
-import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/newsreader/opsz.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
-import "@fontsource/ibm-plex-mono/600.css";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
@@ -26,12 +26,11 @@ function reveal() {
   window.setTimeout(() => document.getElementById("boot")?.remove(), 600);
 }
 
-// fonts.ready alone can resolve before any load starts, so request the faces
-// the first screen uses explicitly.
+// fonts.ready alone can resolve before any load starts, so request the serif
+// heading face explicitly. Body text uses the platform sans on Apple devices,
+// so waiting on Inter would only slow those visitors down.
 const fontsLoaded = Promise.all([
-  document.fonts.load('800 1em "Archivo Variable"'),
-  document.fonts.load('400 1em "Archivo Variable"'),
-  document.fonts.load('400 1em "IBM Plex Mono"'),
+  document.fonts.load('400 1em "Newsreader Variable"'),
 ]).catch(() => undefined);
 
 Promise.race([

@@ -1,4 +1,4 @@
-/** Light/dark switch with a glowing knob and a synthesized switch sound. */
+/** Light/dark as a two-segment control, with a soft synthesized tick. */
 import { Moon, Sun } from "lucide-react";
 import { playThemeSwitch } from "@/lib/sfx";
 import { useTheme } from "@/lib/theme";
@@ -9,8 +9,8 @@ export function ThemeToggle() {
 
   return (
     <button
-      aria-checked={isLight}
-      aria-label="Light theme"
+      aria-checked={!isLight}
+      aria-label="Dark theme"
       className="theme-toggle"
       data-on={isLight}
       onClick={event => {
@@ -21,17 +21,17 @@ export function ThemeToggle() {
       title={isLight ? "Switch to dark theme" : "Switch to light theme"}
       type="button"
     >
-      <Moon
-        aria-hidden="true"
-        className="theme-toggle__icon theme-toggle__icon--moon"
-        size={13}
-      />
+      <span aria-hidden="true" className="theme-toggle__knob" />
       <Sun
         aria-hidden="true"
         className="theme-toggle__icon theme-toggle__icon--sun"
-        size={13}
+        size={14}
       />
-      <span aria-hidden="true" className="theme-toggle__knob" />
+      <Moon
+        aria-hidden="true"
+        className="theme-toggle__icon theme-toggle__icon--moon"
+        size={14}
+      />
     </button>
   );
 }

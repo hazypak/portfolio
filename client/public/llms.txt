@@ -4,10 +4,10 @@
 
 ## Featured work
 - Shabab Al Khor Mobility Car Wash (https://shababalkhor.vercel.app/, Khorfakkan, UAE): end-to-end appointment booking portal and custom CRM with online payments and real-time scheduling. Role: full-stack developer & solutions architect.
-- Micro Freelance Hub (https://micro-freelance-hub.vercel.app/): full-stack Next.js and Supabase marketplace for student freelancers.
+- Micro Freelance Hub (https://micro-freelance-hub.vercel.app/), live as GigBridge: full-stack Next.js and Supabase marketplace for student freelancers.
 - Chassis Decoder (https://chassis-decoder.vercel.app/): automotive VIN and chassis number decoder.
-- Pixel Planet Healers (https://pixel-planet-healers.lovable.app/): interactive environmental web game.
-- Developer Portfolio / Lab (https://hazqeel.vercel.app/): this site, including an interactive exploded view of an AI system (illustrative architecture).
+- Pixel Planet Healers (https://pixel-planet-healers.lovable.app/), live as Eco Guardian: interactive environmental web game.
+- Developer Portfolio (https://hazqeel.vercel.app/): this site, with a scroll-driven macOS window stack built in CSS 3D, a strict content security policy and a rate-limited contact API.
 
 ## Infrastructure, automation and game servers
 - Virgo Lubes (https://www.virgolubes.com/): corporate website, technical SEO, analytics, domains, DNS and hosting. Role: digital infrastructure lead & web developer.
@@ -17,7 +17,17 @@
 ## Credentials
 - Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate (Oracle Certified Foundations Associate), issued by Oracle University on 29 October 2025, valid until 29 October 2027. Credential ID 323400890OCI25AICFA. Certificate: https://hazqeel.vercel.app/certificates/oracle-oci-ai-foundations-2025.pdf
 - One Million Prompters: certificate of completion from the Dubai Future Foundation and Dubai Centre for Artificial Intelligence for the initiative training one million people in prompt engineering for AI systems. Certificate: https://hazqeel.vercel.app/certificates/one-million-prompters.pdf
+- Claude Academy (Anthropic) course badges, each verifiable at https://academy.claude.com/verify/<id>:
+  - AI Fluency: Framework and Foundations, 29 November 2026 (b14919044534f7e6ea7a526976834ab4)
+  - Claude Platform 101, 29 November 2026 (d6c4b436816398a60b9f691b966d6126)
+  - Introduction to Claude Tag, 29 November 2026 (3a49009a388d1b846d25a7042a930bfd)
+  - Claude Code 101, 15 November 2026 (9b324e4d5f72fb2bdef4688b16b890dd)
+  - Claude 101, 15 November 2026 (155b720468ca298f18b7d196d814334d)
+  - Introduction to Claude Cowork, 15 November 2026 (8d658e9f118154268898e085dfd701ac)
 - A-Level STEM: Mathematics, Physics, Chemistry. Aiming for a B.Sc. in Artificial Intelligence at MBZUAI.
+
+## Model United Nations
+- PBSMUN (Pace British School Model United Nations), November 2026: Delegate of the Republic of Croatia on the UN Security Council. Agendas: biological threats and global biosecurity; the humanitarian and economic effects of sanctions on developing countries. Wrote a position paper on both agendas, co-drafted a biosecurity resolution with Colombia and South Korea, and gave the opening statement and General Speakers' List speeches.
 
 ## Links
 - GitHub: https://github.com/hazypak

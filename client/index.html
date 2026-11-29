@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#05070b" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#faf9f5" />
+    <meta name="color-scheme" content="light dark" />
     <title>
       Muhammad Hazqeel Abdullah · Full-stack developer & AI systems builder
     </title>
@@ -51,14 +51,18 @@
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <script src="/theme-init.js"></script>
     <!--
-      Boot screen: painted with the first byte so there is never an unstyled
-      frame. main.tsx removes it once React has mounted and fonts are ready.
+      Boot veil: painted with the first byte so there is never an unstyled
+      frame. main.tsx lifts it once React has mounted and fonts are ready.
     -->
     <style>
       html,
       body {
         margin: 0;
-        background: #05070b;
+        background: #faf9f5;
+      }
+      html[data-theme="dark"],
+      html[data-theme="dark"] body {
+        background: #1a1917;
       }
       html.booting body {
         overflow: hidden;
@@ -76,93 +80,32 @@
         z-index: 200;
         display: grid;
         place-items: center;
-        background:
-          radial-gradient(
-            40rem 30rem at 50% 40%,
-            rgba(64, 224, 240, 0.08),
-            transparent 70%
-          ),
-          #05070b;
-        color: #8a97a8;
-        font:
-          13px/1.9 "IBM Plex Mono",
-          ui-monospace,
-          Consolas,
-          monospace;
+        background: inherit;
         transition:
-          opacity 0.45s ease,
-          visibility 0.45s;
+          opacity 0.4s ease,
+          visibility 0.4s;
       }
       html.ready #boot {
         opacity: 0;
         visibility: hidden;
       }
-      html[data-theme="light"],
-      html[data-theme="light"] body {
-        background: #eef2f7;
-      }
-      html[data-theme="light"] #boot {
-        background:
-          radial-gradient(
-            40rem 30rem at 50% 40%,
-            rgba(14, 116, 144, 0.08),
-            transparent 70%
-          ),
-          #eef2f7;
-        color: #4b5a6b;
-      }
-      html[data-theme="light"] #boot .ok {
-        color: #0e7490;
-      }
-      html[data-theme="light"] #boot .prompt {
-        color: #0b1220;
-      }
-      #boot .term {
-        width: min(26rem, 84vw);
-        opacity: 0;
-        animation: boot-in 0.3s ease 0.15s forwards;
-      }
-      #boot .line {
-        white-space: nowrap;
-        overflow: hidden;
-        width: 0;
-        animation: boot-type 0.5s steps(28, end) forwards;
-      }
-      #boot .line:nth-child(2) {
-        animation-delay: 0.35s;
-      }
-      #boot .line:nth-child(3) {
-        animation-delay: 0.7s;
-      }
-      #boot .ok {
-        color: #40e0f0;
-      }
-      #boot .prompt {
-        color: #e8f0f4;
-      }
       #boot .bar {
-        margin-top: 14px;
+        width: 7rem;
         height: 2px;
         overflow: hidden;
-        background: rgba(232, 240, 244, 0.08);
+        border-radius: 2px;
+        background: rgba(20, 20, 19, 0.1);
+      }
+      html[data-theme="dark"] #boot .bar {
+        background: rgba(243, 241, 234, 0.12);
       }
       #boot .bar::after {
         content: "";
         display: block;
-        height: 100%;
         width: 40%;
-        background: linear-gradient(90deg, #40e0f0, #a78bfa);
+        height: 100%;
+        background: #d97757;
         animation: boot-scan 1.1s ease-in-out infinite;
-      }
-      @keyframes boot-in {
-        to {
-          opacity: 1;
-        }
-      }
-      @keyframes boot-type {
-        to {
-          width: 100%;
-        }
       }
       @keyframes boot-scan {
         from {
@@ -173,12 +116,6 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        #boot .term,
-        #boot .line {
-          animation: none;
-          opacity: 1;
-          width: auto;
-        }
         #boot .bar::after {
           animation: none;
           width: 100%;
@@ -198,20 +135,7 @@
     </script>
   </head>
   <body>
-    <div id="boot" aria-hidden="true">
-      <div class="term">
-        <div class="line">
-          <span class="prompt">hazqeel@lab:~$</span> boot portfolio
-        </div>
-        <div class="line">
-          › loading interface ........ <span class="ok">ok</span>
-        </div>
-        <div class="line">
-          › linking neural modules ... <span class="ok">ok</span>
-        </div>
-        <div class="bar"></div>
-      </div>
-    </div>
+    <div id="boot" aria-hidden="true"><div class="bar"></div></div>
     <div id="root"></div>
     <noscript>
       <style>
@@ -222,18 +146,14 @@
           opacity: 1;
         }
       </style>
-      <main
-        style="color: #e8f0f4; padding: 48px; font-family: Arial, sans-serif"
-      >
+      <main style="padding: 48px; font-family: Georgia, serif">
         <h1>Muhammad Hazqeel Abdullah</h1>
         <p>
           Full-stack developer &amp; AI systems builder in the United Arab
           Emirates. I build booking portals, CRMs and web infrastructure,
           including Shabab Al Khor Mobility Car Wash and Virgo Lubes.
         </p>
-        <p>
-          <a href="https://github.com/hazypak" style="color: #40e0f0">GitHub</a>
-        </p>
+        <p><a href="https://github.com/hazypak">GitHub</a></p>
       </main>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

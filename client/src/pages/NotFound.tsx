@@ -3,7 +3,7 @@ import { Link } from "wouter";
 
 export default function NotFound() {
   return (
-    <main className="page-atmosphere grid min-h-screen place-items-center px-5 text-frost sm:px-8">
+    <main className="grid min-h-screen place-items-center px-5 text-frost sm:px-8">
       <section aria-labelledby="not-found-title" className="w-full max-w-2xl">
         <p className="eyebrow">404 · Page not found</p>
         <h1 className="section-title mt-4 text-balance" id="not-found-title">

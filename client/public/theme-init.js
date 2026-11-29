@@ -1,9 +1,18 @@
-// Runs before first paint (external file: the CSP forbids inline scripts) so
-// a saved light theme never flashes dark. Default is dark, the site's brand.
 (function () {
-  var theme = "dark";
+  var theme = null;
   try {
-    if (localStorage.getItem("theme") === "light") theme = "light";
+    var saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") theme = saved;
   } catch (e) {}
+  if (!theme) {
+    theme =
+      window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+  }
   document.documentElement.setAttribute("data-theme", theme);
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta)
+    meta.setAttribute("content", theme === "dark" ? "#1a1917" : "#faf9f5");
 })();
