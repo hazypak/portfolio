@@ -3,14 +3,15 @@
   /* ---------- Hero texture: a faint dot grid fading out from the top right */
   .hero-grid {
     background-image: radial-gradient(
-      var(--color-line-strong) 1px,
-      transparent 1.3px
+      var(--color-line-strong) 1.2px,
+      transparent 1.5px
     );
     background-size: 22px 22px;
     mask-image: radial-gradient(
-      ellipse 70% 60% at 75% 15%,
+      ellipse 110% 95% at 92% 0%,
       #000 0%,
-      transparent 75%
+      #000 32%,
+      transparent 78%
     );
   }
 
@@ -27,7 +28,7 @@
     border: 1px solid var(--color-line);
     border-radius: 999px;
     background: color-mix(in srgb, var(--color-basalt) 70%, transparent);
-    padding: 0.35rem 0.9rem 0.35rem 0.7rem;
+    padding: 0.35rem 0.9rem;
     font-size: 0.8125rem;
     font-weight: 500;
     color: var(--color-mist);
@@ -85,7 +86,7 @@
     --bit-leg: #23293a;
     --bit-bulb: #7fe0ff;
     position: relative;
-    width: 7rem;
+    width: 7rem; /* 16 cells of 7px: whole pixels keep the art crisp */
   }
 
   [data-theme="dark"] .bit {
@@ -124,6 +125,7 @@
   }
   .bit-eye {
     fill: var(--bit-eye);
+    transition: transform 160ms var(--ease-out-quint);
   }
   .bit-leg {
     fill: var(--bit-leg);
@@ -170,7 +172,7 @@
       transform: translateY(0);
     }
     50% {
-      transform: translateY(0.5px);
+      transform: translateY(0.4286px);
     }
   }
 

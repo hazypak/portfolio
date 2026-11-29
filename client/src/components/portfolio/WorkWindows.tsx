@@ -216,7 +216,6 @@ export default function WorkWindows() {
       >
         <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
           <p className="pill">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-violet" />
             Selected work · {n} live sites
           </p>
           <h2 className="section-title mt-3" id="work-heading">

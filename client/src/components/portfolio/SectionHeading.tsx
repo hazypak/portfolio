@@ -17,7 +17,6 @@ export function SectionHeading({
   return (
     <Reveal className="mb-10 max-w-3xl lg:mb-14">
       <p className="pill">
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-violet" />
         {eyebrow}
       </p>
       <h2 className="section-title mt-5 text-balance" id={id}>

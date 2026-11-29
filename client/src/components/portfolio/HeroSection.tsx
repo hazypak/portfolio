@@ -53,7 +53,6 @@ export function HeroSection() {
 
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <motion.p className="pill" {...enter(0)}>
-          <span aria-hidden="true" className="status-dot" />
           <span>
             {profile.role}
             <span className="hidden sm:inline"> · {profile.location}</span>
