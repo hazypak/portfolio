@@ -23,7 +23,7 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`site-header fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${scrolled ? "border-line" : "border-transparent"}`}
+      className={`site-header fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${scrolled ? "border-line" : "site-header--top border-transparent"}`}
     >
       <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between gap-3 px-5 sm:px-8">
         <a

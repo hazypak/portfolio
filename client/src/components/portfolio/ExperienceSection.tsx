@@ -15,7 +15,7 @@ export function ExperienceSection() {
         id="experience-heading"
         title="Who I build for"
       >
-        The businesses and communities that run on systems I designed and still
+        The businesses that run on systems I designed and still
         maintain.
       </SectionHeading>
 

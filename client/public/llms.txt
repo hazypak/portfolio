@@ -1,6 +1,6 @@
 # Muhammad Hazqeel Abdullah
 
-> Full-stack developer and AI systems builder in the United Arab Emirates. Builds booking portals, CRMs, web infrastructure and AI systems for businesses, plus products and game server systems.
+> Full-stack developer and AI systems builder in the United Arab Emirates. Builds booking portals, CRMs, web infrastructure and AI systems for businesses, plus products and automation.
 
 ## Featured work
 - Shabab Al Khor Mobility Car Wash (https://shababalkhor.vercel.app/, Khorfakkan, UAE): end-to-end appointment booking portal and custom CRM with online payments and real-time scheduling. Role: full-stack developer & solutions architect.
@@ -9,9 +9,8 @@
 - Pixel Planet Healers (https://pixel-planet-healers.lovable.app/), live as Eco Guardian: interactive environmental web game.
 - Developer Portfolio (https://hazqeel.vercel.app/): this site, with a scroll-driven macOS window stack built in CSS 3D, a strict content security policy and a rate-limited contact API.
 
-## Infrastructure, automation and game servers
+## Infrastructure and automation
 - Virgo Lubes (https://www.virgolubes.com/): corporate website, technical SEO, analytics, domains, DNS and hosting. Role: digital infrastructure lead & web developer.
-- Minecraft (Java, Spigot/Paper plugins, Nodes SMP network) and Roblox (Lua) development.
 - Local multi-agent workflows with Ollama; scheduled content and order-processing pipelines.
 
 ## Credentials

@@ -9,8 +9,8 @@ import { useCallback, useEffect, useState } from "react";
 export type Theme = "dark" | "light";
 
 const THEME_COLORS: Record<Theme, string> = {
-  dark: "#1a1917",
-  light: "#faf9f5",
+  dark: "#111114",
+  light: "#f5f5f7",
 };
 
 function readTheme(): Theme {

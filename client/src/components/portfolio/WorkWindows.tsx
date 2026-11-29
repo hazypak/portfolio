@@ -10,6 +10,7 @@ import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MacWindow } from "@/components/portfolio/MacWindow";
+import { SkeletonImg } from "@/components/portfolio/SkeletonImg";
 import { liveProjects } from "@/data/portfolio";
 
 /** Share of the scroll spent fanning the stack out. */
@@ -214,8 +215,11 @@ export default function WorkWindows() {
         className={`${reduceMotion ? "" : "sticky top-0"} flex h-[100svh] min-h-[620px] flex-col overflow-hidden pb-6 pt-20`}
       >
         <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-          <p className="eyebrow">Selected work · {n} live sites</p>
-          <h2 className="section-title mt-2" id="work-heading">
+          <p className="pill">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-violet" />
+            Selected work · {n} live sites
+          </p>
+          <h2 className="section-title mt-3" id="work-heading">
             Shipped and live
           </h2>
         </div>
@@ -242,7 +246,7 @@ export default function WorkWindows() {
               target="_blank"
             >
               <MacWindow title={p.href ? hostname(p.href) : p.title}>
-                <img
+                <SkeletonImg
                   alt=""
                   decoding="async"
                   height={750}

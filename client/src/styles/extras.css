@@ -1,0 +1,193 @@
+/* Hero texture, grey loading skeletons and Bit, the pixel mascot. */
+@layer components {
+  /* ---------- Hero texture: a faint dot grid fading out from the top right */
+  .hero-grid {
+    background-image: radial-gradient(
+      var(--color-line-strong) 1px,
+      transparent 1.3px
+    );
+    background-size: 22px 22px;
+    mask-image: radial-gradient(
+      ellipse 70% 60% at 75% 15%,
+      #000 0%,
+      transparent 75%
+    );
+  }
+
+  .hero-glow {
+    background:
+      radial-gradient(42rem 26rem at 82% 0%, rgb(47 134 255 / 0.14), transparent 70%),
+      radial-gradient(30rem 20rem at 8% 30%, rgb(120 132 160 / 0.1), transparent 70%);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-basalt) 70%, transparent);
+    padding: 0.35rem 0.9rem 0.35rem 0.7rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-mist);
+    box-shadow: 0 1px 2px rgb(16 18 27 / 0.04);
+  }
+
+  .stat-value {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-size: clamp(2rem, 3.4vw, 2.6rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-frost);
+  }
+
+  .accent-text {
+    color: var(--color-glacier);
+  }
+
+  /* ---------- Skeletons: grey placeholders with a soft sweep while loading */
+  .skel {
+    background-color: var(--color-sand);
+    background-image: linear-gradient(
+      100deg,
+      transparent 25%,
+      color-mix(in srgb, var(--color-basalt) 60%, transparent) 50%,
+      transparent 75%
+    );
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
+    animation: skel-sweep 1.4s linear infinite;
+  }
+
+  .skel[data-loaded] {
+    background: none;
+    animation: none;
+  }
+
+  @keyframes skel-sweep {
+    from {
+      background-position: 150% 0;
+    }
+    to {
+      background-position: -50% 0;
+    }
+  }
+
+  /* ---------- Bit, the pixel mascot */
+  .bit {
+    --bit-body: #2f86ff;
+    --bit-light: #8cc0ff;
+    --bit-shade: #1a63d4;
+    --bit-visor: #0d1424;
+    --bit-eye: #e6f2ff;
+    --bit-leg: #23293a;
+    --bit-bulb: #7fe0ff;
+    position: relative;
+    width: 7rem;
+  }
+
+  [data-theme="dark"] .bit {
+    --bit-leg: #4a5368;
+  }
+
+  .bit-button {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 1rem;
+    background: none;
+    padding: 0;
+    touch-action: manipulation;
+  }
+
+  .bit-sprite {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 6px 8px rgb(16 18 27 / 0.18));
+  }
+
+  .bit-body {
+    fill: var(--bit-body);
+  }
+  .bit-light {
+    fill: var(--bit-light);
+  }
+  .bit-shade {
+    fill: var(--bit-shade);
+  }
+  .bit-visor {
+    fill: var(--bit-visor);
+  }
+  .bit-eye {
+    fill: var(--bit-eye);
+  }
+  .bit-leg {
+    fill: var(--bit-leg);
+  }
+  .bit-bulb {
+    fill: var(--bit-bulb);
+  }
+
+  .bit-bubble-slot {
+    position: absolute;
+    right: calc(100% - 0.5rem);
+    bottom: 62%;
+    width: max-content;
+    max-width: min(15rem, 60vw);
+    pointer-events: none;
+  }
+
+  .bit-bubble {
+    position: relative;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem 1rem 0.25rem 1rem;
+    background: var(--color-basalt);
+    padding: 0.55rem 0.85rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--color-frost);
+    box-shadow: 0 10px 28px -14px rgb(16 18 27 / 0.35);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bit-bob {
+      animation: bit-bob 2.4s steps(1, end) infinite;
+    }
+    .bit-bulb {
+      animation: bit-glow 2.4s ease-in-out infinite;
+    }
+    .bit-sprite[data-hopping] {
+      animation: bit-hop 460ms var(--ease-out-quint);
+    }
+  }
+
+  @keyframes bit-bob {
+    0% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(0.5px);
+    }
+  }
+
+  @keyframes bit-glow {
+    50% {
+      fill: var(--bit-eye);
+    }
+  }
+
+  @keyframes bit-hop {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-22%);
+    }
+  }
+}
+

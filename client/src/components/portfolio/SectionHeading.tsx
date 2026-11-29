@@ -16,8 +16,11 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <Reveal className="mb-10 max-w-3xl lg:mb-14">
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 className="section-title mt-3 text-balance" id={id}>
+      <p className="pill">
+        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-violet" />
+        {eyebrow}
+      </p>
+      <h2 className="section-title mt-5 text-balance" id={id}>
         {title}
       </h2>
       {children ? (

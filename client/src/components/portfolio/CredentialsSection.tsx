@@ -12,6 +12,7 @@ import {
   Maximize2,
 } from "lucide-react";
 import { useState } from "react";
+import { SkeletonImg } from "@/components/portfolio/SkeletonImg";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { SectionHeading } from "@/components/portfolio/SectionHeading";
 import {
@@ -92,7 +93,7 @@ function CertImage({ cert, sizes }: { cert: Certificate; sizes: string }) {
       rel="noopener noreferrer"
       target="_blank"
     >
-      <img
+      <SkeletonImg
         alt={altText(cert)}
         decoding="async"
         height={cert.imageHeight}

@@ -156,9 +156,9 @@ export const groups: readonly ProjectGroup[] = [
     id: "more-systems",
     anchor: "systems",
     eyebrow: "More systems",
-    title: "Infrastructure, automation and game servers",
+    title: "Infrastructure and automation",
     description:
-      "This site, the background pipelines I run, and the multiplayer servers I architect and maintain.",
+      "This site, and the background pipelines and AI agents I run.",
     projects: [
       {
         id: "developer-lab",
@@ -169,17 +169,7 @@ export const groups: readonly ProjectGroup[] = [
           "A strict content security policy, self-hosted fonts, a rate-limited contact API with server-side validation, and a scroll-driven window stack built with CSS 3D and no animation library.",
         tags: ["React", "CSS 3D", "Vercel Functions", "CSP"],
         href: "https://hazqeel.vercel.app/",
-        size: "wide",
-      },
-      {
-        id: "minecraft-roblox",
-        title: "Minecraft & Roblox development",
-        kind: "Game servers & scripting",
-        role: "Server architect & plugin developer",
-        summary:
-          "Java server architecture for the Nodes SMP network with custom Spigot and Paper plugins, plus gameplay scripting in Lua for Roblox.",
-        tags: ["Java", "Spigot / Paper", "Lua", "Roblox"],
-        size: "narrow",
+        size: "full",
       },
       {
         id: "agent-networks",
@@ -217,12 +207,6 @@ export const engagements: readonly Engagement[] = [
     org: "Virgo Lubes",
     scope:
       "Corporate website, technical SEO, analytics, domains, DNS and hosting.",
-  },
-  {
-    role: "Server architect & plugin developer",
-    org: "Nodes SMP",
-    scope:
-      "Java multiplayer infrastructure, Spigot/Paper plugins and community bots.",
   },
 ];
 

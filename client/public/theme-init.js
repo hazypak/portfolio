@@ -14,5 +14,5 @@
   document.documentElement.setAttribute("data-theme", theme);
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta)
-    meta.setAttribute("content", theme === "dark" ? "#1a1917" : "#faf9f5");
+    meta.setAttribute("content", theme === "dark" ? "#111114" : "#f5f5f7");
 })();

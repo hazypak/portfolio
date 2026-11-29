@@ -1,4 +1,4 @@
-/** The Neural Anchor mark, drawn in the text colour with a clay inner arch. */
+/** The Neural Anchor mark, drawn in the text colour with a blue inner arch. */
 interface BrandMarkProps {
   className?: string;
   title?: string;

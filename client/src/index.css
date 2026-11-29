@@ -1,27 +1,28 @@
 /*
- * Warm paper and ink, in the spirit of Claude and macOS: ivory pages, white
- * surfaces, near-black text and one clay accent used sparingly. A serif with
- * optical sizing carries headings; the platform sans (San Francisco on Apple
- * devices, Inter elsewhere) carries everything else.
+ * Cool graphite and paper, in the spirit of macOS: soft grey pages, white
+ * surfaces, near-black text and one blue accent. A serif with optical sizing
+ * carries headings; the platform sans (San Francisco on Apple devices, Inter
+ * elsewhere) carries everything else.
  *
  * Token names are historical: ink = page, basalt = surface, sand = quiet fill,
- * frost = text, mist = secondary text, glacier = accent (text-safe clay),
- * violet = decorative clay, patina = status green.
+ * frost = text, mist = secondary text, glacier = accent (text-safe blue),
+ * violet = decorative blue, patina = status green.
  */
 @import "tailwindcss";
+@import "./styles/extras.css";
 
 @theme {
-  --color-ink: #faf9f5;
+  --color-ink: #f5f5f7;
   --color-basalt: #ffffff;
-  --color-sand: #f1efe7;
-  --color-frost: #141413;
-  --color-mist: #5e5d59;
-  --color-glacier: #b4532f;
-  --color-violet: #d97757;
-  --color-patina: #3f7a4f;
-  --color-line: rgb(20 20 19 / 0.09);
-  --color-line-strong: rgb(20 20 19 / 0.16);
-  --color-danger: #b42318;
+  --color-sand: #e9e9ee;
+  --color-frost: #1d1d1f;
+  --color-mist: #636369;
+  --color-glacier: #0a66d8;
+  --color-violet: #2f86ff;
+  --color-patina: #1f8a4c;
+  --color-line: rgb(29 29 31 / 0.09);
+  --color-line-strong: rgb(29 29 31 / 0.17);
+  --color-danger: #c4291c;
   --color-amber: #a15c07;
 
   --font-sans:
@@ -36,16 +37,16 @@
 }
 
 :root[data-theme="dark"] {
-  --color-ink: #1a1917;
-  --color-basalt: #242320;
-  --color-sand: #2c2b28;
-  --color-frost: #f3f1ea;
-  --color-mist: #a8a59c;
-  --color-glacier: #e8916f;
-  --color-violet: #d97757;
-  --color-patina: #7fbf8e;
-  --color-line: rgb(243 241 234 / 0.09);
-  --color-line-strong: rgb(243 241 234 / 0.17);
+  --color-ink: #111114;
+  --color-basalt: #1c1c20;
+  --color-sand: #28282d;
+  --color-frost: #f5f5f7;
+  --color-mist: #a1a1a8;
+  --color-glacier: #5aa9ff;
+  --color-violet: #2f86ff;
+  --color-patina: #5fd08a;
+  --color-line: rgb(245 245 247 / 0.09);
+  --color-line-strong: rgb(245 245 247 / 0.17);
   --color-danger: #f0877c;
   --color-amber: #e9b45f;
   color-scheme: dark;
@@ -78,7 +79,7 @@
   }
 
   ::selection {
-    background: rgb(217 119 87 / 0.28);
+    background: rgb(47 134 255 / 0.24);
     color: var(--color-frost);
   }
 
@@ -140,8 +141,8 @@
     border-radius: 1.5rem;
     background: var(--color-basalt);
     box-shadow:
-      0 1px 2px rgb(20 20 19 / 0.04),
-      0 12px 32px -18px rgb(20 20 19 / 0.18);
+      0 1px 2px rgb(16 18 27 / 0.04),
+      0 12px 32px -18px rgb(16 18 27 / 0.18);
   }
 
   [data-theme="dark"] .surface {
@@ -160,8 +161,8 @@
       transform: translateY(-2px);
       border-color: var(--color-line-strong);
       box-shadow:
-        0 1px 2px rgb(20 20 19 / 0.05),
-        0 22px 44px -22px rgb(20 20 19 / 0.28);
+        0 1px 2px rgb(16 18 27 / 0.05),
+        0 22px 44px -22px rgb(16 18 27 / 0.28);
     }
   }
 
@@ -169,6 +170,12 @@
   .site-header {
     background: color-mix(in srgb, var(--color-ink) 78%, transparent);
     backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  /* At the very top the header sits on the hero itself, with no glass. */
+  .site-header.site-header--top {
+    background: transparent;
+    backdrop-filter: none;
   }
 
   @media (prefers-reduced-transparency: reduce) {
@@ -267,9 +274,9 @@
     border-radius: 0.8rem;
     background: var(--color-basalt);
     box-shadow:
-      0 0 0 1px rgb(20 20 19 / 0.1),
-      0 2px 6px rgb(20 20 19 / 0.06),
-      0 30px 60px -24px rgb(20 20 19 / 0.32);
+      0 0 0 1px rgb(16 18 27 / 0.1),
+      0 2px 6px rgb(16 18 27 / 0.06),
+      0 30px 60px -24px rgb(16 18 27 / 0.32);
   }
 
   [data-theme="dark"] .mac-window {
@@ -372,8 +379,8 @@
     border-radius: 999px;
     background: var(--color-basalt);
     box-shadow:
-      0 1px 2px rgb(20 20 19 / 0.12),
-      0 2px 6px rgb(20 20 19 / 0.08);
+      0 1px 2px rgb(16 18 27 / 0.12),
+      0 2px 6px rgb(16 18 27 / 0.08);
     transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
   }
 
@@ -501,7 +508,7 @@
     color: var(--color-frost);
     box-shadow:
       0 0 0 1px var(--color-line),
-      0 1px 3px rgb(20 20 19 / 0.08);
+      0 1px 3px rgb(16 18 27 / 0.08);
   }
 }
 
