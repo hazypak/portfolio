@@ -61,9 +61,12 @@ export function useContactForm() {
       });
       const result = (await res.json().catch(() => ({}))) as {
         error?: string;
+        /** No more emails today: the visitor's mail app takes over. */
+        full?: boolean;
         fieldErrors?: Partial<Record<Field, string>>;
       };
       if (!res.ok) {
+        if (result.full) setEnabled(false);
         const fieldErrors = result.fieldErrors ?? {};
         setErrors(fieldErrors);
         const first = Object.keys(fieldErrors)[0];

@@ -143,6 +143,8 @@ describe("abuse limits", () => {
     // The contact form has its own slots, so it still works.
     expect((await from("198.51.100.2", message(0))).status).toBe(200);
     for (let i = 0; i < 600; i++) await from(`10.2.${i >> 8}.${i & 255}`, message(i));
+    const late = await from("198.51.100.9", message(999));
+    if (late.status !== 200) expect((await late.json()).full).toBe(true);
     expect(mail.sent()).toBeLessThanOrEqual(DAILY.card.slots + DAILY.message.slots);
     mail.done();
   });

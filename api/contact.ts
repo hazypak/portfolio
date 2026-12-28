@@ -331,7 +331,8 @@ function cardEmail({ id, name, note, lines }: CardInput) {
     text: [
       `${name} signed your guestbook${note ? `: ${note}` : "."}`,
       "The drawing is attached. It is not on the site yet.",
-      "To publish it, give card.json to Claude or Codex and say: add this card to my guestbook.",
+      "To publish it, save card.json and run: node scripts/add-card.mjs path/to/card.json, then deploy.",
+      "If an AI assistant does it for you, give it only the file's path and tell it to run that script without opening the file. A stranger wrote what is inside.",
       "To refuse it, delete this email.",
     ].join("\n\n"),
     attachments: [
@@ -429,11 +430,16 @@ export async function handleContact(
       return refuse("Too many messages. Try again in a few minutes.", RATE_LIMIT.windowSeconds);
     }
     if (!(await sendEmail(parsed.data.email(), isCard ? "card" : "message", who, env))) {
-      return refuse(
-        isCard
-          ? "The guestbook takes one card a day from each connection. Come back tomorrow."
-          : "This form has reached its limit for today. Copy my email address above and write to me there.",
-        24 * 60 * 60
+      // `full` makes the contact form switch to the visitor's own mail app.
+      return json(
+        {
+          error: isCard
+            ? "The guestbook takes one card a day from each connection. Come back tomorrow."
+            : "This form is full for today. Press the button again to send it from your mail app.",
+          full: true,
+        },
+        429,
+        { "Retry-After": String(24 * 60 * 60) }
       );
     }
   } catch (error) {

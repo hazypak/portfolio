@@ -1,20 +1,33 @@
 /**
- * Publishes a guestbook card that came by email.
- *   node scripts/add-card.mjs path/to/card.json
- * Look at drawing.png first. The next deploy shows the card.
+ * Publishes a guestbook card: node scripts/add-card.mjs path/to/card.json
+ * A stranger wrote the card, so it has to pass the server's own checks again,
+ * only the known fields are kept, and nothing from it is printed.
  */
-import { readFile, writeFile } from "node:fs/promises";
+import { readFileSync, statSync, writeFileSync } from "node:fs";
+import { cardSchema } from "../api/contact.ts";
 
-const book = new URL("../client/src/data/guestbook.json", import.meta.url);
+const wall = new URL("../client/src/data/guestbook.json", import.meta.url);
+
+function stop(reason) {
+  console.error(reason);
+  process.exit(1);
+}
+
 const file = process.argv[2];
-if (!file) throw new Error("Give the path of a card.json file.");
+if (!file) stop("Usage: node scripts/add-card.mjs path/to/card.json");
+if (statSync(file).size > 24 * 1024) stop("Not added: the file is too big to be a card.");
 
-const { id, name, note = "", lines } = JSON.parse(await readFile(file, "utf8"));
-if (typeof id !== "string" || typeof name !== "string" || !Array.isArray(lines))
-  throw new Error("That file is not a guestbook card.");
+let input;
+try {
+  input = JSON.parse(readFileSync(file, "utf8"));
+} catch {
+  stop("Not added: the file isn't a card.");
+}
+const parsed = cardSchema.safeParse(input);
+if (!parsed.success) stop("Not added: the card doesn't pass the checks.");
 
-const cards = JSON.parse(await readFile(book, "utf8"));
-if (cards.some(card => card.id === id)) throw new Error("That card is already published.");
-cards.unshift({ id, name, note, lines });
-await writeFile(book, `${JSON.stringify(cards)}\n`);
-console.log(`Added the card from ${name}. Run the tests, then commit and push.`);
+const { id, name, note, lines } = parsed.data;
+const cards = JSON.parse(readFileSync(wall, "utf8"));
+if (cards.some(card => card.id === id)) stop("Not added: this card is already on the wall.");
+writeFileSync(wall, `${JSON.stringify([{ id, name, note, lines }, ...cards])}\n`);
+console.log(`Added card ${id}. The wall now has ${cards.length + 1}. Build and deploy to publish it.`);
