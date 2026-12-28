@@ -216,7 +216,14 @@ li {
   background: var(--fill);
 }
 
+.btn--small::after {
+  content: "";
+  position: absolute;
+  inset: -7px 0;
+}
+
 .btn--small {
+  position: relative;
   min-height: 2rem;
   padding: 0 0.95rem;
   font-size: 0.875rem;
@@ -287,6 +294,17 @@ li {
 
 .skel[data-loaded] img {
   opacity: 1;
+}
+
+/* No script to say when a picture has loaded, so show it as it comes. */
+@media (scripting: none) {
+  .skel {
+    animation: none;
+  }
+
+  .skel img {
+    opacity: 1;
+  }
 }
 
 @keyframes skel-sweep {

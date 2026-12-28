@@ -191,6 +191,10 @@ export function Desktop() {
                       event.preventDefault();
                       raise(id);
                     }}
+                    onFocus={event => {
+                      // Keyboard focus must not land on a window behind another.
+                      if (event.target.matches(":focus-visible")) raise(id);
+                    }}
                     rel="noopener noreferrer"
                     target="_blank"
                   >

@@ -3,19 +3,19 @@
 > Full-stack developer and AI systems builder in the United Arab Emirates. Builds booking portals, CRMs, web infrastructure and AI systems for businesses, plus products and automation.
 
 ## Featured work
-- Shabab Al Khor Mobility Car Wash (https://shababalkhor.vercel.app/, Khorfakkan, UAE): end-to-end appointment booking portal and custom CRM with online payments and real-time scheduling. Role: full-stack developer & solutions architect.
-- Micro Freelance Hub (https://micro-freelance-hub.vercel.app/), live as GigBridge: full-stack Next.js and Supabase marketplace for student freelancers.
-- Chassis Decoder (https://chassis-decoder.vercel.app/): automotive VIN and chassis number decoder.
-- Pixel Planet Healers (https://pixel-planet-healers.lovable.app/), live as Eco Guardian: interactive environmental web game.
-- This portfolio (https://hazqeel.vercel.app/): a working Mac-style desktop built with React, CSS and SVG, pre-rendered to static HTML, with a strict content security policy and a rate-limited contact API.
+- [Shabab Al Khor Mobility Car Wash](https://shababalkhor.vercel.app/) (Khorfakkan, UAE): end-to-end appointment booking portal and custom CRM with online payments and real-time scheduling. Role: full-stack developer & solutions architect.
+- [Micro Freelance Hub](https://micro-freelance-hub.vercel.app/), live as GigBridge: full-stack Next.js and Supabase marketplace for student freelancers.
+- [Chassis Decoder](https://chassis-decoder.vercel.app/): automotive VIN and chassis number decoder.
+- [Pixel Planet Healers](https://pixel-planet-healers.lovable.app/), live as Eco Guardian: interactive environmental web game.
+- [This portfolio](https://hazqeel.vercel.app/): a working Mac-style desktop built with React, CSS and SVG, pre-rendered to static HTML, with a strict content security policy and a rate-limited contact API.
 
 ## Infrastructure and automation
-- Virgo Lubes (https://www.virgolubes.com/): corporate website, technical SEO, analytics, domains, DNS and hosting. Role: digital infrastructure lead & web developer.
+- [Virgo Lubes](https://www.virgolubes.com/): corporate website, technical SEO, analytics, domains, DNS and hosting. Role: digital infrastructure lead & web developer.
 - Local multi-agent workflows with Ollama; scheduled content and order-processing pipelines.
 
 ## Credentials
-- Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate (Oracle Certified Foundations Associate), issued by Oracle University on 29 October 2025, valid until 29 October 2027. Credential ID 323400890OCI25AICFA. Certificate: https://hazqeel.vercel.app/certificates/oracle-oci-ai-foundations-2025.pdf
-- One Million Prompters: certificate of completion from the Dubai Future Foundation and Dubai Centre for Artificial Intelligence for the initiative training one million people in prompt engineering for AI systems. Certificate: https://hazqeel.vercel.app/certificates/one-million-prompters.pdf
+- Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate (Oracle Certified Foundations Associate), issued by Oracle University on 29 October 2025, valid until 29 October 2027. Credential ID 323400890OCI25AICFA. [Certificate PDF](https://hazqeel.vercel.app/certificates/oracle-oci-ai-foundations-2025.pdf)
+- One Million Prompters: certificate of completion from the Dubai Future Foundation and Dubai Centre for Artificial Intelligence for the initiative training one million people in prompt engineering for AI systems. [Certificate PDF](https://hazqeel.vercel.app/certificates/one-million-prompters.pdf)
 - Claude Academy (Anthropic) course badges, each verifiable at https://academy.claude.com/verify/<id>:
   - AI Fluency: Framework and Foundations, 29 November 2026 (b14919044534f7e6ea7a526976834ab4)
   - Claude Platform 101, 29 November 2026 (d6c4b436816398a60b9f691b966d6126)
@@ -29,4 +29,4 @@
 - PBSMUN (Pace British School Model United Nations), November 2026: Delegate of the Republic of Croatia on the UN Security Council. Agendas: biological threats and global biosecurity; the humanitarian and economic effects of sanctions on developing countries. Wrote a position paper on both agendas, co-drafted a biosecurity resolution with Colombia and South Korea, and gave the opening statement and General Speakers' List speeches.
 
 ## Links
-- GitHub: https://github.com/hazypak
+- [GitHub](https://github.com/hazypak)

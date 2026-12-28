@@ -90,21 +90,18 @@ function Site({ project }: { project: PortfolioProject }) {
 export function Work() {
   const listRef = useRef<HTMLOListElement>(null);
 
-  /** Tabbing into a window that others cover scrolls back to where it is on top. */
+  /** Tabbing into a window scrolls to where it is pinned and nothing covers it. */
   function uncover(event: React.FocusEvent<HTMLLIElement>, index: number) {
     const list = listRef.current;
     const item = event.currentTarget;
-    const next = item.nextElementSibling;
-    if (!list || !next || !event.target.matches(":focus-visible")) return;
+    if (!list || !event.target.matches(":focus-visible")) return;
     if (getComputedStyle(item).position !== "sticky") return;
-    if (next.getBoundingClientRect().top > event.target.getBoundingClientRect().bottom)
-      return;
     const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
     const top = list.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({
-      top: top + index * (item.offsetHeight + gap) - parseFloat(getComputedStyle(item).top),
-      behavior: "instant",
-    });
+    const target =
+      top + index * (item.offsetHeight + gap) - parseFloat(getComputedStyle(item).top);
+    // After the browser's own scroll to the focused element, which this replaces.
+    requestAnimationFrame(() => window.scrollTo({ top: target, behavior: "instant" }));
   }
 
   return (

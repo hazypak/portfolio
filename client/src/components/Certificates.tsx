@@ -90,7 +90,7 @@ function Details({ cert }: { cert: Certificate }) {
           </a>
         ) : null}
         <a
-          aria-label={`Download ${cert.title} as a PDF`}
+          aria-label={`Download PDF: ${cert.title}`}
           className={`btn ${cert.verifyUrl ? "btn--plain" : "btn--primary"}`}
           download={cert.downloadName}
           href={cert.pdf}
