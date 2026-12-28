@@ -1,0 +1,159 @@
+.clients li {
+  display: grid;
+  gap: 0.35rem 2rem;
+  border-top: 1px solid var(--line-strong);
+  padding-block: 1.6rem;
+}
+
+.clients li:last-child {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.clients p {
+  color: var(--muted);
+}
+
+.clients .clients__role {
+  color: var(--text);
+  font-weight: 540;
+}
+
+.clients__role span {
+  display: block;
+  font-weight: 440;
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .clients li {
+    grid-template-columns: 5fr 4fr 5fr;
+    align-items: baseline;
+  }
+}
+
+/* ---------- PBSMUN */
+.mun {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 5.5rem);
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.mun__intro h3 {
+  margin-top: 1.75rem;
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  line-height: 1.1;
+}
+
+.mun__intro p {
+  margin-top: 0.8rem;
+  color: var(--muted);
+}
+
+/* A delegate's name card: a folded sheet standing on the table. */
+.placard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius);
+  padding: 15% 11% 13%;
+}
+
+.placard .wallpaper svg {
+  left: -33%;
+  width: 118%;
+  overflow: visible;
+}
+
+/* The table the card stands on. */
+.placard::before {
+  content: "";
+  position: absolute;
+  inset: 68% 0 0;
+  background: linear-gradient(var(--arch-6-out), var(--arch-6-in));
+  box-shadow: 0 -1px 0 var(--arch-edge);
+}
+
+.placard__face {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.15rem;
+  aspect-ratio: 2.7;
+  border-radius: 3px;
+  background: linear-gradient(#ffffff, #eef2f8);
+  color: #14171d;
+  box-shadow: 0 26px 30px -16px rgb(12 26 56 / 0.5);
+}
+
+/* The back half of the fold, seen just above the front. */
+.placard__face::before {
+  content: "";
+  position: absolute;
+  inset: -7% 1.6% auto;
+  height: 8%;
+  background: #cfd8e6;
+  clip-path: polygon(2% 0, 98% 0, 100% 100%, 0 100%);
+}
+
+.placard span {
+  font-size: clamp(2rem, 8.5vw, 3.1rem);
+  font-weight: 760;
+  font-stretch: 118%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.placard small {
+  font-size: clamp(0.8rem, 2.6vw, 0.98rem);
+  font-weight: 540;
+  color: #4a5262;
+}
+
+.mun__detail h4 {
+  font-size: 1.1rem;
+  font-weight: 660;
+}
+
+.mun__detail h4:not(:first-child) {
+  margin-top: 2rem;
+}
+
+.mun__detail li {
+  margin-top: 0.7rem;
+  padding-left: 1.35rem;
+  color: var(--muted);
+}
+
+.mun__detail ol {
+  list-style: decimal;
+}
+
+.mun__detail ul {
+  list-style: disc;
+}
+
+.mun__detail li::marker {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mun__detail ol,
+.mun__detail ul {
+  padding-left: 1.1rem;
+}
+
+.mun__detail li {
+  padding-left: 0.3rem;
+}
+
+@media (min-width: 900px) {
+  .mun {
+    grid-template-columns: 5fr 6fr;
+    align-items: start;
+  }
+
+  .placard span {
+    font-size: clamp(2.2rem, 3.9vw, 3.4rem);
+  }
+}

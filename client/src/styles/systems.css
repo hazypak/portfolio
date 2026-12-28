@@ -1,0 +1,247 @@
+/* A dark band in both themes. Its windows always use the dark palette. */
+.systems {
+  --surface: #1a202b;
+  --bar: #232a37;
+  --fill: #2b3341;
+  --text: #f1f4f9;
+  --muted: #a7b0c0;
+  --accent: #7fb8ff;
+  --line: rgb(226 236 255 / 0.1);
+  --line-strong: rgb(226 236 255 / 0.24);
+  --shadow-window:
+    0 0 0 0.5px rgb(0 0 0 / 0.7), inset 0 0 0 0.5px rgb(226 236 255 / 0.18),
+    0 28px 56px -20px rgb(0 0 0 / 0.75);
+
+  margin-top: clamp(5rem, 10vw, 8.5rem);
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+  background: var(--band);
+  color: var(--text);
+}
+
+.systems__pair {
+  display: grid;
+  gap: clamp(2.75rem, 6vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.system {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.system__text p {
+  margin-top: 0.7rem;
+  max-width: 36rem;
+  color: var(--muted);
+}
+
+.system__text .system__meta {
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.system--wide {
+  margin-top: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+@media (min-width: 900px) {
+  .systems__pair {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 1.5rem;
+  }
+
+  /* Both windows share one height, so the text below starts level. */
+  .systems__pair .system {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+
+  .system--wide {
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+}
+
+/* ---------- Agent diagram */
+.diagram {
+  width: 100%;
+  height: auto;
+  padding: 0.5rem;
+}
+
+.diagram text {
+  fill: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 580;
+}
+
+.diagram .diagram__note {
+  fill: var(--muted);
+  font-size: 14px;
+  font-weight: 480;
+}
+
+.node rect {
+  fill: var(--fill);
+  stroke: var(--line-strong);
+}
+
+.node--accent rect {
+  fill: #1f6bd8;
+  stroke: #5b9cf5;
+}
+
+.diagram__wire,
+.diagram__pulse {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.diagram__pulse {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 16 200;
+  stroke-dashoffset: 17;
+  opacity: 0;
+}
+
+/* ---------- Pipeline run */
+.run {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 560 / 356;
+  padding: clamp(1rem, 3vw, 1.75rem) clamp(1.1rem, 3vw, 2rem);
+}
+
+.run ol {
+  display: grid;
+  flex: 1;
+}
+
+.run li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem 5.5rem 1fr;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/* The line that joins one step to the next. */
+.run li + li::before {
+  content: "";
+  position: absolute;
+  left: 0.82rem;
+  bottom: calc(50% + 0.95rem);
+  height: calc(100% - 1.9rem);
+  border-left: 2px solid var(--line-strong);
+}
+
+.run svg {
+  width: 1.75rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.run svg circle {
+  fill: var(--fill);
+}
+
+.run svg * {
+  stroke-dasharray: 1;
+}
+
+.run__step {
+  font-weight: 620;
+}
+
+.run__note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.run__aside {
+  border-top: 1px solid var(--line);
+  padding-top: 0.9rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* Both diagrams play a few rounds each time they come on screen, then rest. */
+@media (prefers-reduced-motion: no-preference) {
+  .diagram[data-run] .diagram__pulse {
+    animation: pulse-travel 2.7s cubic-bezier(0.5, 0, 0.5, 1) 3 both;
+    animation-delay: calc(var(--step) * 0.6s);
+  }
+
+  .run[data-run] svg circle {
+    animation: draw 500ms var(--ease-out) both;
+    animation-delay: calc(var(--step) * 600ms + 150ms);
+  }
+
+  .run[data-run] svg path {
+    animation: draw 320ms var(--ease-out) both;
+    animation-delay: calc(var(--step) * 600ms + 480ms);
+  }
+}
+
+@keyframes pulse-travel {
+  0% {
+    stroke-dashoffset: 17;
+    opacity: 1;
+  }
+  30% {
+    stroke-dashoffset: -100;
+    opacity: 1;
+  }
+  31%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ---------- Terminal */
+.terminal pre {
+  overflow-x: auto;
+  padding: 1.2rem 1.35rem 1.4rem;
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  line-height: 1.85;
+}
+
+.terminal pre:focus-visible {
+  outline-offset: -4px;
+}
+
+.terminal__line {
+  display: block;
+}
+
+.terminal__key,
+.terminal__prompt {
+  color: var(--accent);
+}
+
+.terminal__caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  background: var(--muted);
+}

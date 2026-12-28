@@ -1,0 +1,166 @@
+/* The five live sites as windows that pile up while scrolling. */
+.work {
+  background: var(--page);
+}
+
+.cascade {
+  display: grid;
+  gap: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.site__text {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.4rem, 5vw, 2.25rem);
+}
+
+.site__summary {
+  margin-top: 0.85rem;
+  color: var(--muted);
+}
+
+.site__facts {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 1.4rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.site__facts > div {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 0.75rem;
+}
+
+.site__facts dt {
+  color: var(--muted);
+}
+
+.site__facts dd {
+  font-weight: 540;
+}
+
+.site__visit {
+  align-self: flex-start;
+  margin-top: 1.6rem;
+}
+
+.site__shots {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background: var(--fill);
+}
+
+.site__desktop {
+  aspect-ratio: 16 / 10;
+}
+
+.phone {
+  position: absolute;
+  right: 5%;
+  bottom: -9%;
+  width: 23%;
+  overflow: hidden;
+  border: 3px solid #14181f;
+  border-radius: 15px;
+  background: #14181f;
+  box-shadow: 0 18px 34px -12px rgb(12 22 44 / 0.55);
+}
+
+.phone .skel {
+  border-radius: 11px;
+  aspect-ratio: 520 / 1080;
+}
+
+.phone img {
+  object-fit: cover;
+  object-position: top;
+}
+
+[data-theme="dark"] .phone {
+  border-color: #454e5f;
+}
+
+@media (max-width: 999px) {
+  .site {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 999px) {
+  .phone {
+    width: 19%;
+    border-radius: 20px;
+  }
+  .phone .skel {
+    border-radius: 16px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .site {
+    display: grid;
+    grid-template-columns: minmax(21rem, 36fr) 64fr;
+    height: clamp(29rem, 60svh, 33.5rem);
+  }
+
+  .site__text {
+    padding: 2.25rem 2rem 2rem 2.25rem;
+  }
+
+  .site__text h3 {
+    font-size: 1.85rem;
+  }
+
+  .site__visit {
+    margin-top: auto;
+  }
+
+  .site__shots {
+    overflow: hidden;
+    border-bottom: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .site__desktop {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .site__desktop img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
+  .site__desktop--centred img {
+    object-position: 100% 0;
+  }
+
+  .phone {
+    right: 1.75rem;
+    bottom: -3.5rem;
+    width: 10.75rem;
+    border-width: 5px;
+    border-radius: 28px;
+  }
+
+  .phone .skel {
+    border-radius: 23px;
+  }
+}
+
+/* Tall enough for five title bars plus one whole window. */
+@media (min-width: 1000px) and (min-height: 740px) {
+  .cascade {
+    gap: 3.5rem;
+  }
+
+  .cascade li {
+    position: sticky;
+    top: calc(var(--header) + 0.9rem + var(--i) * 2.5rem);
+    padding-inline: calc(var(--back) * 0.7rem);
+  }
+}

@@ -1,0 +1,239 @@
+.contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding-top: clamp(5rem, 10vw, 8.5rem);
+}
+
+/* The wallpaper rises out of the page above, with no hard edge. */
+.contact .wallpaper {
+  mask-image: linear-gradient(transparent 6%, #000 46%);
+}
+
+/* The dot grid fades in from the page above instead of starting at a line. */
+.contact .wallpaper__dots {
+  mask-image: radial-gradient(
+    ellipse 80% 75% at 78% 45%,
+    #000 0%,
+    #000 35%,
+    transparent 85%
+  );
+}
+
+.contact__grid {
+  display: grid;
+  gap: 8.5rem 3rem;
+}
+
+.contact__text > p {
+  margin-top: 1.1rem;
+  max-width: 32rem;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.25rem);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+}
+
+.starters .btn {
+  padding-inline: 1.1rem;
+  font-size: 0.95rem;
+}
+
+.contact__form {
+  position: relative;
+  min-width: 0;
+}
+
+.compose {
+  box-shadow: var(--shadow-front);
+}
+
+.compose__row {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr auto;
+  align-items: center;
+  min-height: 3.1rem;
+  margin-inline: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.compose__row:focus-within {
+  border-bottom-color: var(--accent);
+}
+
+.compose__label {
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.compose__to {
+  line-height: 1.3;
+}
+
+@media (max-width: 420px) {
+  .compose .compose__row {
+    grid-template-columns: 3.6rem 1fr auto;
+    margin-inline: 1rem;
+  }
+  .compose__to {
+    font-size: 0.94rem;
+  }
+}
+
+.compose__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 560;
+  color: var(--accent);
+}
+
+.compose input:not(.trap input),
+.compose textarea {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 1.0625rem;
+  caret-color: var(--accent);
+}
+
+.compose .compose__row input {
+  grid-column: 2 / -1;
+  height: 3rem;
+}
+
+.compose input:focus,
+.compose textarea:focus {
+  outline: none;
+}
+
+.compose__message {
+  padding: 1.1rem 1.25rem 0.5rem;
+  box-shadow: inset 0 0 0 0 var(--accent);
+}
+
+.compose__message:focus-within {
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+
+.compose textarea {
+  display: block;
+  min-height: 9.5rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.compose textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.compose__error {
+  grid-column: 2 / -1;
+  padding-bottom: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--danger);
+}
+
+.compose__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--bar);
+  padding: 0.85rem 1.25rem;
+}
+
+.compose__status {
+  flex: 1 1 12rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.compose__status[data-phase="error"] {
+  color: var(--danger);
+}
+
+.compose__status[data-phase="sent"] {
+  color: var(--ok);
+}
+
+/* Send turns into its own receipt: the tick draws as the word changes. */
+.send__tick {
+  width: 0;
+  height: 1.25rem;
+  margin-right: -0.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.send[data-phase="sent"] .send__tick {
+  width: 1.25rem;
+  margin-right: 0;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 340ms var(--ease-out) 80ms;
+}
+
+.send[data-phase="sending"] {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+/* Honeypot: off-canvas rather than display:none so naive bots still fill it. */
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (min-width: 1000px) {
+  .contact__grid {
+    grid-template-columns: 5fr 6fr;
+    align-items: center;
+  }
+
+  .contact__form {
+    margin-top: 4rem;
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: 1.75rem;
+  font-size: 0.95rem;
+}
+
+.footer__links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer__links .link {
+  padding-block: 0.6rem;
+  margin-block: -0.6rem;
+}

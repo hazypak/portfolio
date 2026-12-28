@@ -1,0 +1,262 @@
+/**
+ * The first screen as a working desktop. Windows can be dragged by their
+ * title bar, sent to the Dock and brought back; Bit hops to whichever window
+ * is in front. Phones show one window at a time, switched from the Dock.
+ * The Dock buttons are the keyboard way to do everything a window can do.
+ */
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AboutCard } from "@/components/AboutCard";
+import { AppIcon } from "@/components/AppIcon";
+import { Bit } from "@/components/Bit";
+import { TrafficLights } from "@/components/MacWindow";
+import { SkeletonImg } from "@/components/SkeletonImg";
+import { liveProjects } from "@/data/portfolio";
+import { hostname } from "@/lib/format";
+
+const PHONE = "(max-width: 999px)";
+const ABOUT = "about";
+
+const apps = [
+  { id: ABOUT, name: "About Hazqeel", says: "This is the short version of him." },
+  ...liveProjects.map(p => ({
+    id: p.id,
+    name: p.short ?? p.title,
+    says: `${p.kind}${p.location ? `, ${p.location}` : ""}.`,
+  })),
+];
+
+const LINES_DESKTOP = [
+  "Drag a window by its title bar.",
+  "Press an icon in the Dock and I'll hop over.",
+  `${liveProjects.length} sites are live right now.`,
+  "Need something built? The form is at the bottom.",
+];
+const LINES_PHONE = [
+  "Tap an icon and I'll hop over.",
+  `${liveProjects.length} sites are live right now.`,
+  "Need something built? The form is at the bottom.",
+];
+
+/** Back to front; windows that aren't listed are in the Dock. */
+const START = ["shabab-al-khor", "virgo-lubes", ABOUT];
+
+export function Desktop() {
+  const deskRef = useRef<HTMLDivElement>(null);
+  const windows = useRef(new Map<string, HTMLElement>());
+  const icons = useRef(new Map<string, HTMLElement>());
+  const [stack, setStack] = useState<readonly string[]>(START);
+  const [phone, setPhone] = useState(false);
+  const [say, setSay] = useState<string | null>(null);
+  const front = stack.at(-1);
+
+  useEffect(() => {
+    const query = window.matchMedia(PHONE);
+    const sync = () => {
+      setPhone(query.matches);
+      // A phone opens on a site rather than on the About card.
+      if (query.matches)
+        setStack(s => (s === START ? [ABOUT, "shabab-al-khor", "virgo-lubes"] : s));
+    };
+    sync();
+    query.addEventListener("change", sync);
+    const hello = window.setTimeout(() => setSay("Hi, I'm Bit. I live here."), 1200);
+    return () => {
+      query.removeEventListener("change", sync);
+      window.clearTimeout(hello);
+    };
+  }, []);
+
+  /** Points a window's closed position at its Dock icon. */
+  const aimAtDock = useCallback((id: string) => {
+    const win = windows.current.get(id);
+    const icon = icons.current.get(id)?.getBoundingClientRect();
+    const desk = deskRef.current?.getBoundingClientRect();
+    if (!win || !icon || !desk) return;
+    // Layout position, unaffected by the transform being transitioned.
+    const x = win.offsetLeft + win.offsetWidth / 2;
+    const y = win.offsetTop + win.offsetHeight / 2;
+    win.style.setProperty("--dock-x", `${icon.left + icon.width / 2 - desk.left - x}px`);
+    win.style.setProperty("--dock-y", `${icon.top + icon.height / 2 - desk.top - y}px`);
+  }, []);
+
+  function raise(id: string) {
+    if (id === front) return;
+    if (!stack.includes(id)) {
+      const win = windows.current.get(id);
+      if (win) {
+        // Start the opening from the icon, wherever the Dock is now.
+        win.style.transition = "none";
+        aimAtDock(id);
+        void win.offsetWidth;
+        win.style.transition = "";
+      }
+    }
+    setStack(s => [...s.filter(w => w !== id), id]);
+    setSay(apps.find(a => a.id === id)?.says ?? null);
+  }
+
+  function putAway(id: string) {
+    aimAtDock(id);
+    const rest = stack.filter(w => w !== id);
+    setStack(rest);
+    setSay(rest.length ? null : "All tidy. Pick an icon to open a window.");
+  }
+
+  function startDrag(event: React.PointerEvent<HTMLElement>, id: string) {
+    raise(id);
+    const win = windows.current.get(id);
+    const desk = deskRef.current;
+    if (phone || event.button !== 0 || !win || !desk) return;
+    const bar = event.currentTarget;
+    const [x0 = 0, y0 = 0] = (win.style.translate || "0px 0px").split(" ").map(parseFloat);
+    const start = { x: event.clientX, y: event.clientY };
+    // Keep a grabbable piece of the title bar on the desk.
+    const min = { x: 120 - win.offsetLeft - win.offsetWidth, y: 64 - win.offsetTop };
+    const max = {
+      x: desk.clientWidth - 120 - win.offsetLeft,
+      y: desk.clientHeight - 130 - win.offsetTop,
+    };
+    const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+    bar.setPointerCapture(event.pointerId);
+    win.dataset.dragging = "";
+    const move = (e: PointerEvent) => {
+      const x = clamp(x0 + e.clientX - start.x, min.x, max.x);
+      const y = clamp(y0 + e.clientY - start.y, min.y, max.y);
+      win.style.translate = `${x}px ${y}px`;
+    };
+    const end = () => {
+      delete win.dataset.dragging;
+      bar.removeEventListener("pointermove", move);
+    };
+    bar.addEventListener("pointermove", move);
+    bar.addEventListener("lostpointercapture", end, { once: true });
+  }
+
+  const bit = (
+    <Bit lines={phone ? LINES_PHONE : LINES_DESKTOP} say={say} />
+  );
+
+  return (
+    <div
+      className="desk"
+      data-start={stack === START || undefined}
+      ref={deskRef}
+    >
+      <div className="desk__windows">
+        {apps.map(({ id, name }) => {
+          const project = liveProjects.find(p => p.id === id);
+          const open = stack.includes(id);
+          const isFront = id === front;
+          return (
+            <div
+              aria-label={name}
+              className={`desk-window desk-window--${id}`}
+              data-front={isFront || undefined}
+              data-open={open || undefined}
+              inert={!open || (phone && !isFront)}
+              key={id}
+              ref={el => {
+                if (el) windows.current.set(id, el);
+              }}
+              role="group"
+              style={{ zIndex: open ? stack.indexOf(id) + 1 : 0 }}
+            >
+              {isFront ? bit : null}
+              <div className="window">
+                <div
+                  className="window__bar"
+                  onPointerDown={event => startDrag(event, id)}
+                >
+                  <span
+                    className="window__put-away"
+                    onClick={() => putAway(id)}
+                    onPointerDown={event => event.stopPropagation()}
+                    title="Send to the Dock"
+                  >
+                    <TrafficLights />
+                  </span>
+                  <p className="window__title">
+                    {project?.href ? hostname(project.href) : name}
+                  </p>
+                </div>
+                {project ? (
+                  <a
+                    aria-label={`Open ${project.short} (new tab)`}
+                    className="desk-window__site"
+                    draggable={false}
+                    href={project.href}
+                    onClick={event => {
+                      if (isFront) return;
+                      event.preventDefault();
+                      raise(id);
+                    }}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <SkeletonImg
+                      draggable={false}
+                      fetchPriority={id === "virgo-lubes" ? "high" : "auto"}
+                      height={500}
+                      loading={START.includes(id) ? "eager" : "lazy"}
+                      sizes="(min-width: 1000px) 45vw, 92vw"
+                      src={`/projects/${project.shot}-800.webp`}
+                      srcSet={`/projects/${project.shot}-800.webp 800w, /projects/${project.shot}.webp 1600w`}
+                      width={800}
+                    />
+                  </a>
+                ) : (
+                  <div
+                    className="desk-window__about"
+                    onPointerDown={() => raise(id)}
+                  >
+                    <AboutCard />
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="dock-area">
+        {stack.length === 0 ? <div className="dock__bit">{bit}</div> : null}
+        <ul aria-label="Dock" className="dock">
+          {apps.map(({ id, name }) => {
+            const open = stack.includes(id);
+            return (
+              <li key={id}>
+                <button
+                  aria-label={name}
+                  aria-pressed={phone ? id === front : open}
+                  className="dock__app"
+                  data-current={id === front || undefined}
+                  onClick={() =>
+                    id === front && !phone ? putAway(id) : raise(id)
+                  }
+                  ref={el => {
+                    if (el) icons.current.set(id, el);
+                  }}
+                  type="button"
+                >
+                  <AppIcon id={id} />
+                  <span aria-hidden="true" className="dock__tip">
+                    {name}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+          <li className="dock__mail">
+            <a aria-label="Write to me" className="dock__app" href="#contact">
+              <AppIcon id="mail" />
+              <span aria-hidden="true" className="dock__tip">
+                Write to me
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  );
+}

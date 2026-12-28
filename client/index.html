@@ -1,114 +1,117 @@
 <!doctype html>
-<html lang="en" class="booting">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f5f7" />
-    <meta name="color-scheme" content="light dark" />
-    <title>
-      Muhammad Hazqeel Abdullah · Full-stack developer & AI systems builder
-    </title>
+    <meta name="theme-color" content="#f2f4f7" />
+    <title>Muhammad Hazqeel, full-stack developer in the UAE</title>
     <meta
       name="description"
-      content="Muhammad Hazqeel Abdullah builds booking portals, CRMs, web infrastructure and AI systems for businesses in the UAE."
+      content="Muhammad Hazqeel Abdullah builds booking portals, CRMs, websites and AI systems for businesses. See five live sites, eight certificates and how to reach him."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
+    <!--preload-->
+    <!--seo-->
     <link rel="canonical" href="https://hazqeel.vercel.app/" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Muhammad Hazqeel Abdullah" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content="Muhammad Hazqeel" />
     <meta
       property="og:title"
-      content="Muhammad Hazqeel Abdullah · Full-stack developer & AI systems builder"
+      content="Muhammad Hazqeel, full-stack developer in the UAE"
     />
     <meta
       property="og:description"
-      content="Booking portals, CRMs, web infrastructure and AI systems that businesses run on."
+      content="Booking portals, CRMs, websites and AI systems that businesses run on. Five live sites to open."
     />
     <meta property="og:url" content="https://hazqeel.vercel.app/" />
     <meta
       property="og:image"
-      content="https://hazqeel.vercel.app/og-image.png"
+      content="https://hazqeel.vercel.app/og-image.png?v=3"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Muhammad Hazqeel Abdullah, full-stack developer and AI systems builder"
+      content="Muhammad Hazqeel Abdullah, full-stack developer and AI systems builder, beside windows of his live sites and Bit the pixel robot"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Muhammad Hazqeel Abdullah · Full-stack developer & AI systems builder"
-    />
-    <meta
-      name="twitter:description"
-      content="Booking portals, CRMs, web infrastructure and AI systems that businesses run on."
-    />
-    <meta
-      name="twitter:image"
-      content="https://hazqeel.vercel.app/og-image.png"
-    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://hazqeel.vercel.app/",
+        "name": "Muhammad Hazqeel, full-stack developer in the UAE",
+        "inLanguage": "en",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://hazqeel.vercel.app/#person",
+          "name": "Muhammad Hazqeel Abdullah",
+          "alternateName": "Muhammad Hazqeel",
+          "givenName": "Muhammad Hazqeel",
+          "familyName": "Abdullah",
+          "jobTitle": "Full-stack developer & AI systems builder",
+          "description": "Builds the booking portals, CRMs, web infrastructure and AI systems that businesses run on.",
+          "url": "https://hazqeel.vercel.app/",
+          "address": { "@type": "PostalAddress", "addressCountry": "AE" },
+          "sameAs": ["https://github.com/hazypak"],
+          "hasCredential": [
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
+              "credentialCategory": "certification",
+              "recognizedBy": { "@type": "Organization", "name": "Oracle University" }
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "One Million Prompters",
+              "credentialCategory": "certificate of completion",
+              "recognizedBy": { "@type": "Organization", "name": "Dubai Future Foundation" }
+            }
+          ]
+        }
+      }
+    </script>
+    <!--/seo-->
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <script src="/theme-init.js"></script>
     <!--
-      Boot veil: painted with the first byte so there is never an unstyled
-      frame. main.tsx lifts it once React has mounted and fonts are ready.
+      A grey skeleton of the first screen, painted with the first bytes. The
+      stylesheet sits right after it in <body> and fades it out on arrival.
     -->
     <style>
-      html,
+      html {
+        background: #f2f4f7;
+      }
+      html[data-theme="dark"] {
+        background: #0d1015;
+      }
       body {
         margin: 0;
-        background: #f5f5f7;
       }
-      html[data-theme="dark"],
-      html[data-theme="dark"] body {
-        background: #111114;
-      }
-      html.booting body {
-        overflow: hidden;
-      }
-      #root {
-        opacity: 0;
-        transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      html.ready #root {
-        opacity: 1;
-      }
-      /* Grey skeleton of the page while scripts and fonts load. */
       #boot {
-        --sk: #e4e4e9;
-        --sk-hi: #f0f0f4;
+        --sk: #dfe3ea;
+        --hi: #eef1f5;
         position: fixed;
         inset: 0;
-        z-index: 200;
+        z-index: 100;
         overflow: hidden;
-        background: inherit;
-        transition:
-          opacity 0.45s ease,
-          visibility 0.45s;
+        background: #f2f4f7;
+        pointer-events: none;
       }
       html[data-theme="dark"] #boot {
-        --sk: #222227;
-        --sk-hi: #2c2c32;
+        --sk: #252b36;
+        --hi: #333b49;
+        background: #0d1015;
       }
-      html.ready #boot {
-        opacity: 0;
-        visibility: hidden;
-      }
-      #boot .sk {
-        display: block;
+      #boot i {
+        position: absolute;
         border-radius: 10px;
-        background: linear-gradient(
-            100deg,
-            transparent 25%,
-            var(--sk-hi) 50%,
-            transparent 75%
-          )
-          no-repeat var(--sk);
+        background: linear-gradient(100deg, transparent 25%, var(--hi) 50%, transparent 75%) no-repeat var(--sk);
         background-size: 200% 100%;
-        animation: sk-sweep 1.4s linear infinite;
+        animation: sk 1.4s linear infinite;
       }
-      @keyframes sk-sweep {
+      @keyframes sk {
         from {
           background-position: 150% 0;
         }
@@ -116,123 +119,55 @@
           background-position: -50% 0;
         }
       }
-      #boot .wrap {
-        box-sizing: border-box;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 32px;
+      #boot .d {
+        display: none;
       }
-      #boot .nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        height: 56px;
-      }
-      #boot .row {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-      }
-      #boot .hero {
-        padding-top: 104px;
-      }
-      #boot .cols {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 48px 9%;
-        margin-top: 64px;
-      }
-      #boot .left {
-        flex: 1 1 420px;
-      }
-      #boot .card {
-        flex: 0 1 446px;
-        height: 330px;
-        border-radius: 16px;
-      }
-      @media (max-width: 640px) {
-        #boot .wrap {
-          padding: 0 20px;
+      @media (min-width: 1000px) {
+        #boot .d {
+          display: block;
         }
-        #boot .hero {
-          padding-top: 72px;
-        }
-        #boot .navlinks {
+        #boot .m {
           display: none;
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        #boot .sk {
+        #boot i {
           animation: none;
         }
       }
     </style>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Muhammad Hazqeel Abdullah",
-        "jobTitle": "Full-stack developer & AI systems builder",
-        "url": "https://hazqeel.vercel.app/",
-        "address": { "@type": "PostalAddress", "addressCountry": "AE" },
-        "sameAs": ["https://github.com/hazypak"]
-      }
-    </script>
   </head>
   <body>
     <div id="boot" aria-hidden="true">
-      <div class="wrap">
-        <div class="nav">
-          <div class="row">
-            <span class="sk" style="width: 28px; height: 28px; border-radius: 8px"></span>
-            <span class="sk" style="width: 74px; height: 14px"></span>
-          </div>
-          <div class="row">
-            <span class="sk navlinks" style="width: 220px; height: 12px"></span>
-            <span class="sk" style="width: 58px; height: 30px; border-radius: 99px"></span>
-            <span class="sk" style="width: 76px; height: 32px; border-radius: 99px"></span>
-          </div>
-        </div>
-        <div class="hero">
-          <span class="sk" style="width: min(380px, 80%); height: 30px; border-radius: 99px"></span>
-          <span class="sk" style="width: min(690px, 88%); height: clamp(48px, 8vw, 112px); margin-top: 36px; border-radius: 16px"></span>
-          <span class="sk" style="width: min(450px, 64%); height: clamp(48px, 8vw, 112px); margin-top: 18px; border-radius: 16px"></span>
-          <span class="sk" style="width: 130px; height: 12px; margin-top: 28px"></span>
-          <div class="cols">
-            <div class="left">
-              <span class="sk" style="width: 96%; height: 16px"></span>
-              <span class="sk" style="width: 88%; height: 16px; margin-top: 14px"></span>
-              <span class="sk" style="width: 62%; height: 16px; margin-top: 14px"></span>
-              <div class="row" style="margin-top: 32px">
-                <span class="sk" style="width: 156px; height: 44px; border-radius: 99px"></span>
-                <span class="sk" style="width: 168px; height: 44px; border-radius: 99px"></span>
-              </div>
-            </div>
-            <span class="sk card"></span>
-          </div>
-        </div>
+      <i style="left: 4vw; top: 14px; width: 110px; height: 24px"></i>
+      <i style="right: 4vw; top: 10px; width: 150px; height: 32px; border-radius: 99px"></i>
+      <div class="m">
+        <i style="left: 4vw; top: 90px; width: 74vw; height: 12vw"></i>
+        <i style="left: 4vw; top: calc(90px + 14vw); width: 58vw; height: 12vw"></i>
+        <i style="left: 4vw; top: calc(90px + 28vw); width: 62vw; height: 12vw"></i>
+        <i style="left: 4vw; top: calc(120px + 42vw); width: 78vw; height: 18px"></i>
+        <i style="left: 4vw; top: calc(152px + 42vw); width: 88vw; height: 14px"></i>
+        <i style="left: 4vw; top: calc(176px + 42vw); width: 70vw; height: 14px"></i>
+        <i style="left: 4vw; top: calc(214px + 42vw); width: 140px; height: 44px; border-radius: 99px"></i>
+        <i style="left: 4vw; right: 4vw; top: calc(380px + 42vw); height: 60vw"></i>
+      </div>
+      <div class="d">
+        <i style="left: 40px; top: 27vh; width: 30vw; height: 9vh"></i>
+        <i style="left: 40px; top: 37.5vh; width: 24vw; height: 9vh"></i>
+        <i style="left: 40px; top: 48vh; width: 26vw; height: 9vh"></i>
+        <i style="left: 40px; top: 61vh; width: 25vw; height: 20px"></i>
+        <i style="left: 40px; top: 66vh; width: 30vw; height: 15px"></i>
+        <i style="left: 40px; top: 69vh; width: 27vw; height: 15px"></i>
+        <i style="left: 40px; top: 75vh; width: 140px; height: 44px; border-radius: 99px"></i>
+        <i style="right: 21vw; top: 13vh; width: 36vw; height: 40vh"></i>
+        <i style="right: 11vw; top: 34vh; width: 45vw; height: 50vh"></i>
+        <i style="right: 3vw; top: 22vh; width: 21vw; height: 33vh"></i>
+        <i style="left: calc(50% - 215px); bottom: 16px; width: 430px; height: 68px; border-radius: 20px"></i>
       </div>
     </div>
+    <!--/boot-->
+    <!--styles-->
     <div id="root"></div>
-    <noscript>
-      <style>
-        #boot {
-          display: none;
-        }
-        #root {
-          opacity: 1;
-        }
-      </style>
-      <main style="padding: 48px; font-family: Georgia, serif">
-        <h1>Muhammad Hazqeel Abdullah</h1>
-        <p>
-          Full-stack developer &amp; AI systems builder in the United Arab
-          Emirates. I build booking portals, CRMs and web infrastructure,
-          including Shabab Al Khor Mobility Car Wash and Virgo Lubes.
-        </p>
-        <p><a href="https://github.com/hazypak">GitHub</a></p>
-      </main>
-    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

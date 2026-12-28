@@ -32,8 +32,8 @@ which would bundle them into client JavaScript.
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Optional shared rate limiter |
 | `ALLOWED_ORIGINS` | Optional extra comma-separated origins |
 
-Without the required pair, `GET /api/contact` reports `enabled: false` and the page shows
-direct links instead of a form.
+Without the required pair, `GET /api/contact` reports `enabled: false` and the form
+opens the visitor's own mail app with the message filled in; nothing is sent from the site.
 
 ## Checks
 

@@ -4,12 +4,10 @@
  * Every certificate and the PBSMUN entry are transcribed from the user's own
  * documents or words; nothing here is inferred.
  */
-export type ProjectSize = "wide" | "narrow" | "full";
-
 export interface PortfolioProject {
   id: string;
   title: string;
-  /** What kind of system this is, shown as the card's eyebrow. */
+  /** What kind of system this is. */
   kind: string;
   role: string;
   location?: string;
@@ -17,12 +15,15 @@ export interface PortfolioProject {
   highlights?: readonly string[];
   tags: readonly string[];
   href?: string;
-  size: ProjectSize;
   /**
-   * Screenshot of the live site in /projects (`<shot>.webp`, 1200x750, and
-   * `<shot>-640.webp`). Projects with one appear in the window stack.
+   * Screenshots of the live site in /projects: `<shot>.webp` (1600x1000),
+   * `<shot>-800.webp` (800x500) and `<shot>-phone.webp` (520x1125).
    */
   shot?: string;
+  /** The site's own page is centred, so its picture keeps clear of the phone. */
+  centred?: boolean;
+  /** Short name for the Dock and the window list. */
+  short?: string;
 }
 
 export interface ProjectGroup {
@@ -82,11 +83,11 @@ export const specSheet: readonly SpecRow[] = [
   { label: "Studying", value: "A-Level Mathematics, Physics, Chemistry" },
   {
     label: "Certified",
-    value: "Oracle OCI AI Foundations · 6 Claude Academy badges",
+    value: "Oracle OCI AI Foundations, 6 Claude Academy badges",
   },
 ];
 
-/** Live sites, shown as the macOS window stack. */
+/** Live sites: the windows on the desktop and in the Work section. */
 export const liveProjects: readonly PortfolioProject[] = [
   {
     id: "shabab-al-khor",
@@ -98,8 +99,8 @@ export const liveProjects: readonly PortfolioProject[] = [
       "An end-to-end appointment system: customers pick a slot, book and pay online, and staff run the day from a custom CRM that updates the schedule in real time.",
     tags: ["Booking flows", "Online payments", "Real-time scheduling", "CRM"],
     href: "https://shababalkhor.vercel.app/",
-    size: "wide",
     shot: "shabab-al-khor",
+    short: "Shabab Al Khor",
   },
   {
     id: "virgo-lubes",
@@ -110,20 +111,21 @@ export const liveProjects: readonly PortfolioProject[] = [
       "Built and deployed the corporate site, then took ownership of everything around it: technical Google SEO, custom analytics, domains, DNS records and hosting.",
     tags: ["Technical SEO", "Web analytics", "DNS & domains", "Hosting"],
     href: "https://www.virgolubes.com/",
-    size: "wide",
     shot: "virgo-lubes",
+    short: "Virgo Lubes",
   },
   {
     id: "micro-freelance-hub",
     title: "Micro Freelance Hub",
-    kind: "Marketplace platform · live as GigBridge",
+    kind: "Marketplace platform, live as GigBridge",
     role: "Solo full-stack build",
     summary:
       "A full-stack marketplace where students post and pick up small freelance jobs, with proposals, submissions and role-based dashboards. Every table is locked down with Postgres row-level security.",
     tags: ["Next.js", "Supabase", "Postgres RLS", "Auth"],
     href: "https://micro-freelance-hub.vercel.app/",
-    size: "narrow",
     shot: "micro-freelance-hub",
+    short: "GigBridge",
+    centred: true,
   },
   {
     id: "chassis-decoder",
@@ -134,20 +136,22 @@ export const liveProjects: readonly PortfolioProject[] = [
       "Turns a VIN or chassis number into readable vehicle and build data. Shipped to production with a custom domain, SSL and Search Console indexing.",
     tags: ["VIN decoding", "Automotive data", "Production"],
     href: "https://chassis-decoder.vercel.app/",
-    size: "narrow",
     shot: "chassis-decoder",
+    short: "Chassis Decoder",
+    centred: true,
   },
   {
     id: "pixel-planet-healers",
     title: "Pixel Planet Healers",
-    kind: "Environmental web game · live as Eco Guardian",
+    kind: "Environmental web game, live as Eco Guardian",
     role: "Game design & development",
     summary:
       "A browser game where players restore a damaged world. Every action feeds back into the environment, so eco-restoration plays as a system rather than a story you read.",
     tags: ["Web game", "Game systems", "Eco-restoration"],
     href: "https://pixel-planet-healers.lovable.app/",
-    size: "wide",
     shot: "pixel-planet-healers",
+    short: "Eco Guardian",
+    centred: true,
   },
 ];
 
@@ -166,10 +170,9 @@ export const groups: readonly ProjectGroup[] = [
         kind: "Vite + React on Vercel",
         role: "Design, engineering & security",
         summary:
-          "A strict content security policy, self-hosted fonts, a rate-limited contact API with server-side validation, and a scroll-driven window stack built with CSS 3D and no animation library.",
-        tags: ["React", "CSS 3D", "Vercel Functions", "CSP"],
+          "Pre-rendered to static HTML with a strict content security policy, a self-hosted font, and a rate-limited contact API with server-side validation. The desktop, the windows and Bit are plain React, CSS and SVG, with no animation library.",
+        tags: ["React", "Pre-rendered HTML", "Vercel Functions", "CSP"],
         href: "https://hazqeel.vercel.app/",
-        size: "full",
       },
       {
         id: "agent-networks",
@@ -179,7 +182,6 @@ export const groups: readonly ProjectGroup[] = [
         summary:
           "Local multi-agent workflows that route tasks and call open-weight models through Ollama, turning repetitive operations into unattended runs.",
         tags: ["Ollama", "Multi-agent", "Automation"],
-        size: "narrow",
       },
       {
         id: "content-engines",
@@ -189,7 +191,6 @@ export const groups: readonly ProjectGroup[] = [
         summary:
           "Scheduled cloud pipelines that generate, render and publish short-form video without a manual production step, alongside automated e-commerce order processing.",
         tags: ["Scheduling", "Rendering", "Order automation"],
-        size: "wide",
       },
     ],
   },
@@ -284,7 +285,7 @@ export const certificates: readonly Certificate[] = [
     title: "One Million Prompters",
     note: "Dubai's initiative, launched by His Highness Sheikh Hamdan bin Mohammed bin Rashid Al Maktoum, Crown Prince of Dubai, to train one million people in prompt engineering for AI systems, in line with the Dubai Universal Blueprint for Artificial Intelligence.",
     issuer:
-      "Dubai Future Foundation · Dubai Centre for Artificial Intelligence",
+      "Dubai Future Foundation, Dubai Centre for Artificial Intelligence",
     holder: "Muhammad Hazqeel",
     details: [["Focus", "Prompt engineering for AI systems"]],
     image: "/certificates/one-million-prompters.webp",
@@ -306,7 +307,7 @@ function claudeBadge(
     id: `claude-${slug}`,
     badge: "Course completion badge",
     title,
-    issuer: "Claude Academy · Anthropic",
+    issuer: "Claude Academy, Anthropic",
     holder: "Muhammad Hazqeel",
     issued,
     verifyUrl: `https://academy.claude.com/verify/${verifyId}`,

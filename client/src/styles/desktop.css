@@ -1,0 +1,560 @@
+/*
+ * The first screen. From 1000px up, windows are placed in --u units (the
+ * smaller of the width and height), so the arrangement keeps its shape on
+ * every screen. Below that, one window shows at a time above the Dock.
+ */
+.hero {
+  --u: min(1vw, 1.6svh, 17.5px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: calc(var(--header) + clamp(2.25rem, 9vw, 4.5rem)) var(--gutter) 1.5rem;
+}
+
+.hero__name {
+  font-size: clamp(3rem, 14.6vw, 6.25rem);
+  font-stretch: 116%;
+  font-weight: 740;
+  line-height: 0.93;
+  letter-spacing: -0.045em;
+}
+
+/* One name per line, without forced breaks in the HTML. */
+.hero__name {
+  max-width: min-content;
+}
+
+.hero__family {
+  color: var(--accent);
+}
+
+.hero__role {
+  margin-top: 1.35rem;
+  max-width: 26rem;
+  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  font-weight: 620;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.hero__intro {
+  margin-top: 0.75rem;
+  max-width: 31rem;
+  color: var(--muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+/* ---------- Windows */
+.desk {
+  position: relative;
+  margin-top: 7.5rem;
+}
+
+.desk__windows {
+  display: grid;
+}
+
+.desk-window {
+  --closed: translate(var(--dock-x, 0px), var(--dock-y, 30vh)) scale(0.08);
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 380ms var(--ease-drawer),
+    opacity 260ms ease,
+    visibility 0s 380ms;
+}
+
+.desk-window .window {
+  transition: box-shadow 200ms ease;
+}
+
+@media (max-width: 999px) {
+  .desk-window {
+    position: relative;
+    grid-area: 1 / 1;
+    align-self: end;
+    transform: scale(0.97);
+  }
+
+  /* Until the script has run, a phone shows the first site, not About. */
+  .desk:not([data-start]) .desk-window[data-front],
+  .desk[data-start] .desk-window--virgo-lubes {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+}
+
+.window__put-away {
+  position: relative;
+  cursor: default;
+}
+
+.desk-window__site {
+  display: block;
+}
+
+.desk-window__site .skel img {
+  aspect-ratio: 16 / 10;
+}
+
+/* ---------- About card */
+.about {
+  display: grid;
+  justify-items: center;
+  padding: 1.4rem 1.1rem 1.35rem;
+  text-align: center;
+}
+
+.about__mark {
+  width: 3.4rem;
+}
+
+.about__name {
+  margin-top: 0.7rem;
+  font-size: 1.08rem;
+  font-weight: 680;
+  font-stretch: 106%;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.about__sub {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.about__rows {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+  text-align: left;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.about__rows > div {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr;
+  gap: 0.7rem;
+}
+
+.about__rows dt {
+  text-align: right;
+  font-weight: 620;
+}
+
+.about__rows dd {
+  color: var(--muted);
+}
+
+/* On phones the card is about as tall as a site window, so nothing jumps. */
+@media (max-width: 640px) {
+  .about {
+    padding-block: 1rem 1.15rem;
+  }
+  .about__mark {
+    display: none;
+  }
+  .about__name {
+    margin-top: 0;
+  }
+  .about__rows {
+    margin-top: 0.8rem;
+  }
+}
+
+/* ---------- Dock */
+.dock-area {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+
+.dock {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  border: 1px solid var(--glass-line);
+  border-radius: 20px;
+  background: var(--glass);
+  padding: 0.45rem 0.5rem;
+  box-shadow: 0 14px 34px -14px rgb(20 36 66 / 0.4);
+  backdrop-filter: blur(22px) saturate(170%);
+}
+
+.dock__mail {
+  display: none;
+}
+
+.dock__app {
+  position: relative;
+  display: block;
+  border-radius: 24%;
+  padding-bottom: 0.4rem;
+  transform-origin: 50% 100%;
+  transition: transform 160ms var(--ease-out);
+}
+
+/* The little bar under an open app, as a Dock has. */
+.dock__app::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0.3rem;
+  height: 0.2rem;
+  border-radius: 2px;
+  background: var(--text);
+  opacity: 0;
+  translate: -50% 0;
+  transition:
+    opacity 160ms ease,
+    width 200ms var(--ease-out);
+}
+
+.dock__app[aria-pressed="true"]::after {
+  opacity: 0.45;
+}
+
+.dock__app[data-current]::after {
+  width: 0.9rem;
+  opacity: 0.85;
+}
+
+.dock__app:active {
+  transform: scale(0.94);
+}
+
+.app-icon {
+  display: grid;
+  overflow: hidden;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  border-radius: 24%;
+  box-shadow: 0 2px 5px rgb(16 24 40 / 0.24);
+}
+
+.app-icon > * {
+  width: 100%;
+  height: 100%;
+}
+
+.app-icon__mark {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#ffffff, #dfe6f0);
+  color: #14171d;
+  --accent: #0b5fcb;
+  --surface: #ffffff;
+}
+
+.app-icon__mark svg {
+  width: 74%;
+}
+
+.dock__tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.55rem);
+  border-radius: 7px;
+  background: var(--text);
+  padding: 0.25rem 0.6rem;
+  color: var(--page);
+  font-size: 0.8rem;
+  font-weight: 560;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms var(--ease-out);
+  pointer-events: none;
+}
+
+@media (min-width: 420px) {
+  .dock__mail {
+    display: block;
+    margin-left: 0.2rem;
+    border-left: 1px solid var(--line-strong);
+    padding-left: 0.6rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .app-icon {
+    width: 3rem;
+  }
+}
+
+.dock__app:focus-visible .dock__tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dock li:hover .dock__app {
+    transform: scale(1.24);
+  }
+  .dock li:hover + li .dock__app,
+  .dock li:has(+ li:hover) .dock__app {
+    transform: scale(1.1);
+  }
+  .dock li:hover .dock__tip {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.82);
+  }
+}
+
+/* ---------- Bit */
+.bit {
+  --bit-body: #2f86ff;
+  --bit-light: #93c4ff;
+  --bit-shade: #1a63d4;
+  --bit-visor: #0d1424;
+  --bit-eye: #e6f2ff;
+  --bit-leg: #23293a;
+  --bit-bulb: #7fd4ff;
+  position: absolute;
+  bottom: calc(100% - 1px);
+  right: 1.5rem;
+  z-index: 2;
+  width: 112px; /* 16 cells of 7px: whole pixels keep the art crisp */
+}
+
+[data-theme="dark"] .bit {
+  --bit-leg: #56617a;
+}
+
+.bit__button {
+  display: block;
+  width: 100%;
+  touch-action: manipulation;
+}
+
+.bit__sprite {
+  width: 112px;
+  height: 98px;
+  overflow: visible;
+}
+
+.bit__body {
+  fill: var(--bit-body);
+}
+.bit__light {
+  fill: var(--bit-light);
+}
+.bit__shade {
+  fill: var(--bit-shade);
+}
+.bit__visor {
+  fill: var(--bit-visor);
+}
+.bit__eye {
+  fill: var(--bit-eye);
+  transition: transform 160ms var(--ease-out);
+}
+.bit__leg {
+  fill: var(--bit-leg);
+}
+.bit__bulb {
+  fill: var(--bit-bulb);
+}
+
+.bit__bubble {
+  position: absolute;
+  right: calc(100% + 0.15rem);
+  bottom: 58%;
+  width: max-content;
+  max-width: min(14.5rem, 46vw);
+  border-radius: 14px 14px 4px 14px;
+  background: var(--text);
+  padding: 0.55rem 0.8rem;
+  color: var(--page);
+  font-size: 0.86rem;
+  font-weight: 540;
+  line-height: 1.32;
+  opacity: 0;
+  transform: scale(0.95) translateY(4px);
+  transform-origin: 100% 100%;
+  transition:
+    opacity 180ms ease,
+    transform 200ms var(--ease-out);
+  pointer-events: none;
+}
+
+.bit__bubble[data-open] {
+  opacity: 1;
+  transform: none;
+}
+
+.dock__bit {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+}
+
+.dock__bit .bit {
+  right: calc(50% - 56px);
+  bottom: -1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bit {
+    animation: bit-land 420ms var(--ease-out);
+  }
+  .bit__bob {
+    animation: bit-bob 2.4s steps(1, end) infinite;
+  }
+}
+
+@keyframes bit-land {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+
+/* 1/7 of a cell is one screen pixel. */
+@keyframes bit-bob {
+  50% {
+    transform: translateY(0.4286px);
+  }
+}
+
+/* ---------- The full desktop */
+@media (min-width: 1000px) {
+  .hero {
+    display: block;
+    height: 100svh;
+    min-height: 620px;
+    max-height: 1180px;
+    padding-block: 0;
+  }
+
+  .hero__text {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: calc(37 * var(--u));
+    height: calc(100% - 5.5rem);
+    padding-top: var(--header);
+    pointer-events: none;
+  }
+
+  .hero__text > * {
+    pointer-events: auto;
+  }
+
+  .hero__name {
+    font-size: calc(6.1 * var(--u));
+  }
+
+  .hero__role {
+    margin-top: calc(1.9 * var(--u));
+  }
+
+  .hero__intro {
+    max-width: calc(33 * var(--u));
+  }
+
+  .desk {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+
+  .desk__windows {
+    display: block;
+  }
+
+  .desk-window {
+    position: absolute;
+    top: calc(var(--y) * var(--u));
+    right: calc(var(--x) * var(--u));
+    width: calc(var(--w) * var(--u));
+    transform: var(--closed);
+  }
+
+  .desk-window[data-open] {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .desk-window[data-front] .window {
+    box-shadow: var(--shadow-front);
+  }
+
+  .desk-window .window__bar {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .desk-window[data-dragging] .window__bar {
+    cursor: grabbing;
+  }
+
+  .desk-window--about {
+    --x: 3.4;
+    --y: 14;
+    --w: 21.5;
+  }
+  .desk-window--shabab-al-khor {
+    --x: 21.5;
+    --y: 8.4;
+    --w: 36;
+  }
+  .desk-window--virgo-lubes {
+    --x: 11.5;
+    --y: 21.6;
+    --w: 45;
+  }
+  .desk-window--micro-freelance-hub {
+    --x: 17;
+    --y: 15;
+    --w: 41;
+  }
+  .desk-window--chassis-decoder {
+    --x: 7;
+    --y: 17.5;
+    --w: 41;
+  }
+  .desk-window--pixel-planet-healers {
+    --x: 13;
+    --y: 19;
+    --w: 41;
+  }
+
+  .dock-area {
+    position: absolute;
+    right: 0;
+    bottom: 1rem;
+    left: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .dock {
+    pointer-events: auto;
+  }
+}

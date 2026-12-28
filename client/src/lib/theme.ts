@@ -1,21 +1,28 @@
 /**
  * Theme state lives on <html data-theme>, set before paint by
- * /theme-init.js. Switching uses a View Transition that reveals the new
- * theme as a circle growing from the toggle; browsers without it, and
- * visitors who prefer reduced motion, get an instant swap.
+ * /theme-init.js. Switching reveals the new theme as a circle growing from
+ * the toggle; browsers without View Transitions, and visitors who prefer
+ * reduced motion, get an instant swap.
  */
-import { useCallback, useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 export type Theme = "dark" | "light";
 
 const THEME_COLORS: Record<Theme, string> = {
-  dark: "#111114",
-  light: "#f5f5f7",
+  dark: "#0d1015",
+  light: "#f2f4f7",
 };
 
-function readTheme(): Theme {
-  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+const readTheme = (): Theme =>
+  document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+
+function subscribe(onChange: () => void) {
+  window.addEventListener("themechange", onChange);
+  return () => window.removeEventListener("themechange", onChange);
 }
+
+export const useTheme = () =>
+  useSyncExternalStore(subscribe, readTheme, (): Theme => "light");
 
 function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
@@ -27,62 +34,48 @@ function applyTheme(theme: Theme) {
   } catch {
     // Private mode or blocked storage: the choice just won't persist.
   }
-  window.dispatchEvent(new CustomEvent("themechange", { detail: theme }));
+  window.dispatchEvent(new Event("themechange"));
 }
 
-type ViewTransitionDoc = Document & {
-  startViewTransition?: (update: () => void) => { ready: Promise<void> };
-};
-
-export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(readTheme);
-
-  useEffect(() => {
-    const sync = () => setTheme(readTheme());
-    window.addEventListener("themechange", sync);
-    return () => window.removeEventListener("themechange", sync);
-  }, []);
-
-  const toggle = useCallback((origin?: HTMLElement | null) => {
-    const next: Theme = readTheme() === "dark" ? "light" : "dark";
-    const doc = document as ViewTransitionDoc;
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (!doc.startViewTransition || reduceMotion) {
-      applyTheme(next);
-      return next;
-    }
-
-    const rect = origin?.getBoundingClientRect();
-    const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 40;
-    const y = rect ? rect.top + rect.height / 2 : 32;
-    const radius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    );
-
-    const transition = doc.startViewTransition(() => applyTheme(next));
-    transition.ready
-      .then(() => {
-        document.documentElement.animate(
-          {
-            clipPath: [
-              `circle(0px at ${x}px ${y}px)`,
-              `circle(${radius}px at ${x}px ${y}px)`,
-            ],
-          },
-          {
-            duration: 650,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            pseudoElement: "::view-transition-new(root)",
-          }
-        );
-      })
-      .catch(() => undefined);
+export function toggleTheme(origin: HTMLElement): Theme {
+  const next: Theme = readTheme() === "dark" ? "light" : "dark";
+  if (
+    !document.startViewTransition ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    applyTheme(next);
     return next;
-  }, []);
+  }
 
-  return { theme, toggle };
+  const rect = origin.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const radius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  const transition = document.startViewTransition(() => applyTheme(next));
+  // On a slow computer the page snapshot can take most of a second. Give up
+  // on the animation then, so the switch never feels stuck.
+  const giveUp = window.setTimeout(() => transition.skipTransition(), 250);
+  transition.ready
+    .then(() => {
+      window.clearTimeout(giveUp);
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${radius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 480,
+          easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+          pseudoElement: "::view-transition-new(root)",
+        }
+      );
+    })
+    .catch(() => undefined);
+  return next;
 }
