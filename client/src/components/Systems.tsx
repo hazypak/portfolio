@@ -3,6 +3,7 @@
  * descriptions, and this site's security headers as a terminal prints them.
  */
 import { MacWindow } from "@/components/MacWindow";
+import { unbroken } from "@/components/unbroken";
 import { groups, type PortfolioProject } from "@/data/portfolio";
 import { siteHeaders } from "@/data/siteHeaders";
 import { useInView } from "@/hooks/useInView";
@@ -82,23 +83,11 @@ function PipelineRun() {
         ))}
       </ol>
       <p className="run__aside">
-        Alongside it: automated e-commerce order processing
+        {unbroken("Alongside it: automated e-commerce order processing")}
       </p>
     </div>
   );
 }
-
-/** Keeps words such as "open-weight" on one line. */
-const unbroken = (text: string) =>
-  text.split(/(\w+-\w+)/).map((part, i) =>
-    i % 2 ? (
-      <span className="nowrap" key={i}>
-        {part}
-      </span>
-    ) : (
-      part
-    ),
-  );
 
 function Description({ project }: { project: PortfolioProject }) {
   return (

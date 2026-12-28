@@ -44,3 +44,13 @@ describe("site content", () => {
     for (const project of liveProjects) expect(text).toContain(project.href);
   });
 });
+
+describe("contact form before the script runs", () => {
+  it("cannot put a message in the address bar", async () => {
+    const { renderHome } = await import("../client/src/entry-server");
+    const html = renderHome();
+    const form = html.match(/<form[\s\S]*?<\/form>/)?.[0] ?? "";
+    expect(form).toMatch(/^<form method="post"/);
+    expect(form).toMatch(/<button[^>]*disabled=""[^>]*type="submit"/);
+  });
+});

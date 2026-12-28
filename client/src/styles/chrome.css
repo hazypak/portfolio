@@ -4,7 +4,7 @@
   inset: 0 0 auto;
   z-index: 60;
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--page) 86%, transparent);
+  background: color-mix(in srgb, var(--page) 92%, transparent);
   backdrop-filter: blur(20px) saturate(170%);
 }
 

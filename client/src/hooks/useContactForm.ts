@@ -10,12 +10,15 @@ export type Field = "name" | "email" | "message";
 export type Phase = "idle" | "sending" | "sent" | "error";
 
 export function useContactForm() {
+  // Until the script runs, the browser would send the form itself.
+  const [ready, setReady] = useState(false);
   const [enabled, setEnabled] = useState<boolean | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState("");
 
   useEffect(() => {
+    setReady(true);
     const controller = new AbortController();
     fetch("/api/contact", {
       signal: controller.signal,
@@ -76,5 +79,5 @@ export function useContactForm() {
     }
   }
 
-  return { enabled, phase, errors, status, submit, reset: () => setPhase("idle") };
+  return { ready, enabled, phase, errors, status, submit, reset: () => setPhase("idle") };
 }

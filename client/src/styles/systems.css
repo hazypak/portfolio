@@ -133,6 +133,31 @@
   gap: 0.8rem;
 }
 
+/* Phones: the note sits under its step, and the window grows to fit. */
+@media (max-width: 420px) {
+  .run {
+    aspect-ratio: auto;
+    gap: 1.1rem;
+  }
+
+  .run ol {
+    gap: 1rem;
+  }
+
+  .run li {
+    grid-template-columns: 1.75rem 1fr;
+    gap: 0 0.8rem;
+  }
+
+  .run li svg {
+    grid-row: span 2;
+  }
+
+  .run li + li::before {
+    height: calc(100% - 0.9rem);
+  }
+}
+
 /* The line that joins one step to the next. */
 .run li + li::before {
   content: "";

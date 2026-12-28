@@ -57,7 +57,7 @@ function EmailRow() {
 }
 
 export function Contact() {
-  const { enabled, phase, errors, status, submit, reset } = useContactForm();
+  const { ready, enabled, phase, errors, status, submit, reset } = useContactForm();
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const busy = phase === "sending";
 
@@ -113,7 +113,10 @@ export function Contact() {
         <div className="contact__form">
           <Bit lines={BIT_LINES} say={phase === "sent" ? "Off it goes. Thank you!" : null} />
           <MacWindow className="compose" title="New message">
+            {/* The page is pre-rendered. Before the script runs, a plain GET would put
+                the message in the address bar, so sending waits and the method is POST. */}
             <form
+              method="post"
               onInput={phase === "sent" ? reset : undefined}
               onSubmit={submit}
             >
@@ -172,6 +175,7 @@ export function Contact() {
                   aria-disabled={busy}
                   className="btn btn--primary send"
                   data-phase={phase}
+                  disabled={!ready}
                   type="submit"
                 >
                   <svg aria-hidden="true" className="send__tick" viewBox="0 0 24 24">

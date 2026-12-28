@@ -7,6 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import { MacWindow } from "@/components/MacWindow";
 import { SkeletonImg } from "@/components/SkeletonImg";
+import { unbroken } from "@/components/unbroken";
 import { liveProjects, type PortfolioProject } from "@/data/portfolio";
 import { hostname } from "@/lib/format";
 
@@ -30,7 +31,7 @@ function Site({ project }: { project: PortfolioProject }) {
       <article aria-labelledby={`${project.id}-title`} className="site">
         <div className="site__text">
           <h3 id={`${project.id}-title`}>{project.title}</h3>
-          <p className="site__summary">{project.summary}</p>
+          <p className="site__summary">{unbroken(project.summary)}</p>
           <dl className="site__facts">
             <div>
               <dt>Kind</dt>
@@ -48,7 +49,7 @@ function Site({ project }: { project: PortfolioProject }) {
             ) : null}
             <div>
               <dt>Includes</dt>
-              <dd>{project.tags.join(", ")}</dd>
+              <dd>{unbroken(project.tags.join(", "))}</dd>
             </div>
           </dl>
           <a
