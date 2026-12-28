@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <style>
-    .t { stroke: #14171d }
+    .t { stroke: #191617 }
     .h { fill: #fff }
-    .a { stroke: #0b5fcb }
-    .n { fill: #0b5fcb }
+    .a { stroke: #812135 }
+    .n { fill: #812135 }
     @media (prefers-color-scheme: dark) {
-      .t { stroke: #f1f4f9 }
-      .h { fill: #171b23 }
-      .a { stroke: #78b4ff }
-      .n { fill: #78b4ff }
+      .t { stroke: #f6f3f4 }
+      .h { fill: #1e191b }
+      .a { stroke: #de9ea0 }
+      .n { fill: #de9ea0 }
     }
   </style>
   <g class="t" stroke-linecap="round" stroke-linejoin="round">

@@ -82,7 +82,7 @@
   width: 6px;
   height: 18%;
   border-radius: 9px;
-  background: rgb(20 27 40 / 0.45);
+  background: rgb(32 25 25 / 0.45);
   opacity: 0;
   transition:
     opacity 200ms ease,

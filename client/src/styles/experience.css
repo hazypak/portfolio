@@ -47,9 +47,9 @@
   gap: 0.15rem;
   aspect-ratio: 2.7;
   border-radius: 3px;
-  background: linear-gradient(#ffffff, #eef2f8);
-  color: #14171d;
-  box-shadow: 0 26px 30px -16px rgb(12 26 56 / 0.5);
+  background: linear-gradient(#ffffff, #f4f0f2);
+  color: #191617;
+  box-shadow: 0 26px 30px -16px rgb(44 19 22 / 0.5);
 }
 
 /* The back half of the fold, seen just above the front. */
@@ -58,7 +58,7 @@
   position: absolute;
   inset: -7% 1.6% auto;
   height: 8%;
-  background: #cfd8e6;
+  background: #ddd5d8;
   clip-path: polygon(2% 0, 98% 0, 100% 100%, 0 100%);
 }
 
@@ -73,7 +73,7 @@
 .placard small {
   font-size: clamp(0.8rem, 2.6vw, 0.98rem);
   font-weight: 540;
-  color: #4a5262;
+  color: #494141;
 }
 
 .mun__detail h4 {

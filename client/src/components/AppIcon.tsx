@@ -43,12 +43,12 @@ const drawn: Record<string, React.ReactNode> = {
   ),
   terminal: (
     <svg viewBox="0 0 48 48">
-      <rect fill="#1f2736" height="48" width="48" />
-      <path d="M0 0h48v11H0z" fill="#56647d" />
+      <rect fill="#2c2525" height="48" width="48" />
+      <path d="M0 0h48v11H0z" fill="#584143" />
       <path
         d="m11 20 7 6.5-7 6.5M23 34h13"
         fill="none"
-        stroke="#8ec1ff"
+        stroke="#dab2b3"
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth="3.4"
@@ -57,12 +57,12 @@ const drawn: Record<string, React.ReactNode> = {
   ),
   game: (
     <svg shapeRendering="crispEdges" viewBox="0 0 16 16">
-      <rect fill="#b9d3f3" height="16" width="16" />
-      <path d="M0 13h16v3H0z" fill="#4d7fc4" />
-      <path d="M7 2h2v2H7z" fill="#39a9e6" />
-      <path d="M4 4h8v7H4zM3 6h1v2H3zM12 6h1v2h-1zM5 11h2v1H5zM9 11h2v1H9z" fill="#2f86ff" />
-      <path d="M5 5h6v4H5z" fill="#0d1424" />
-      <path d="M6 6h1v2H6zM9 6h1v2H9z" fill="#e6f2ff" />
+      <rect fill="#dfcbcb" height="16" width="16" />
+      <path d="M0 13h16v3H0z" fill="#8a4c54" />
+      <path d="M7 2h2v2H7z" fill="#c09092" />
+      <path d="M4 4h8v7H4zM3 6h1v2H3zM12 6h1v2h-1zM5 11h2v1H5zM9 11h2v1H9z" fill="#b35b67" />
+      <path d="M5 5h6v4H5z" fill="#1e1112" />
+      <path d="M6 6h1v2H6zM9 6h1v2H9z" fill="#f7eef1" />
     </svg>
   ),
   about: (
@@ -73,11 +73,11 @@ const drawn: Record<string, React.ReactNode> = {
   guestbook: (
     <svg viewBox="0 0 48 48">
       <rect fill="#ffffff" height="48" width="48" />
-      <path d="M0 0h48v10H0z" fill="#1c5fd1" />
+      <path d="M0 0h48v10H0z" fill="#842237" />
       <path
         d="M9 33c4-13 9-13 8-5s4 6 7-2 6-5 5 1 4 5 10 1"
         fill="none"
-        stroke="#14171d"
+        stroke="#191617"
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth="3"
@@ -86,12 +86,12 @@ const drawn: Record<string, React.ReactNode> = {
   ),
   mail: (
     <svg viewBox="0 0 48 48">
-      <rect fill="#e9edf3" height="48" width="48" />
+      <rect fill="#efebed" height="48" width="48" />
       <rect
         fill="#fff"
         height="21"
         rx="3"
-        stroke="#1c5fd1"
+        stroke="#842237"
         strokeWidth="2.6"
         width="30"
         x="9"
@@ -100,7 +100,7 @@ const drawn: Record<string, React.ReactNode> = {
       <path
         d="m10.5 16 13.5 10.5L37.5 16"
         fill="none"
-        stroke="#1c5fd1"
+        stroke="#842237"
         strokeLinejoin="round"
         strokeWidth="2.6"
       />

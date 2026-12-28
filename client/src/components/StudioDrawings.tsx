@@ -105,8 +105,8 @@ function Burst() {
       <defs>
         <radialGradient id="burst-core">
           <stop offset="0" stopColor="#fff" />
-          <stop offset="0.3" stopColor="#bcdcff" />
-          <stop offset="1" stopColor="#2f7ae6" stopOpacity="0" />
+          <stop offset="0.3" stopColor="#e9d1d2" />
+          <stop offset="1" stopColor="#9b3c4c" stopOpacity="0" />
         </radialGradient>
       </defs>
       <circle className="burst__ring burst__ring--broken" pathLength={100} r="134" style={step(1)} />

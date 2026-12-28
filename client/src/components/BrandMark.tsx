@@ -1,4 +1,4 @@
-/** The Neural Anchor mark: text colour with a blue inner arch. */
+/** The Neural Anchor mark: text colour with an accent inner arch. */
 const NODES = [
   [64, 12],
   [31, 27],

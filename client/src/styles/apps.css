@@ -1,12 +1,12 @@
 /* ---------- Terminal: dark in both themes */
 .desk-window--terminal .window {
-  --bar: #262d3a;
-  --surface: #141922;
-  --text: #eef2f8;
-  --muted: #a3adbd;
-  --accent: #8ec1ff;
-  --line: rgb(226 236 255 / 0.1);
-  --line-strong: rgb(226 236 255 / 0.22);
+  --bar: #322b2b;
+  --surface: #1d1719;
+  --text: #f4f0f2;
+  --muted: #b3aaaa;
+  --accent: #dab2b3;
+  --line: rgb(241 233 233 / 0.1);
+  --line-strong: rgb(241 233 233 / 0.22);
   color: var(--text);
 }
 
@@ -232,7 +232,7 @@
   font-size: 0.88rem;
   line-height: 1.35;
   translate: -50% 0;
-  box-shadow: 0 10px 24px -12px rgb(20 36 66 / 0.5);
+  box-shadow: 0 10px 24px -12px rgb(54 29 32 / 0.5);
   transition: transform 160ms var(--ease-out);
 }
 

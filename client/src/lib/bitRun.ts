@@ -87,7 +87,7 @@ export class BitRunner {
     const css = getComputedStyle(document.documentElement);
     for (const name of ["page", "arch-1-out", "arch-2-out", "arch-4-out", "arch-6-in", "text"])
       this.colors[name] = css.getPropertyValue(`--${name}`).trim();
-    this.colors.leg = css.colorScheme === "dark" ? "#8b97b0" : "#23293a";
+    this.colors.leg = css.colorScheme === "dark" ? "#a29393" : "#332627";
     if (this.phase !== "running") this.y = this.ground - BIT.h;
     this.draw();
   }
@@ -243,8 +243,8 @@ export class BitRunner {
     const y = Math.round(thing.y);
     const beat = this.ticks % 16 < 8;
     if (thing.kind === "spark") {
-      this.rects([[2, 0, 2, 6], [0, 2, 6, 2], [1, 1, 4, 4]], x, y, "#1d8fe0");
-      this.rects([[2, 2, 2, 2]], x, y, "#e6f7ff");
+      this.rects([[2, 0, 2, 6], [0, 2, 6, 2], [1, 1, 4, 4]], x, y, "#a7626a");
+      this.rects([[2, 2, 2, 2]], x, y, "#faf1f5");
       return;
     }
     for (const dx of thing.kind === "pair" ? [0, 10] : [0]) {
@@ -265,11 +265,11 @@ export class BitRunner {
     const leg = this.colors.leg!;
     this.rects(beat ? [[4, 12, 2, 1], [10, 12, 2, 2]] : [[4, 12, 2, 2], [10, 12, 2, air ? 1 : 2]], x, y, leg);
     this.rects([[7, 2, 2, 1]], x, y, leg);
-    this.rects([[7, 0, 2, 2]], x, y, over ? "#c62f45" : "#39a9e6");
-    this.rects(BIT_BODY, x, y, "#2f86ff");
-    this.rects([[3, 4, 3, 1], [2, 5, 1, 2]], x, y, "#93c4ff");
-    this.rects([[13, 5, 1, 6], [3, 11, 10, 1]], x, y, "#1a63d4");
-    this.rects([[4, 5, 8, 4]], x, y, "#0d1424");
-    this.rects(over ? [[5, 7, 2, 1], [9, 7, 2, 1]] : [[6, 6, 2, 2], [10, 6, 2, 2]], x, y, "#e6f2ff");
+    this.rects([[7, 0, 2, 2]], x, y, over ? "#c62f45" : "#c09092");
+    this.rects(BIT_BODY, x, y, "#b35b67");
+    this.rects([[3, 4, 3, 1], [2, 5, 1, 2]], x, y, "#dbb6b7");
+    this.rects([[13, 5, 1, 6], [3, 11, 10, 1]], x, y, "#872539");
+    this.rects([[4, 5, 8, 4]], x, y, "#1e1112");
+    this.rects(over ? [[5, 7, 2, 1], [9, 7, 2, 1]] : [[6, 6, 2, 2], [10, 6, 2, 2]], x, y, "#f7eef1");
   }
 }

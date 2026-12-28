@@ -1,6 +1,6 @@
 /*
- * Cool graphite and paper with one blue. Dark mode is blue-black, not flat
- * black. The arch colours run from the page colour to the accent.
+ * Pearl grey, burgundy and soft rose. Dark mode is a near-black with a breath
+ * of wine in it. The arch colours run from the page colour to the accent.
  */
 @font-face {
   font-family: "Mona Sans";
@@ -21,48 +21,48 @@
 }
 
 :root {
-  --page: #f2f4f7;
+  --page: #f5f3f4;
   --surface: #ffffff;
-  --fill: #e6e9ef;
-  --bar: #eceff4;
-  --text: #14171d;
-  --muted: #565d6b;
-  --accent: #0b5fcb;
-  --accent-fill: #0b5fcb;
-  --accent-fill-hover: #094fa9;
+  --fill: #ebe8e9;
+  --bar: #f1eeef;
+  --text: #191617;
+  --muted: #534b4c;
+  --accent: #812135;
+  --accent-fill: #812135;
+  --accent-fill-hover: #671728;
   --on-accent: #ffffff;
-  --line: rgb(20 27 40 / 0.1);
-  --line-strong: rgb(20 27 40 / 0.2);
+  --line: rgb(32 25 25 / 0.1);
+  --line-strong: rgb(32 25 25 / 0.2);
   --glass: rgb(255 255 255 / 0.62);
   --glass-line: rgb(255 255 255 / 0.7);
   --danger: #b3261e;
   --ok: #17713c;
-  --skel: #dfe3ea;
-  --skel-hi: #eef1f5;
-  --dot: rgb(30 50 84 / 0.26);
-  --band: #11161f;
+  --skel: #e6e1e3;
+  --skel-hi: #f2f0f1;
+  --dot: rgb(70 41 44 / 0.26);
+  --band: #1a1416;
 
   --shadow-window:
-    0 0 0 0.5px rgb(20 30 50 / 0.22), 0 2px 6px rgb(20 30 50 / 0.08),
-    0 28px 56px -18px rgb(20 36 66 / 0.34);
+    0 0 0 0.5px rgb(42 25 27 / 0.22), 0 2px 6px rgb(42 25 27 / 0.08),
+    0 28px 56px -18px rgb(54 29 32 / 0.34);
   --shadow-front:
-    0 0 0 0.5px rgb(20 30 50 / 0.26), 0 4px 10px rgb(20 30 50 / 0.1),
-    0 44px 80px -22px rgb(20 36 66 / 0.5);
+    0 0 0 0.5px rgb(42 25 27 / 0.26), 0 4px 10px rgb(42 25 27 / 0.1),
+    0 44px 80px -22px rgb(54 29 32 / 0.5);
 
-  --arch-0-out: #eef2f9;
-  --arch-0-in: #dbe4f1;
-  --arch-1-out: #e6edf8;
-  --arch-1-in: #cbd9ec;
-  --arch-2-out: #d9e5f6;
-  --arch-2-in: #b7cbe7;
-  --arch-3-out: #c8daf2;
-  --arch-3-in: #a0bbe0;
-  --arch-4-out: #b4cded;
-  --arch-4-in: #87a9d8;
-  --arch-5-out: #9dbde7;
-  --arch-5-in: #7099d0;
-  --arch-6-out: #88afe0;
-  --arch-6-in: #6590ca;
+  --arch-0-out: #f5f0f2;
+  --arch-0-in: #e9e1e4;
+  --arch-1-out: #f1eaed;
+  --arch-1-in: #ded5d6;
+  --arch-2-out: #e9e1e1;
+  --arch-2-in: #d6c4c5;
+  --arch-3-out: #e3d4d4;
+  --arch-3-in: #cab2b3;
+  --arch-4-out: #d9c5c5;
+  --arch-4-in: #bc9e9f;
+  --arch-5-out: #ceb3b4;
+  --arch-5-in: #af8d8e;
+  --arch-6-out: #caa0a1;
+  --arch-6-in: #9c7074;
   --arch-edge: rgb(255 255 255 / 0.8);
 
   --font: "Mona Sans", "Mona Fallback", system-ui, sans-serif;
@@ -79,47 +79,47 @@
 }
 
 :root[data-theme="dark"] {
-  --page: #0d1015;
-  --surface: #171b23;
-  --fill: #252b36;
-  --bar: #20252f;
-  --text: #f1f4f9;
-  --muted: #a3abba;
-  --accent: #78b4ff;
-  --accent-fill: #1f6bd8;
-  --accent-fill-hover: #2f7ae6;
-  --line: rgb(226 236 255 / 0.1);
-  --line-strong: rgb(226 236 255 / 0.2);
-  --glass: rgb(26 32 43 / 0.62);
-  --glass-line: rgb(226 236 255 / 0.13);
+  --page: #120f10;
+  --surface: #1e191b;
+  --fill: #2f292c;
+  --bar: #292326;
+  --text: #f6f3f4;
+  --muted: #b1a8ac;
+  --accent: #de9ea0;
+  --accent-fill: #8d2d3f;
+  --accent-fill-hover: #9b3c4c;
+  --line: rgb(241 233 233 / 0.1);
+  --line-strong: rgb(241 233 233 / 0.2);
+  --glass: rgb(36 30 33 / 0.62);
+  --glass-line: rgb(241 233 233 / 0.13);
   --danger: #ff9b91;
   --ok: #74d69b;
-  --skel: #252b36;
-  --skel-hi: #333b49;
-  --dot: rgb(168 196 240 / 0.24);
-  --band: #141922;
+  --skel: #2f292c;
+  --skel-hi: #322b2b;
+  --dot: rgb(214 187 188 / 0.24);
+  --band: #1d1719;
 
   --shadow-window:
-    0 0 0 0.5px rgb(0 0 0 / 0.8), inset 0 0 0 0.5px rgb(226 236 255 / 0.16),
+    0 0 0 0.5px rgb(0 0 0 / 0.8), inset 0 0 0 0.5px rgb(241 233 233 / 0.16),
     0 28px 56px -18px rgb(0 0 0 / 0.7);
   --shadow-front:
-    0 0 0 0.5px rgb(0 0 0 / 0.9), inset 0 0 0 0.5px rgb(226 236 255 / 0.22),
+    0 0 0 0.5px rgb(0 0 0 / 0.9), inset 0 0 0 0.5px rgb(241 233 233 / 0.22),
     0 44px 80px -20px rgb(0 0 0 / 0.85);
 
-  --arch-0-out: #11161f;
-  --arch-0-in: #0c1016;
-  --arch-1-out: #151d2a;
-  --arch-1-in: #0f151e;
-  --arch-2-out: #1a2637;
-  --arch-2-in: #131c29;
-  --arch-3-out: #203248;
-  --arch-3-in: #182638;
-  --arch-4-out: #28405f;
-  --arch-4-in: #1d324c;
-  --arch-5-out: #315178;
-  --arch-5-in: #243f61;
-  --arch-6-out: #3b6291;
-  --arch-6-in: #2d4d76;
-  --arch-edge: rgb(150 190 255 / 0.14);
+  --arch-0-out: #1a1416;
+  --arch-0-in: #120f10;
+  --arch-1-out: #221b1b;
+  --arch-1-in: #181315;
+  --arch-2-out: #302122;
+  --arch-2-in: #201a1a;
+  --arch-3-out: #3f2a2c;
+  --arch-3-in: #302021;
+  --arch-4-out: #44272a;
+  --arch-4-in: #41292b;
+  --arch-5-out: #4d292d;
+  --arch-5-in: #452529;
+  --arch-6-out: #62363b;
+  --arch-6-in: #4a252a;
+  --arch-edge: rgb(217 177 178 / 0.14);
   color-scheme: dark;
 }

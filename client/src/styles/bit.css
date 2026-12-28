@@ -1,12 +1,12 @@
 /* ---------- Bit */
 .bit {
-  --bit-body: #2f86ff;
-  --bit-light: #93c4ff;
-  --bit-shade: #1a63d4;
-  --bit-visor: #0d1424;
-  --bit-eye: #e6f2ff;
-  --bit-leg: #23293a;
-  --bit-bulb: #7fd4ff;
+  --bit-body: #b35b67;
+  --bit-light: #dbb6b7;
+  --bit-shade: #872539;
+  --bit-visor: #1e1112;
+  --bit-eye: #f7eef1;
+  --bit-leg: #332627;
+  --bit-bulb: #e4bcbd;
   position: absolute;
   bottom: calc(100% - 1px);
   right: 1.5rem;
@@ -15,7 +15,7 @@
 }
 
 [data-theme="dark"] .bit {
-  --bit-leg: #56617a;
+  --bit-leg: #553f41;
 }
 
 .bit__button {

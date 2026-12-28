@@ -1,15 +1,15 @@
 /* A dark band in both themes. Its windows always use the dark palette. */
 .systems {
-  --surface: #1a202b;
-  --bar: #232a37;
-  --fill: #2b3341;
-  --text: #f1f4f9;
-  --muted: #a7b0c0;
-  --accent: #7fb8ff;
-  --line: rgb(226 236 255 / 0.1);
-  --line-strong: rgb(226 236 255 / 0.24);
+  --surface: #241e21;
+  --bar: #2f2828;
+  --fill: #383131;
+  --text: #f6f3f4;
+  --muted: #b6acad;
+  --accent: #dfa2a5;
+  --line: rgb(241 233 233 / 0.1);
+  --line-strong: rgb(241 233 233 / 0.24);
   --shadow-window:
-    0 0 0 0.5px rgb(0 0 0 / 0.7), inset 0 0 0 0.5px rgb(226 236 255 / 0.18),
+    0 0 0 0.5px rgb(0 0 0 / 0.7), inset 0 0 0 0.5px rgb(241 233 233 / 0.18),
     0 28px 56px -20px rgb(0 0 0 / 0.75);
 
   --rise: clamp(8rem, 24vw, 21rem);
@@ -21,7 +21,7 @@
 }
 
 /*
- * The band comes up as one big curve. Its edge is a wide, soft blue glow with
+ * The band comes up as one big curve. Its edge is a wide, soft rose glow with
  * no line in it, so the page above and the band below melt together.
  */
 .systems::before {
@@ -42,11 +42,11 @@
 }
 
 .systems {
-  --glow: #5b93e6;
+  --glow: #b58386;
 }
 
 [data-theme="dark"] .systems {
-  --glow: #2c63b4;
+  --glow: #762f3a;
 }
 
 /* The curve stands tall as it arrives and settles as you read on. */
@@ -165,8 +165,8 @@
 }
 
 .node--accent rect {
-  fill: #1f6bd8;
-  stroke: #5b9cf5;
+  fill: #8d2d3f;
+  stroke: #c18b8d;
 }
 
 .diagram__wire,
