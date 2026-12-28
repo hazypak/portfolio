@@ -8,11 +8,17 @@ import { MacWindow } from "@/components/MacWindow";
 import { SkeletonImg } from "@/components/SkeletonImg";
 import { unbroken } from "@/components/unbroken";
 import { liveProjects, type PortfolioProject } from "@/data/portfolio";
+import { type Status, describeAll, describeSite, useSiteStatus } from "@/hooks/useSiteStatus";
 import { useInView } from "@/hooks/useInView";
 import { pinnedTop } from "@/lib/cascade";
 import { hostname } from "@/lib/format";
 
-function Site({ project }: { project: PortfolioProject }) {
+interface SiteProps {
+  project: PortfolioProject;
+  status: Status | null | undefined;
+}
+
+function Site({ project, status }: SiteProps) {
   const href = project.href!;
   // A full-page picture scrolls under the pointer, or by itself on a touch screen.
   const [shots, inView] = useInView<HTMLDivElement>();
@@ -53,6 +59,10 @@ function Site({ project }: { project: PortfolioProject }) {
             <div>
               <dt>Includes</dt>
               <dd>{unbroken(project.tags.join(", "))}</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>{describeSite(status, project.id)}</dd>
             </div>
           </dl>
           <a
@@ -103,6 +113,7 @@ function uncover(event: React.FocusEvent<HTMLLIElement>) {
 }
 
 export function Work() {
+  const status = useSiteStatus();
   return (
     <section aria-labelledby="work-heading" className="section work" id="work">
       <div className="wrap section__head">
@@ -110,6 +121,7 @@ export function Work() {
         <p>
           Built and deployed by me. Two are for businesses, and three are products
           of my own.
+          {status ? ` ${describeAll(status)}` : null}
         </p>
       </div>
       <ol className="wrap cascade">
@@ -120,7 +132,7 @@ export function Work() {
             onFocus={uncover}
             style={{ "--i": i, "--back": liveProjects.length - 1 - i } as React.CSSProperties}
           >
-            <Site project={project} />
+            <Site project={project} status={status} />
           </li>
         ))}
       </ol>

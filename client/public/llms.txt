@@ -1,17 +1,23 @@
 # Muhammad Hazqeel Abdullah
 
-> Full-stack developer and AI systems builder in the United Arab Emirates. Builds booking portals, CRMs, web infrastructure and AI systems for businesses, plus products and automation.
+> Full-stack developer and AI systems builder in the United Arab Emirates. Builds booking portals, CRMs, web infrastructure and AI systems for businesses, plus products and automation. Also a Roblox developer, VFX artist and HUD/UI/UX designer who makes AI videos.
 
 ## Featured work
 - [Shabab Al Khor Mobility Car Wash](https://shababalkhor.vercel.app/) (Khorfakkan, UAE): end-to-end appointment booking portal and custom CRM with online payments and real-time scheduling. Role: full-stack developer & solutions architect.
 - [Micro Freelance Hub](https://micro-freelance-hub.vercel.app/), live as GigBridge: full-stack Next.js and Supabase marketplace for student freelancers.
 - [Chassis Decoder](https://chassis-decoder.vercel.app/): automotive VIN and chassis number decoder.
 - [Pixel Planet Healers](https://pixel-planet-healers.lovable.app/), live as Eco Guardian: interactive environmental web game.
-- [This portfolio](https://hazqeel.vercel.app/): a working Mac-style desktop with a real terminal and a small game, built with React, CSS, SVG and canvas, pre-rendered to static HTML, with a strict content security policy and a rate-limited contact API.
+- [This portfolio](https://hazqeel.vercel.app/): a working Mac-style desktop with a real terminal, a small game, a guestbook visitors can draw in and a live check of the sites above, built with React, CSS, SVG and canvas, pre-rendered to static HTML, with a strict content security policy and a rate-limited contact API.
 
 ## Infrastructure and automation
 - [Virgo Lubes](https://www.virgolubes.com/): corporate website, technical SEO, analytics, domains, DNS and hosting. Role: digital infrastructure lead & web developer.
 - Local multi-agent workflows with Ollama; scheduled content and order-processing pipelines.
+
+## Studio
+- Roblox games: design, building and scripting.
+- HUD, UI and UX for games.
+- Visual effects (VFX).
+- AI videos.
 
 ## Credentials
 - Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate (Oracle Certified Foundations Associate), issued by Oracle University on 29 October 2025, valid until 29 October 2027. Credential ID 323400890OCI25AICFA. [Certificate PDF](https://hazqeel.vercel.app/certificates/oracle-oci-ai-foundations-2025.pdf)

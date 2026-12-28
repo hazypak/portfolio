@@ -50,6 +50,8 @@ export const profile = {
   location: "United Arab Emirates",
   intro:
     "I build the booking portals, CRMs, web infrastructure and AI systems that businesses run on, and I stay on to keep them running after launch.",
+  /** Its own line, so the text above never rewraps when the font arrives. */
+  introAlso: "I also make Roblox games and AI videos.",
   github: "https://github.com/hazypak",
 } as const;
 
@@ -66,6 +68,7 @@ export const specSheet: readonly SpecRow[] = [
     value: "virgolubes.com: SEO, analytics, DNS, hosting",
     href: "https://www.virgolubes.com/",
   },
+  { label: "Also making", value: "Roblox games, VFX, game UI, AI videos" },
   { label: "Studying", value: "A-Level Mathematics, Physics, Chemistry" },
   {
     label: "Certified",
@@ -146,7 +149,7 @@ export const groups: readonly ProjectGroup[] = [
     eyebrow: "More systems",
     title: "Infrastructure and automation",
     description:
-      "This site, and the background pipelines and AI agents I run.",
+      "AI agents and pipelines I built and run privately, and the site you're on.",
     projects: [
       {
         id: "developer-lab",
@@ -179,6 +182,30 @@ export const groups: readonly ProjectGroup[] = [
     ],
   },
 ];
+
+/** In his own words (29 Dec 2026): Roblox developer, VFX artist, HUD, UI, UX, AI videos. */
+export const studio = [
+  {
+    id: "roblox-games",
+    title: "Roblox games",
+    text: "I design, build and script games on Roblox.",
+  },
+  {
+    id: "game-ui",
+    title: "HUD, UI and UX",
+    text: "Health bars, menus and buttons that stay clear while the game keeps moving.",
+  },
+  {
+    id: "vfx",
+    title: "Visual effects",
+    text: "Bursts, trails and impacts, timed to what is happening on screen.",
+  },
+  {
+    id: "ai-videos",
+    title: "AI videos",
+    text: "Videos made with AI tools, from the first prompt to the finished cut.",
+  },
+] as const;
 
 /** As written by the user (29 Nov 2026). */
 export const mun = {
@@ -328,6 +355,18 @@ export const claudeBadges: readonly Certificate[] = [
     "8d658e9f118154268898e085dfd701ac"
   ),
 ];
+
+/** This site's own Lighthouse scores out of 100, measured on the production build; the lower of two runs. */
+export const lighthouse = {
+  measured: "2026-12-29",
+  scores: [
+    ["Speed", 98],
+    ["Accessibility", 100],
+    ["Good practice", 100],
+    ["SEO", 100],
+  ],
+  phoneSpeed: 93,
+} as const;
 
 export const projectCount =
   liveProjects.length +

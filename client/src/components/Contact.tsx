@@ -14,6 +14,7 @@ const starters = [
   ["CRM", "I want a simple CRM to track customers, visits and follow-ups."],
   ["AI automation", "I'd like to automate a repetitive workflow with AI agents."],
   ["Domains and hosting", "I need help with domains, DNS and hosting for an existing site."],
+  ["Roblox or video", "I need a Roblox game, game UI, effects or an AI video."],
 ] as const;
 
 const BIT_LINES = [
@@ -93,10 +94,10 @@ export function Contact() {
       <div className="wrap contact__grid">
         <div className="contact__text">
           <h2 id="contact-heading">
-            Need a booking flow, a website or an AI system?
+            Need a website, an AI system or a game?
           </h2>
           <p>
-            Tell me what the business does and where it&apos;s stuck. Pick a line to
+            Tell me what you&apos;re making and where it&apos;s stuck. Pick a line to
             start with, or write your own.
           </p>
           <ul className="starters">
@@ -199,20 +200,6 @@ export function Contact() {
           </MacWindow>
         </div>
       </div>
-
-      <footer className="wrap footer">
-        <p>
-          © {profile.firstName} {profile.lastName} {profile.familyName}
-        </p>
-        <p className="footer__links">
-          <a className="link" href={profile.github} rel="noopener noreferrer" target="_blank">
-            GitHub
-          </a>
-          <a className="link" href="#top">
-            Back to the top
-          </a>
-        </p>
-      </footer>
     </section>
   );
 }

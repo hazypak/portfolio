@@ -1,12 +1,16 @@
 @import "./tokens.css";
 @import "./base.css";
 @import "./chrome.css";
+@import "./menu.css";
 @import "./bit.css";
 @import "./desktop.css";
 @import "./apps.css";
 @import "./work.css";
 @import "./systems.css";
+@import "./studio.css";
 @import "./experience.css";
 @import "./certificates.css";
+@import "./guestbook.css";
 @import "./contact.css";
+@import "./footer.css";
 @import "./boot.css";

@@ -3,7 +3,7 @@
   isolation: isolate;
   overflow: hidden;
   margin-top: clamp(4rem, 8vw, 7rem);
-  padding-top: clamp(5rem, 10vw, 8.5rem);
+  padding-block: clamp(5rem, 10vw, 8.5rem) clamp(4rem, 8vw, 7rem);
 }
 
 /* The wallpaper rises out of the page above, with no hard edge. */
@@ -215,24 +215,4 @@
   .contact__form {
     margin-top: 4rem;
   }
-}
-
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.75rem 2rem;
-  margin-top: clamp(4rem, 8vw, 7rem);
-  padding-bottom: 1.75rem;
-  font-size: 0.95rem;
-}
-
-.footer__links {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.footer__links .link {
-  padding-block: 0.6rem;
-  margin-block: -0.6rem;
 }

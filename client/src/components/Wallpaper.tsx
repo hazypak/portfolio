@@ -1,11 +1,10 @@
+import { CX, RADII, SPRING } from "@/lib/arches";
+
 /**
  * The desktop wallpaper: the arches of the brand mark, nested like cut paper,
- * under a wide dot grid. Static SVG coloured by theme tokens.
+ * under a wide dot grid. SVG coloured by theme tokens.
+ * On the first screen the arches ring when pressed (see lib/arches.ts).
  */
-const RADII = [820, 690, 565, 445, 330, 220, 120] as const;
-const CX = 1010;
-const SPRING = 800;
-
 const arch = (r: number) =>
   `M${CX - r} 1000V${SPRING}a${r} ${r} 0 0 1 ${2 * r} 0V1000Z`;
 

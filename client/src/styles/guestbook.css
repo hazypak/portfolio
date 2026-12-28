@@ -1,0 +1,199 @@
+/* ---------- Guestbook: a wall of paper cards beside a sheet to draw on */
+.guestbook {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 5vw, 4.5rem);
+}
+
+.guestbook__wall {
+  min-width: 0;
+}
+
+.guestbook__wall > p {
+  margin-top: 1rem;
+  max-width: 30rem;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.25rem);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: clamp(0.8rem, 2.5vw, 1.5rem);
+  margin-top: 2rem;
+}
+
+/* Paper stays white in the dark, so every ink can be read on it. */
+.note {
+  border-radius: 4px;
+  background: #fff;
+  padding: 0.75rem 0.9rem 0.85rem;
+  color: #14171d;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  box-shadow:
+    0 0 0 0.5px rgb(20 30 50 / 0.16),
+    0 14px 26px -14px rgb(20 36 66 / 0.45);
+}
+
+.note:nth-child(odd) {
+  rotate: -1.2deg;
+}
+
+.note:nth-child(3n + 2) {
+  rotate: 1deg;
+}
+
+.note__text {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.note__name {
+  margin-top: 0.2rem;
+  font-size: 0.86rem;
+  font-weight: 640;
+}
+
+.note__wait {
+  font-size: 0.8rem;
+  color: #565d6b;
+}
+
+.ink {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- The sheet */
+.signer {
+  align-self: start;
+}
+
+.pad {
+  position: relative;
+}
+
+.pad__sheet {
+  background:
+    radial-gradient(rgb(30 50 84 / 0.16) 1.1px, transparent 1.5px) 0 0 / 20px 20px,
+    #fff;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.pad__hint {
+  position: absolute;
+  top: 32%;
+  right: 0;
+  left: 0;
+  text-align: center;
+  font-size: 1.05rem;
+  color: #565d6b;
+  pointer-events: none;
+}
+
+.pad__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-block: 1px solid var(--line);
+  background: var(--bar);
+  padding: 0.3rem 0.75rem;
+}
+
+.pad__inks {
+  display: flex;
+  margin-right: auto;
+}
+
+.pad__inks button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.pad__inks button::before {
+  content: "";
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 2px solid var(--bar);
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--line-strong);
+  transition: box-shadow 140ms ease;
+}
+
+.pad__inks button[aria-pressed="true"]::before {
+  box-shadow: 0 0 0 2px var(--text);
+}
+
+.pad__full {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.pad__action {
+  min-height: 2.75rem;
+  padding-inline: 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 560;
+  color: var(--accent);
+}
+
+.pad__action:disabled {
+  color: var(--muted);
+}
+
+.signer__fields {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem 1.25rem 1.2rem;
+}
+
+.signer__fields label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.signer__fields input {
+  width: 100%;
+  height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--page);
+  padding-inline: 0.75rem;
+  font-size: 1rem;
+}
+
+.signer__fields input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+@media (min-width: 560px) {
+  .signer__fields {
+    grid-template-columns: 2fr 3fr;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 999px) {
+  .notes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .guestbook {
+    grid-template-columns: 6fr 5fr;
+  }
+}

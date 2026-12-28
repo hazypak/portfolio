@@ -30,11 +30,13 @@ type AppId = (typeof apps)[number]["id"];
 const LINES_DESKTOP = [
   "Drag a window by its title bar.",
   "Press an icon in the Dock and I'll hop over.",
+  "Press the arches behind me. They ring.",
   "Fancy a game? Open Bit Run.",
   "Need something built? The form is at the bottom.",
 ];
 const LINES_PHONE = [
   "Tap an icon and I'll hop over.",
+  "Press the arches behind me. They ring.",
   "Fancy a game? Open Bit Run.",
   "Need something built? The form is at the bottom.",
 ];
@@ -278,6 +280,14 @@ export function Desktop() {
             </li>
           ))}
           <li className="dock__mail">
+            <a aria-label="Sign the guestbook" className="dock__app" href="#guestbook">
+              <AppIcon id="guestbook" />
+              <span aria-hidden="true" className="dock__tip">
+                Sign the guestbook
+              </span>
+            </a>
+          </li>
+          <li>
             <a aria-label="Write to me" className="dock__app" href="#contact">
               <AppIcon id="mail" />
               <span aria-hidden="true" className="dock__tip">

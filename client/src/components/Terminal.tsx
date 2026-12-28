@@ -12,6 +12,8 @@ import {
   specSheet,
 } from "@/data/portfolio";
 import { siteHeaders } from "@/data/siteHeaders";
+import { describeSite, useSiteStatus } from "@/hooks/useSiteStatus";
+import { playArches } from "@/lib/arches";
 import { goToSite } from "@/lib/cascade";
 import { hostname } from "@/lib/format";
 import { toggleTheme } from "@/lib/theme";
@@ -25,16 +27,20 @@ interface Entry {
 const HELP = [
   ["sites", "the live sites, press one to see it"],
   ["open <name>", "open a site in a new tab"],
+  ["status", "are the sites up right now?"],
   ["about", "what I do and study"],
+  ["studio", "Roblox games, effects, videos"],
   ["certs", "my certificates"],
   ["headers", "this site's security headers"],
   ["theme", "switch light and dark"],
   ["play", "help Bit jump over bugs"],
+  ["chime", "ring the arches"],
+  ["guestbook", "draw me a card"],
   ["contact", "write to me"],
   ["clear", "empty this window"],
 ] as const;
 
-const CHIPS = ["help", "headers", "certs", "play"] as const;
+const CHIPS = ["help", "status", "headers", "play"] as const;
 
 const Rows = ({ rows }: { rows: readonly (readonly [string, string])[] }) => (
   <dl className="term__rows">
@@ -59,6 +65,11 @@ const Sites = () => (
     ))}
   </ul>
 );
+
+function StatusRows() {
+  const status = useSiteStatus();
+  return <Rows rows={liveProjects.map(site => [site.short!, describeSite(status, site.id)] as const)} />;
+}
 
 const FIRST: Entry = { id: 0, command: "sites", output: <Sites /> };
 
@@ -100,6 +111,18 @@ export function Terminal({ request, onPlay }: TerminalProps) {
         window.open(site.href, "_blank", "noopener,noreferrer");
         return `Opening ${hostname(site.href!)} in a new tab.`;
       }
+      case "status":
+        return <StatusRows />;
+      case "chime":
+        playArches();
+        return "Listen. You can press the arches yourself too.";
+      case "studio":
+      case "roblox":
+        jumpTo("studio");
+        return "Roblox games, game UI, visual effects and AI videos.";
+      case "guestbook":
+        jumpTo("guestbook");
+        return "The paper is further down the page.";
       case "about":
       case "whoami":
         return (

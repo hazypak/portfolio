@@ -10,15 +10,32 @@
   The theme is applied before paint by the external `/theme-init.js`, keeping the CSP free
   of inline scripts; the toggle's sound is synthesised locally with the Web Audio API.
 - Vulnerability reports: see `/.well-known/security.txt`.
-- **One function**, `api/contact.ts`:
-  - rejects cross-origin requests (allowlist: production domain, the deployment's own
+- **`api/status.ts`** reports whether five fixed addresses answer. It takes no input,
+  refuses query strings, and keeps one answer for five minutes (Vercel's cache, then memory),
+  so it can't be used to flood those sites.
+- **`api/contact.ts`**, the only function that accepts input:
+  - turns an address away after 20 requests in 10 minutes, before reading anything
+  - rejects cross-origin requests, and in production any without an `Origin` (allowlist: production domain, the deployment's own
     Vercel URLs, `ALLOWED_ORIGINS`; localhost outside production)
   - requires JSON, caps bodies at 8 KB, validates and normalises with Zod
   - strips control characters so names can't inject email headers
   - honeypot field: bot submissions get a fake success and nothing is sent
-  - rate limit of 5 messages per IP per 10 minutes (Upstash when configured,
-    per-instance memory otherwise)
+  - rate limit of 5 emails per IP per 10 minutes (Upstash when configured,
+    per-instance memory otherwise); an IPv6 /64 counts as one address
+  - daily ceilings that hold across servers without a database: each email takes one of a
+    fixed number of numbered slots, sent as Resend's `Idempotency-Key`, which Resend honours
+    once per 24 hours. One address gets 1 guestbook card and 3 messages a day; the whole site
+    sends at most 40 cards and 50 messages a day, counted apart so neither can block the other
+  - guestbook cards use the same endpoint and limits (24 KB): a name, a short note and
+    drawing points as whole numbers inside the sheet. The server draws the PNG itself, the card
+    is emailed for approval, and only `scripts/add-card.mjs` plus a deploy publishes it
   - forwards plain text only through Resend; visitor input is never rendered as HTML
+
+## If the site is attacked
+
+Vercel filters network floods on every plan and serves the pages from its cache. For a stubborn
+one, turn on Attack Mode in the Vercel dashboard (Firewall) until it stops. Functions are cut off
+after 20 seconds.
 
 ## Configuration
 

@@ -2,16 +2,10 @@
 import { Github, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/BrandMark";
+import { NavMenu, links } from "@/components/NavMenu";
 import { profile } from "@/data/portfolio";
 import { playThemeSwitch } from "@/lib/sfx";
 import { toggleTheme, useTheme } from "@/lib/theme";
-
-const links = [
-  { href: "#work", label: "Work" },
-  { href: "#systems", label: "Systems" },
-  { href: "#experience", label: "Model UN" },
-  { href: "#credentials", label: "Certificates" },
-] as const;
 
 const uaeTime = new Intl.DateTimeFormat("en-GB", {
   hour: "2-digit",
@@ -77,17 +71,7 @@ export function Header() {
           <BrandMark />
           <span>{profile.lastName}</span>
         </a>
-        <nav aria-label="Sections" className="header__nav">
-          {links.map(link => (
-            <a
-              aria-current={current === link.href ? "location" : undefined}
-              href={link.href}
-              key={link.href}
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        <NavMenu current={current} />
         <div className="header__right">
           <Clock />
           <a

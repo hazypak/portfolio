@@ -70,6 +70,20 @@ const drawn: Record<string, React.ReactNode> = {
       <BrandMark />
     </span>
   ),
+  guestbook: (
+    <svg viewBox="0 0 48 48">
+      <rect fill="#ffffff" height="48" width="48" />
+      <path d="M0 0h48v10H0z" fill="#1c5fd1" />
+      <path
+        d="M9 33c4-13 9-13 8-5s4 6 7-2 6-5 5 1 4 5 10 1"
+        fill="none"
+        stroke="#14171d"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="3"
+      />
+    </svg>
+  ),
   mail: (
     <svg viewBox="0 0 48 48">
       <rect fill="#e9edf3" height="48" width="48" />

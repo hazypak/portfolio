@@ -1,17 +1,17 @@
 /**
- * The systems with no public page to show, as two diagrams drawn from their own
- * descriptions, then a word on this site.
+ * A dark band that rises into the page as a soft, glowing curve. It holds a
+ * plain grid of tiles: a name, one sentence and one small drawing that moves
+ * when the tile comes on screen or the pointer enters it.
  */
-import { MacWindow } from "@/components/MacWindow";
-import { unbroken } from "@/components/unbroken";
-import { groups, type PortfolioProject } from "@/data/portfolio";
-import { useInView } from "@/hooks/useInView";
+import type { ReactNode } from "react";
+import { groups, lighthouse } from "@/data/portfolio";
+import { useReplay } from "@/hooks/useReplay";
+import { formatDate } from "@/lib/format";
 import { runInTerminal } from "@/lib/terminalEvent";
 
 const LANES = [70, 170, 270] as const;
 
 function AgentDiagram() {
-  const [ref, inView] = useInView<SVGSVGElement>();
   const paths = LANES.flatMap(y => [
     `M196 170C232 170 226 ${y} 262 ${y}`,
     `M366 ${y}C402 ${y} 396 170 432 170`,
@@ -28,8 +28,6 @@ function AgentDiagram() {
     <svg
       aria-label="A task goes to a router, which shares it between agents. The agents call open-weight models through Ollama."
       className="diagram"
-      data-run={inView || undefined}
-      ref={ref}
       role="img"
       viewBox="0 0 560 340"
     >
@@ -59,57 +57,99 @@ function AgentDiagram() {
   );
 }
 
-const STEPS = [
-  ["Schedule", "starts in the cloud"],
-  ["Generate", "short-form video"],
-  ["Render", "no manual step"],
-  ["Publish", "straight from the pipeline"],
-] as const;
+const STEPS = ["Schedule", "Generate", "Render", "Publish"] as const;
 
-function PipelineRun() {
-  const [ref, inView] = useInView<HTMLDivElement>();
+function Pipeline() {
   return (
-    <div className="run" data-run={inView || undefined} ref={ref}>
-      <ol>
-        {STEPS.map(([step, note], i) => (
-          <li key={step} style={{ "--step": i } as React.CSSProperties}>
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" pathLength={1} r="10" />
-              <path d="m7.5 12.5 3 3 6-6.5" pathLength={1} />
-            </svg>
-            <span className="run__step">{step}</span>
-            <span className="run__note">{note}</span>
-          </li>
+    <ol className="pipe">
+      {STEPS.map((step, i) => (
+        <li key={step} style={{ "--step": i } as React.CSSProperties}>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" pathLength={1} r="10" />
+            <path d="m7.5 12.5 3 3 6-6.5" pathLength={1} />
+          </svg>
+          {step}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Three orders slide along; each gets its tick. */
+function Orders() {
+  return (
+    <svg aria-hidden="true" className="orders" viewBox="0 0 200 84">
+      <path className="orders__belt" d="M0 70h200" />
+      {[0, 1, 2].map(i => (
+        <g className="orders__box" key={i} style={{ "--step": 2 - i } as React.CSSProperties}>
+          <rect height="42" rx="7" width="46" x={12 + i * 65} y="26" />
+          <path d={`M${26 + i * 65} 47l7 7 12-13`} pathLength={1} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** A request without a pass bounces off; the shackle clicks shut. */
+function Lock() {
+  return (
+    <svg aria-hidden="true" className="lock" viewBox="0 0 200 84">
+      <path className="lock__shackle" d="M84 40V26a16 16 0 0 1 32 0v14" />
+      <rect height="42" rx="9" width="56" x="72" y="38" />
+      <path className="lock__key" d="M100 54v10" />
+    </svg>
+  );
+}
+
+function Scores() {
+  return (
+    <div className="scores">
+      <dl>
+        {lighthouse.scores.map(([label, score]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>
+              <svg aria-hidden="true" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="35" />
+                <circle
+                  cx="40"
+                  cy="40"
+                  pathLength={100}
+                  r="35"
+                  strokeDasharray={`${score} 100`}
+                />
+              </svg>
+              {score}
+            </dd>
+          </div>
         ))}
-      </ol>
-      <p className="run__aside">
-        {unbroken("Alongside it: automated e-commerce order processing")}
-      </p>
+      </dl>
     </div>
   );
 }
 
-function Description({ project }: { project: PortfolioProject }) {
+interface TileProps {
+  id?: string;
+  title: string;
+  text: ReactNode;
+  size: string;
+  children: ReactNode;
+}
+
+function Tile({ id, title, text, size, children }: TileProps) {
   return (
-    <div className="system__text">
-      <h3>{project.title}</h3>
-      <p>{unbroken(project.summary)}</p>
-      <p className="system__meta">
-        {project.kind}. My role: {project.role.toLowerCase()}.
-        {project.href ? "" : " It runs privately, so there is no page to open."}
-      </p>
-    </div>
+    <li className={`tile tile--${size}`} id={id} {...useReplay<HTMLLIElement>()}>
+      <div className="tile__text">
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </div>
+      {children}
+    </li>
   );
 }
 
 export function Systems() {
   const group = groups[0]!;
-  const [site, agents, content] = group.projects as readonly [
-    PortfolioProject,
-    PortfolioProject,
-    PortfolioProject,
-  ];
-
   return (
     <section aria-labelledby="systems-heading" className="systems" id="systems">
       <div className="wrap">
@@ -117,26 +157,53 @@ export function Systems() {
           <h2 id="systems-heading">{group.title}</h2>
           <p>{group.description}</p>
         </div>
-        <div className="systems__pair">
-          <article className="system">
-            <MacWindow title="Agent network">
-              <AgentDiagram />
-            </MacWindow>
-            <Description project={agents} />
-          </article>
-          <article className="system">
-            <MacWindow title="Content pipeline">
-              <PipelineRun />
-            </MacWindow>
-            <Description project={content} />
-          </article>
-        </div>
-        <article className="system system--wide">
-          <Description project={site} />
-          <button className="btn btn--plain" onClick={() => runInTerminal("headers")} type="button">
-            Show the security headers
-          </button>
-        </article>
+        <ul className="bento">
+          <Tile
+            id="agents"
+            size="big"
+            text="Local agents share out repetitive work and call open-weight models through Ollama."
+            title="Agent networks"
+          >
+            <AgentDiagram />
+          </Tile>
+          <Tile
+            id="pipelines"
+            size="wide"
+            text="Short videos made and posted by scheduled cloud jobs, with no manual step."
+            title="Content pipelines"
+          >
+            <Pipeline />
+          </Tile>
+          <Tile size="small" text="E-commerce orders, processed automatically." title="Order processing">
+            <Orders />
+          </Tile>
+          <Tile
+            size="small"
+            text={
+              <button className="link" onClick={() => runInTerminal("headers")} type="button">
+                Show this site&apos;s security headers
+              </button>
+            }
+            title="Locked down"
+          >
+            <Lock />
+          </Tile>
+          <Tile
+            id="this-site"
+            size="full"
+            text={
+              <>
+                Pre-rendered React on Vercel, with no animation or game library. These are
+                its Google Lighthouse scores out of 100 on a computer, measured on{" "}
+                {formatDate(lighthouse.measured)}. Speed on a phone scored{" "}
+                {lighthouse.phoneSpeed}.
+              </>
+            }
+            title="This portfolio"
+          >
+            <Scores />
+          </Tile>
+        </ul>
       </div>
     </section>
   );

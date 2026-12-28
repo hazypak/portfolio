@@ -1,0 +1,88 @@
+/* ---------- The footer waits under the page, which lifts off it */
+main {
+  position: relative;
+  z-index: 1;
+  overflow: clip;
+  border-radius: 0 0 clamp(1.5rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 2.75rem);
+  background: var(--page);
+  box-shadow: 0 24px 60px -10px rgb(4 14 36 / 0.55);
+}
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#0a2c62, #1a5cc0);
+  color: #fff;
+}
+
+@media (scripting: enabled) {
+  .footer:not([data-near]) {
+    visibility: hidden;
+  }
+}
+
+@media (min-height: 560px) {
+  .footer {
+    position: sticky;
+    bottom: 0;
+  }
+}
+
+.footer__inner {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(3.5rem, 8vw, 6rem) 1.5rem;
+}
+
+.footer__name {
+  font-size: clamp(2.4rem, 8.4vw, 7.6rem);
+  font-stretch: 112%;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6rem;
+}
+
+.footer .link {
+  display: inline-block;
+  padding-block: 0.6rem;
+  color: #fff;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+}
+
+.footer .link:focus-visible {
+  outline-color: #fff;
+}
+
+.footer__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  border-top: 1px solid rgb(255 255 255 / 0.24);
+  padding-top: 0.8rem;
+  font-size: 0.95rem;
+}
+
+.footer__mark {
+  position: absolute;
+  right: -3rem;
+  bottom: -5rem;
+  width: clamp(16rem, 34vw, 30rem);
+  opacity: 0.09;
+}
+
+.footer__mark .brand-mark__inner {
+  stroke: currentColor;
+}
+.footer__mark .brand-mark__node,
+.footer__mark .brand-mark__hub {
+  fill: currentColor;
+}

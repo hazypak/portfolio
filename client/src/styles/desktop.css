@@ -46,6 +46,24 @@
   color: var(--muted);
 }
 
+.hero__also {
+  display: block;
+}
+
+.hero__proof {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 140ms ease;
+}
+
+@media (hover: hover) {
+  .hero__proof:hover {
+    text-decoration-color: var(--accent);
+  }
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;

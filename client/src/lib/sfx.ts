@@ -82,3 +82,29 @@ function blip(notes: readonly (readonly [freq: number, at: number])[], peak: num
 export const playJump = () => blip([[520, 0]], 0.035);
 export const playSpark = () => blip([[880, 0], [1320, 0.06]], 0.035);
 export const playHit = () => blip([[240, 0], [170, 0.09]], 0.06);
+
+/** A soft bell: a sine with two quieter overtones that fade sooner. */
+export function playBell(freq: number, delay = 0) {
+  try {
+    const ac = audio();
+    if (!ac) return;
+    const t = ac.currentTime + 0.005 + delay;
+    for (const [ratio, peak, decay] of [
+      [1, 0.09, 1.7],
+      [2, 0.03, 0.9],
+      [3.01, 0.012, 0.45],
+    ] as const) {
+      const osc = ac.createOscillator();
+      osc.frequency.value = freq * ratio;
+      const gain = ac.createGain();
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(peak, t + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+      osc.connect(gain).connect(ac.destination);
+      osc.start(t);
+      osc.stop(t + decay + 0.05);
+    }
+  } catch {
+    // The arches still light up without sound.
+  }
+}

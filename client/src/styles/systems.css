@@ -12,62 +12,131 @@
     0 0 0 0.5px rgb(0 0 0 / 0.7), inset 0 0 0 0.5px rgb(226 236 255 / 0.18),
     0 28px 56px -20px rgb(0 0 0 / 0.75);
 
-  margin-top: clamp(5rem, 10vw, 8.5rem);
-  padding-block: clamp(4.5rem, 9vw, 8rem);
+  --rise: clamp(8rem, 24vw, 21rem);
+  position: relative;
+  margin-top: calc(var(--rise) + 2rem);
+  padding-block: clamp(1rem, 3vw, 2.5rem) clamp(4.5rem, 9vw, 8rem);
   background: var(--band);
   color: var(--text);
 }
 
-.systems__pair {
-  display: grid;
-  gap: clamp(2.75rem, 6vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+/*
+ * The band comes up as one big curve. Its edge is a wide, soft blue glow with
+ * no line in it, so the page above and the band below melt together.
+ */
+.systems::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: var(--rise);
+  background: radial-gradient(
+    ellipse 88% 100% at 50% 100%,
+    var(--band) 56%,
+    color-mix(in srgb, var(--band) 80%, var(--glow)) 63%,
+    color-mix(in srgb, var(--glow) 62%, transparent) 72%,
+    color-mix(in srgb, var(--glow) 24%, transparent) 85%,
+    transparent 100%
+  );
+  transform-origin: 50% 100%;
+  pointer-events: none;
 }
 
-.system {
+.systems {
+  --glow: #5b93e6;
+}
+
+[data-theme="dark"] .systems {
+  --glow: #2c63b4;
+}
+
+/* The curve stands tall as it arrives and settles as you read on. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .systems {
+      view-timeline: --band block;
+    }
+
+    .systems::before {
+      animation: settle linear both;
+      animation-timeline: --band;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scaleY(1.12);
+  }
+  to {
+    transform: scaleY(0.6);
+  }
+}
+
+/* ---------- Tiles */
+.bento {
   display: grid;
-  align-content: start;
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   gap: 1.5rem;
   min-width: 0;
+  border-radius: 20px;
+  background: var(--surface);
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  scroll-margin-top: 1.5rem;
 }
 
-.system__text p {
-  margin-top: 0.7rem;
-  max-width: 42rem;
+.tile h3 {
+  font-size: 1.3rem;
+}
+
+.tile__text p {
+  margin-top: 0.45rem;
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.45;
   color: var(--muted);
 }
 
-.system__text .system__meta {
-  font-size: 0.92rem;
-  color: var(--text);
+.tile__text button {
+  padding-block: 0.25rem;
+  text-align: left;
 }
 
-.system--wide {
-  margin-top: clamp(3rem, 6vw, 4.5rem);
-  border-top: 1px solid var(--line-strong);
-  padding-top: clamp(2rem, 4vw, 2.75rem);
-}
-
-.system--wide .btn {
-  justify-self: start;
-}
-
-@media (min-width: 900px) {
-  .systems__pair {
+@media (min-width: 560px) {
+  .bento {
     grid-template-columns: 1fr 1fr;
-    row-gap: 1.5rem;
   }
 
-  /* Both windows share one height, so the text below starts level. */
-  .systems__pair .system {
-    display: grid;
+  .tile:not(.tile--small) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 960px) {
+  .bento {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .tile.tile--big {
+    grid-column: 1;
     grid-row: span 2;
-    grid-template-rows: subgrid;
   }
 
-  .system--wide {
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: 3rem;
+  .tile.tile--wide {
+    grid-column: span 2;
+  }
+
+  .tile--full {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
   }
 }
 
@@ -75,7 +144,6 @@
 .diagram {
   width: 100%;
   height: auto;
-  padding: 0.5rem;
 }
 
 .diagram text {
@@ -117,65 +185,43 @@
   opacity: 0;
 }
 
-/* ---------- Pipeline run */
-.run {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  aspect-ratio: 560 / 356;
-  padding: clamp(1rem, 3vw, 1.75rem) clamp(1.1rem, 3vw, 2rem);
-}
-
-.run ol {
+/* ---------- The small drawings */
+.pipe {
   display: grid;
-  flex: 1;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 560;
 }
 
-.run li {
+.pipe li {
   position: relative;
   display: grid;
-  grid-template-columns: 1.75rem 5.5rem 1fr;
-  align-items: center;
-  gap: 0.8rem;
+  justify-items: center;
+  gap: 0.5rem;
 }
 
-/* Phones: the note sits under its step, and the window grows to fit. */
-@media (max-width: 420px) {
-  .run {
-    aspect-ratio: auto;
-    gap: 1.1rem;
-  }
-
-  .run ol {
-    gap: 1rem;
-  }
-
-  .run li {
-    grid-template-columns: 1.75rem 1fr;
-    gap: 0 0.8rem;
-  }
-
-  .run li svg {
-    grid-row: span 2;
-  }
-
-  .run li + li::before {
-    height: calc(100% - 0.9rem);
-  }
+.pipe svg {
+  position: relative;
+  width: 2.4rem;
 }
 
-/* The line that joins one step to the next. */
-.run li + li::before {
+.pipe circle {
+  fill: var(--fill);
+}
+
+.pipe li + li::before {
   content: "";
   position: absolute;
-  left: 0.82rem;
-  bottom: calc(50% + 0.95rem);
-  height: calc(100% - 1.9rem);
-  border-left: 2px solid var(--line-strong);
+  top: 1.15rem;
+  right: calc(50% + 1.5rem);
+  left: calc(-50% + 1.5rem);
+  border-top: 2px solid var(--line-strong);
 }
 
-.run svg {
-  width: 1.75rem;
+.pipe svg,
+.orders,
+.lock {
   fill: none;
   stroke: var(--accent);
   stroke-width: 2;
@@ -183,45 +229,74 @@
   stroke-linejoin: round;
 }
 
-.run svg circle {
-  fill: var(--fill);
-}
-
-.run svg * {
+.pipe svg *,
+.orders__box path {
   stroke-dasharray: 1;
 }
 
-.run__step {
-  font-weight: 620;
+.orders,
+.lock {
+  width: min(100%, 13rem);
+  height: auto;
+  stroke-width: 3.5;
 }
 
-.run__note {
-  color: var(--muted);
-  font-size: 0.95rem;
+.orders rect,
+.lock rect {
+  fill: var(--fill);
+  stroke: var(--line-strong);
+  stroke-width: 2;
 }
 
-.run__aside {
-  border-top: 1px solid var(--line);
-  padding-top: 0.9rem;
-  font-size: 0.92rem;
-  color: var(--muted);
+.orders__belt {
+  stroke: var(--line-strong);
 }
 
-/* Both diagrams play a few rounds each time they come on screen, then rest. */
+/* Each drawing plays once, then rests on its finished frame. */
 @media (prefers-reduced-motion: no-preference) {
-  .diagram[data-run] .diagram__pulse {
-    animation: pulse-travel 2.7s cubic-bezier(0.5, 0, 0.5, 1) 3 both;
+  [data-run] .diagram__pulse {
+    animation: pulse-travel 2.7s cubic-bezier(0.5, 0, 0.5, 1) both;
     animation-delay: calc(var(--step) * 0.6s);
   }
 
-  .run[data-run] svg circle {
+  [data-run] .pipe circle {
     animation: draw 500ms var(--ease-out) both;
-    animation-delay: calc(var(--step) * 600ms + 150ms);
+    animation-delay: calc(var(--step) * 380ms + 100ms);
   }
 
-  .run[data-run] svg path {
+  [data-run] .pipe path {
     animation: draw 320ms var(--ease-out) both;
-    animation-delay: calc(var(--step) * 600ms + 480ms);
+    animation-delay: calc(var(--step) * 380ms + 380ms);
+  }
+
+  [data-run] .orders__box {
+    animation: arrive 620ms var(--ease-out) both;
+    animation-delay: calc(var(--step) * 160ms);
+  }
+
+  [data-run] .orders__box path {
+    animation: draw 320ms var(--ease-out) both;
+    animation-delay: calc(var(--step) * 160ms + 520ms);
+  }
+
+  [data-run] .lock__shackle {
+    animation: shut 640ms var(--ease-out) 150ms both;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+}
+
+@keyframes shut {
+  from {
+    transform: translateY(-11px);
+  }
+  50% {
+    transform: translateY(-11px);
   }
 }
 
@@ -244,5 +319,69 @@
 @keyframes draw {
   from {
     stroke-dashoffset: 1;
+  }
+}
+
+/* ---------- Measured scores */
+.scores dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.scores dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.scores dt {
+  font-size: 0.88rem;
+  line-height: 1.25;
+  color: var(--muted);
+}
+
+.scores dd {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 5.5rem);
+  aspect-ratio: 1;
+  font-size: 1.35rem;
+  font-weight: 680;
+}
+
+.scores svg {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg;
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 5;
+}
+
+.scores circle + circle {
+  stroke: var(--accent);
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-run] .scores circle + circle {
+    animation: score 900ms var(--ease-out) backwards;
+  }
+}
+
+@keyframes score {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+
+@media (max-width: 420px) {
+  .scores dl {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 0.75rem;
   }
 }
