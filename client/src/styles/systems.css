@@ -32,7 +32,7 @@
 
 .system__text p {
   margin-top: 0.7rem;
-  max-width: 36rem;
+  max-width: 42rem;
   color: var(--muted);
 }
 
@@ -42,7 +42,13 @@
 }
 
 .system--wide {
-  margin-top: clamp(3.5rem, 8vw, 6.5rem);
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--line-strong);
+  padding-top: clamp(2rem, 4vw, 2.75rem);
+}
+
+.system--wide .btn {
+  justify-self: start;
 }
 
 @media (min-width: 900px) {
@@ -59,9 +65,9 @@
   }
 
   .system--wide {
-    grid-template-columns: 5fr 7fr;
-    align-items: center;
-    gap: clamp(2rem, 5vw, 4.5rem);
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 3rem;
   }
 }
 
@@ -239,34 +245,4 @@
   from {
     stroke-dashoffset: 1;
   }
-}
-
-/* ---------- Terminal */
-.terminal pre {
-  overflow-x: auto;
-  padding: 1.2rem 1.35rem 1.4rem;
-  font-family: var(--mono);
-  font-size: 0.86rem;
-  line-height: 1.85;
-}
-
-.terminal pre:focus-visible {
-  outline-offset: -4px;
-}
-
-.terminal__line {
-  display: block;
-}
-
-.terminal__key,
-.terminal__prompt {
-  color: var(--accent);
-}
-
-.terminal__caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.15em;
-  vertical-align: -0.2em;
-  background: var(--muted);
 }

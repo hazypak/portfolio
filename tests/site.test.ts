@@ -30,7 +30,9 @@ describe("site content", () => {
     const files = [
       ...[...certificates, ...claudeBadges].flatMap(c => [c.pdf, c.image, c.imageSmall]),
       ...liveProjects.flatMap(p =>
-        ["", "-800", "-phone"].map(s => `/projects/${p.shot}${s}.webp`)
+        (p.tall ? ["-tall", "-tall-800"] : ["", "-800"]).map(
+          s => `/projects/${p.shot}${s}.webp`
+        )
       ),
     ];
     for (const file of files)
@@ -49,8 +51,9 @@ describe("contact form before the script runs", () => {
   it("cannot put a message in the address bar", async () => {
     const { renderHome } = await import("../client/src/entry-server");
     const html = renderHome();
-    const form = html.match(/<form[\s\S]*?<\/form>/)?.[0] ?? "";
-    expect(form).toMatch(/^<form method="post"/);
+    const forms = html.match(/<form[\s\S]*?<\/form>/g) ?? [];
+    for (const form of forms) expect(form).toMatch(/^<form [^>]*method="post"/);
+    const form = forms.find(f => f.includes("contact-message")) ?? "";
     expect(form).toMatch(/<button[^>]*disabled=""[^>]*type="submit"/);
   });
 });

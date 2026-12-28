@@ -54,9 +54,11 @@
 }
 
 /* ---------- Windows */
+/* The scroll margin leaves room for Bit above the front window. */
 .desk {
   position: relative;
   margin-top: 7.5rem;
+  scroll-margin-top: 10.5rem;
 }
 
 .desk__windows {
@@ -86,9 +88,9 @@
     transform: scale(0.97);
   }
 
-  /* Until the script has run, a phone shows the first site, not About. */
+  /* Until the script has run, a phone shows the terminal, not About. */
   .desk:not([data-start]) .desk-window[data-front],
-  .desk[data-start] .desk-window--virgo-lubes {
+  .desk[data-start] .desk-window--terminal {
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -99,14 +101,6 @@
 .window__put-away {
   position: relative;
   cursor: default;
-}
-
-.desk-window__site {
-  display: block;
-}
-
-.desk-window__site .skel img {
-  aspect-ratio: 16 / 10;
 }
 
 /* ---------- About card */
@@ -197,8 +191,15 @@
   backdrop-filter: blur(22px) saturate(170%);
 }
 
-.dock__mail {
+.dock__site {
   display: none;
+}
+
+.dock__site--first,
+.dock__mail {
+  margin-left: 0.2rem;
+  border-left: 1px solid var(--line-strong);
+  padding-left: 0.6rem;
 }
 
 .dock__app {
@@ -286,16 +287,10 @@
   pointer-events: none;
 }
 
-@media (min-width: 420px) {
-  .dock__mail {
-    display: block;
-    margin-left: 0.2rem;
-    border-left: 1px solid var(--line-strong);
-    padding-left: 0.6rem;
-  }
-}
-
 @media (min-width: 640px) {
+  .dock__site {
+    display: block;
+  }
   .app-icon {
     width: 3rem;
   }
@@ -370,7 +365,8 @@
 
   .desk-window {
     position: absolute;
-    top: calc(var(--y) * var(--u));
+    /* Never so high that Bit, standing on it, goes under the header. */
+    top: max(var(--y) * var(--u), var(--header) + 6.3rem);
     right: calc(var(--x) * var(--u));
     width: calc(var(--w) * var(--u));
     transform: var(--closed);
@@ -397,35 +393,25 @@
     cursor: grabbing;
   }
 
+  .desk-window--terminal {
+    --x: 20.5;
+    --y: 10.6;
+    --w: 36;
+  }
+  .desk-window--game {
+    --x: 5.5;
+    --y: 36;
+    --w: 37;
+  }
   .desk-window--about {
     --x: 3.4;
     --y: 14;
-    --w: 21.5;
+    --w: 22;
   }
-  .desk-window--shabab-al-khor {
-    --x: 21.5;
-    --y: 8.4;
-    --w: 36;
-  }
-  .desk-window--virgo-lubes {
-    --x: 11.5;
-    --y: 21.6;
-    --w: 45;
-  }
-  .desk-window--micro-freelance-hub {
-    --x: 17;
-    --y: 15;
-    --w: 41;
-  }
-  .desk-window--chassis-decoder {
-    --x: 7;
-    --y: 17.5;
-    --w: 41;
-  }
-  .desk-window--pixel-planet-healers {
-    --x: 13;
-    --y: 19;
-    --w: 41;
+
+  .term {
+    height: calc(23 * var(--u));
+    min-height: 17rem;
   }
 
   .dock-area {

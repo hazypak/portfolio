@@ -1,7 +1,6 @@
 /**
  * Dock icons. Shabab Al Khor and Virgo Lubes use the icons from their own
- * sites; the other three sites only have a host's default, so theirs are
- * drawn here.
+ * sites; the rest are drawn here.
  */
 import { BrandMark } from "@/components/BrandMark";
 
@@ -40,6 +39,30 @@ const drawn: Record<string, React.ReactNode> = {
       <rect fill="#0f5a49" height="16" width="16" />
       <path d="M7 7h2v5H7zM4 4h3v1H4zM3 5h4v2H4V6H3zM9 3h4v1H9zM9 4h3v2H9z" fill="#8fe3a4" />
       <path d="M4 12h8v1H4z" fill="#e8fff0" />
+    </svg>
+  ),
+  terminal: (
+    <svg viewBox="0 0 48 48">
+      <rect fill="#1f2736" height="48" width="48" />
+      <path d="M0 0h48v11H0z" fill="#56647d" />
+      <path
+        d="m11 20 7 6.5-7 6.5M23 34h13"
+        fill="none"
+        stroke="#8ec1ff"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="3.4"
+      />
+    </svg>
+  ),
+  game: (
+    <svg shapeRendering="crispEdges" viewBox="0 0 16 16">
+      <rect fill="#b9d3f3" height="16" width="16" />
+      <path d="M0 13h16v3H0z" fill="#4d7fc4" />
+      <path d="M7 2h2v2H7z" fill="#39a9e6" />
+      <path d="M4 4h8v7H4zM3 6h1v2H3zM12 6h1v2h-1zM5 11h2v1H5zM9 11h2v1H9z" fill="#2f86ff" />
+      <path d="M5 5h6v4H5z" fill="#0d1424" />
+      <path d="M6 6h1v2H6zM9 6h1v2H9z" fill="#e6f2ff" />
     </svg>
   ),
   about: (

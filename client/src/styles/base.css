@@ -316,18 +316,6 @@ li {
   }
 }
 
-/* The first-paint skeleton from index.html leaves as soon as this file loads. */
-#boot {
-  animation: boot-out 320ms ease forwards;
-}
-
-@keyframes boot-out {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
 /* Theme switch: a circle grows from the toggle (driven from theme.ts). */
 ::view-transition-old(root),
 ::view-transition-new(root) {

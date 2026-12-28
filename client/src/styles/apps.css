@@ -1,0 +1,258 @@
+/* ---------- Terminal: dark in both themes */
+.desk-window--terminal .window {
+  --bar: #262d3a;
+  --surface: #141922;
+  --text: #eef2f8;
+  --muted: #a3adbd;
+  --accent: #8ec1ff;
+  --line: rgb(226 236 255 / 0.1);
+  --line-strong: rgb(226 236 255 / 0.22);
+  color: var(--text);
+}
+
+.term {
+  display: flex;
+  flex-direction: column;
+  height: 21rem;
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.term__log {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.85rem 1rem 0.4rem;
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.term__log:focus-visible {
+  outline-offset: -3px;
+}
+
+.term__entry + .term__entry {
+  margin-top: 0.7rem;
+}
+
+.term__prompt {
+  color: var(--accent);
+}
+
+.term__text,
+.term__rows dd {
+  color: var(--muted);
+}
+
+.term__rows {
+  display: grid;
+  grid-template-columns: fit-content(55%) 1fr;
+  column-gap: 1rem;
+}
+
+.term__rows > div {
+  display: contents;
+}
+
+.term__rows dt,
+.term__rows dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.term__sites button {
+  display: grid;
+  grid-template-columns: minmax(6.6rem, 34%) 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  border-radius: 5px;
+  padding-block: 0.12rem;
+  text-align: left;
+}
+
+.term__sites span:first-child {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 140ms ease;
+}
+
+.term__sites span:last-child {
+  color: var(--muted);
+}
+
+.term__line {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 1rem 0.5rem;
+}
+
+.term__line input {
+  flex: 1;
+  min-width: 0;
+  height: 2.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  caret-color: var(--accent);
+  font: inherit;
+  /* 16px keeps iPhones from zooming in. */
+  font-size: 1rem;
+  outline: none;
+}
+
+.term__line input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.term__line:focus-within {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.term__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  border-top: 1px solid var(--line);
+  padding: 0.6rem 1rem;
+}
+
+.term__chips button {
+  min-height: 2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  padding: 0 0.7rem;
+  transition:
+    background-color 140ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.term__chips button:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .term__sites button:hover span:first-child {
+    text-decoration-color: currentcolor;
+  }
+  .term__chips button:hover {
+    background: var(--line);
+  }
+}
+
+@media (max-width: 640px) {
+  .term {
+    height: 23.5rem;
+  }
+  .term__sites button {
+    grid-template-columns: 7.8rem 1fr;
+  }
+  .term__sites span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .term__chips {
+    gap: 0.35rem;
+  }
+  .term__chips button {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .term__sites button {
+    padding-block: 0.4rem;
+  }
+  .term__chips button {
+    min-height: 2.6rem;
+  }
+}
+
+/* ---------- Bit Run */
+.game {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.3;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.game[data-phase="running"] {
+  touch-action: none;
+}
+
+.game:focus-visible {
+  outline-offset: -3px;
+}
+
+.game canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.game__score {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.9rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.game__score b {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.game__card {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  border: 1px solid var(--glass-line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 0.6rem 1.1rem 0.7rem;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  translate: -50% 0;
+  box-shadow: 0 10px 24px -12px rgb(20 36 66 / 0.5);
+  transition: transform 160ms var(--ease-out);
+}
+
+.game__card b {
+  font-size: 1.05rem;
+  font-weight: 680;
+}
+
+.game__card span {
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .game:hover .game__card {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 640px) {
+  .game {
+    aspect-ratio: 1.5;
+  }
+}

@@ -1,12 +1,12 @@
 /**
- * The systems with no public page to show: two diagrams drawn from their own
- * descriptions, and this site's security headers as a terminal prints them.
+ * The systems with no public page to show, as two diagrams drawn from their own
+ * descriptions, then a word on this site.
  */
 import { MacWindow } from "@/components/MacWindow";
 import { unbroken } from "@/components/unbroken";
 import { groups, type PortfolioProject } from "@/data/portfolio";
-import { siteHeaders } from "@/data/siteHeaders";
 import { useInView } from "@/hooks/useInView";
+import { runInTerminal } from "@/lib/terminalEvent";
 
 const LANES = [70, 170, 270] as const;
 
@@ -133,23 +133,9 @@ export function Systems() {
         </div>
         <article className="system system--wide">
           <Description project={site} />
-          <MacWindow className="terminal" title="hazqeel, zsh">
-            {/* Scrolls sideways on small screens, so it must be focusable. */}
-            <pre aria-label="Security headers of this site" role="region" tabIndex={0}>
-              <code>
-                <span className="terminal__prompt">$</span> curl -I https://hazqeel.vercel.app
-                {siteHeaders.map(([name, value]) => (
-                  <span className="terminal__line" key={name}>
-                    <span className="terminal__key">{name}:</span> {value}
-                  </span>
-                ))}
-                <span className="terminal__line">
-                  <span className="terminal__prompt">$</span>{" "}
-                  <span aria-hidden="true" className="terminal__caret" />
-                </span>
-              </code>
-            </pre>
-          </MacWindow>
+          <button className="btn btn--plain" onClick={() => runInTerminal("headers")} type="button">
+            Show the security headers
+          </button>
         </article>
       </div>
     </section>

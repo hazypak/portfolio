@@ -3,8 +3,10 @@
 @import "./chrome.css";
 @import "./bit.css";
 @import "./desktop.css";
+@import "./apps.css";
 @import "./work.css";
 @import "./systems.css";
 @import "./experience.css";
 @import "./certificates.css";
 @import "./contact.css";
+@import "./boot.css";

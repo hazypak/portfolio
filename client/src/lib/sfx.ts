@@ -68,3 +68,17 @@ export function playThemeSwitch(toLight: boolean) {
     // Sound is decoration; never let it break the toggle.
   }
 }
+
+function blip(notes: readonly (readonly [freq: number, at: number])[], peak: number) {
+  try {
+    const ac = audio();
+    if (!ac) return;
+    for (const [freq, at] of notes) tone(ac, ac.destination, ac.currentTime + 0.005 + at, freq, peak, 0.09);
+  } catch {
+    // The game plays the same without sound.
+  }
+}
+
+export const playJump = () => blip([[520, 0]], 0.035);
+export const playSpark = () => blip([[880, 0], [1320, 0.06]], 0.035);
+export const playHit = () => blip([[240, 0], [170, 0.09]], 0.06);

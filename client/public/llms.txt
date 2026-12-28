@@ -7,7 +7,7 @@
 - [Micro Freelance Hub](https://micro-freelance-hub.vercel.app/), live as GigBridge: full-stack Next.js and Supabase marketplace for student freelancers.
 - [Chassis Decoder](https://chassis-decoder.vercel.app/): automotive VIN and chassis number decoder.
 - [Pixel Planet Healers](https://pixel-planet-healers.lovable.app/), live as Eco Guardian: interactive environmental web game.
-- [This portfolio](https://hazqeel.vercel.app/): a working Mac-style desktop built with React, CSS and SVG, pre-rendered to static HTML, with a strict content security policy and a rate-limited contact API.
+- [This portfolio](https://hazqeel.vercel.app/): a working Mac-style desktop with a real terminal and a small game, built with React, CSS, SVG and canvas, pre-rendered to static HTML, with a strict content security policy and a rate-limited contact API.
 
 ## Infrastructure and automation
 - [Virgo Lubes](https://www.virgolubes.com/): corporate website, technical SEO, analytics, domains, DNS and hosting. Role: digital infrastructure lead & web developer.

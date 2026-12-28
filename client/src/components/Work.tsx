@@ -4,15 +4,18 @@
  * a desk. That is CSS `position: sticky` only: no scroll script.
  */
 import { ArrowUpRight } from "lucide-react";
-import { useRef } from "react";
 import { MacWindow } from "@/components/MacWindow";
 import { SkeletonImg } from "@/components/SkeletonImg";
 import { unbroken } from "@/components/unbroken";
 import { liveProjects, type PortfolioProject } from "@/data/portfolio";
+import { useInView } from "@/hooks/useInView";
+import { pinnedTop } from "@/lib/cascade";
 import { hostname } from "@/lib/format";
 
 function Site({ project }: { project: PortfolioProject }) {
   const href = project.href!;
+  // A full-page picture scrolls under the pointer, or by itself on a touch screen.
+  const [shots, inView] = useInView<HTMLDivElement>();
   return (
     <MacWindow
       accessory={
@@ -61,49 +64,45 @@ function Site({ project }: { project: PortfolioProject }) {
             Visit {project.short}
           </a>
         </div>
-        <div className="site__shots">
-          <SkeletonImg
-            alt={`The ${project.title} home page on a computer`}
-            className={`site__desktop ${project.centred ? "site__desktop--centred" : ""}`}
-            height={1000}
-            loading="lazy"
-            sizes="(min-width: 1000px) 780px, 94vw"
-            src={`/projects/${project.shot}-800.webp`}
-            srcSet={`/projects/${project.shot}-800.webp 800w, /projects/${project.shot}.webp 1600w`}
-            width={1600}
-          />
-          <span className="phone">
+        <div className="site__shots" data-run={inView || undefined} data-tall={project.tall ? "" : undefined} ref={shots}>
+          {project.tall ? (
             <SkeletonImg
-              alt={`The ${project.title} home page on a phone`}
-              height={1125}
+              alt={`The ${project.title} home page, from top to bottom`}
+              height={project.tall}
               loading="lazy"
-              src={`/projects/${project.shot}-phone.webp`}
-              width={520}
+              sizes="(min-width: 1000px) 780px, 94vw"
+              src={`/projects/${project.shot}-tall-800.webp`}
+              srcSet={`/projects/${project.shot}-tall-800.webp 800w, /projects/${project.shot}-tall.webp 1200w`}
+              width={1200}
             />
-          </span>
+          ) : (
+            <SkeletonImg
+              alt={`The ${project.title} home page`}
+              height={1000}
+              loading="lazy"
+              sizes="(min-width: 1000px) 780px, 94vw"
+              src={`/projects/${project.shot}-800.webp`}
+              srcSet={`/projects/${project.shot}-800.webp 800w, /projects/${project.shot}.webp 1600w`}
+              width={1600}
+            />
+          )}
         </div>
       </article>
     </MacWindow>
   );
 }
 
+/** Tabbing into a window scrolls to where it is pinned and nothing covers it. */
+function uncover(event: React.FocusEvent<HTMLLIElement>) {
+  const item = event.currentTarget;
+  if (!event.target.matches(":focus-visible")) return;
+  if (getComputedStyle(item).position !== "sticky") return;
+  const top = pinnedTop(item);
+  // After the browser's own scroll to the focused element, which this replaces.
+  requestAnimationFrame(() => window.scrollTo({ top, behavior: "instant" }));
+}
+
 export function Work() {
-  const listRef = useRef<HTMLOListElement>(null);
-
-  /** Tabbing into a window scrolls to where it is pinned and nothing covers it. */
-  function uncover(event: React.FocusEvent<HTMLLIElement>, index: number) {
-    const list = listRef.current;
-    const item = event.currentTarget;
-    if (!list || !event.target.matches(":focus-visible")) return;
-    if (getComputedStyle(item).position !== "sticky") return;
-    const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
-    const top = list.getBoundingClientRect().top + window.scrollY;
-    const target =
-      top + index * (item.offsetHeight + gap) - parseFloat(getComputedStyle(item).top);
-    // After the browser's own scroll to the focused element, which this replaces.
-    requestAnimationFrame(() => window.scrollTo({ top: target, behavior: "instant" }));
-  }
-
   return (
     <section aria-labelledby="work-heading" className="section work" id="work">
       <div className="wrap section__head">
@@ -113,11 +112,12 @@ export function Work() {
           of my own.
         </p>
       </div>
-      <ol className="wrap cascade" ref={listRef}>
+      <ol className="wrap cascade">
         {liveProjects.map((project, i) => (
           <li
+            data-site={project.id}
             key={project.id}
-            onFocus={event => uncover(event, i)}
+            onFocus={uncover}
             style={{ "--i": i, "--back": liveProjects.length - 1 - i } as React.CSSProperties}
           >
             <Site project={project} />

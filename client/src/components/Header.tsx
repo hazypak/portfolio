@@ -9,7 +9,7 @@ import { toggleTheme, useTheme } from "@/lib/theme";
 const links = [
   { href: "#work", label: "Work" },
   { href: "#systems", label: "Systems" },
-  { href: "#experience", label: "Experience" },
+  { href: "#experience", label: "Model UN" },
   { href: "#credentials", label: "Certificates" },
 ] as const;
 

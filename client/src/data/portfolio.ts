@@ -15,13 +15,13 @@ export interface PortfolioProject {
   highlights?: readonly string[];
   tags: readonly string[];
   href?: string;
-  /**
-   * Screenshots of the live site in /projects: `<shot>.webp` (1600x1000),
-   * `<shot>-800.webp` (800x500) and `<shot>-phone.webp` (520x1125).
-   */
+  /** Screenshot in /projects: `<shot>.webp` (1600x1000) and `<shot>-800.webp`. */
   shot?: string;
-  /** The site's own page is centred, so its picture keeps clear of the phone. */
-  centred?: boolean;
+  /**
+   * Height of a full-page picture, `<shot>-tall.webp` (1200 wide) and
+   * `<shot>-tall-800.webp`. The window scrolls through it.
+   */
+  tall?: number;
   /** Short name for the Dock and the window list. */
   short?: string;
 }
@@ -34,15 +34,6 @@ export interface ProjectGroup {
   title: string;
   description: string;
   projects: readonly PortfolioProject[];
-}
-
-export interface Engagement {
-  role: string;
-  org: string;
-  scope: string;
-  location?: string;
-  /** Optional, e.g. "2025 — now". Rendered only when present. */
-  period?: string;
 }
 
 export interface SpecRow {
@@ -70,11 +61,6 @@ const emailParts = ["muh.hazqeel", "gmail.com"] as const;
 export const contactEmail = () => emailParts.join("@");
 
 export const specSheet: readonly SpecRow[] = [
-  {
-    label: "Shipped",
-    value: "Shabab Al Khor booking portal + CRM",
-    href: "https://shababalkhor.vercel.app/",
-  },
   {
     label: "Maintaining",
     value: "virgolubes.com: SEO, analytics, DNS, hosting",
@@ -112,6 +98,7 @@ export const liveProjects: readonly PortfolioProject[] = [
     tags: ["Technical SEO", "Web analytics", "DNS & domains", "Hosting"],
     href: "https://www.virgolubes.com/",
     shot: "virgo-lubes",
+    tall: 4238,
     short: "Virgo Lubes",
   },
   {
@@ -125,7 +112,6 @@ export const liveProjects: readonly PortfolioProject[] = [
     href: "https://micro-freelance-hub.vercel.app/",
     shot: "micro-freelance-hub",
     short: "GigBridge",
-    centred: true,
   },
   {
     id: "chassis-decoder",
@@ -138,7 +124,6 @@ export const liveProjects: readonly PortfolioProject[] = [
     href: "https://chassis-decoder.vercel.app/",
     shot: "chassis-decoder",
     short: "Chassis Decoder",
-    centred: true,
   },
   {
     id: "pixel-planet-healers",
@@ -151,7 +136,6 @@ export const liveProjects: readonly PortfolioProject[] = [
     href: "https://pixel-planet-healers.lovable.app/",
     shot: "pixel-planet-healers",
     short: "Eco Guardian",
-    centred: true,
   },
 ];
 
@@ -170,7 +154,7 @@ export const groups: readonly ProjectGroup[] = [
         kind: "Vite + React on Vercel",
         role: "Design, engineering & security",
         summary:
-          "Pre-rendered to static HTML with a strict content security policy, a self-hosted font, and a rate-limited contact API with server-side validation. The desktop, the windows and Bit are plain React, CSS and SVG, with no animation library.",
+          "Pre-rendered to static HTML with a strict content security policy, a self-hosted font, and a rate-limited contact API with server-side validation. The desktop, the terminal and Bit's game are plain React, CSS, SVG and canvas, with no animation or game library.",
         tags: ["React", "Pre-rendered HTML", "Vercel Functions", "CSP"],
         href: "https://hazqeel.vercel.app/",
       },
@@ -193,21 +177,6 @@ export const groups: readonly ProjectGroup[] = [
         tags: ["Scheduling", "Rendering", "Order automation"],
       },
     ],
-  },
-];
-
-export const engagements: readonly Engagement[] = [
-  {
-    role: "Full-stack developer & solutions architect",
-    org: "Shabab Al Khor Mobility Car Wash",
-    location: "Khorfakkan, UAE",
-    scope: "Booking portal, payments, real-time scheduling and a custom CRM.",
-  },
-  {
-    role: "Digital infrastructure lead & web developer",
-    org: "Virgo Lubes",
-    scope:
-      "Corporate website, technical SEO, analytics, domains, DNS and hosting.",
   },
 ];
 

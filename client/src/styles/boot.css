@@ -1,0 +1,92 @@
+/*
+ * What covers the page while it loads (drawn in index.html). It leaves once
+ * this file has arrived: at once for the grey skeleton, and after the bar has
+ * filled for the startup screen, which only the first visit gets.
+ */
+#boot {
+  animation: boot-out 320ms ease forwards;
+}
+
+@keyframes boot-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+html[data-boot] {
+  --boot: 1000ms;
+}
+
+html[data-boot] #boot {
+  animation-delay: var(--boot);
+}
+
+html[data-boot] #boot .bar b:last-child {
+  animation: boot-fill calc(var(--boot) - 80ms) cubic-bezier(0.45, 0.05, 0.35, 1) forwards;
+}
+
+@keyframes boot-fill {
+  35% {
+    transform: scaleX(0.3);
+  }
+  60% {
+    transform: scaleX(0.72);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Then the desktop arrives: the Dock, the windows out of it, and Bit last. */
+html[data-boot] .dock-area {
+  animation: boot-dock 520ms var(--ease-drawer) var(--boot) backwards;
+}
+
+html[data-boot] .desk-window[data-open] {
+  animation: boot-window 560ms var(--ease-drawer) calc(var(--boot) + 140ms) backwards;
+}
+
+html[data-boot] .desk-window--game[data-open] {
+  animation-delay: calc(var(--boot) + 250ms);
+}
+
+html[data-boot] .desk-window--about[data-open] {
+  --from-x: -26vw;
+  animation-delay: calc(var(--boot) + 360ms);
+}
+
+html[data-boot] .hero .bit {
+  animation-delay: calc(var(--boot) + 820ms);
+  animation-fill-mode: backwards;
+}
+
+@keyframes boot-dock {
+  from {
+    transform: translateY(7rem);
+  }
+}
+
+@keyframes boot-window {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-x, -8vw), 38vh) scale(0.16);
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 999px) {
+  /* On a phone the one window rises into place. */
+  @keyframes boot-window-phone {
+    from {
+      opacity: 0;
+      transform: translateY(3.5rem) scale(0.94);
+    }
+  }
+
+  html[data-boot] .desk-window[data-open] {
+    animation-name: boot-window-phone;
+  }
+}
