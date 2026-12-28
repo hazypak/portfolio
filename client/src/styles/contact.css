@@ -83,7 +83,8 @@
 @media (max-width: 420px) {
   .compose .compose__row {
     grid-template-columns: 3.6rem 1fr auto;
-    margin-inline: 1rem;
+    margin-inline: 0.5rem;
+    padding-inline: 0.5rem;
   }
   .compose__to {
     font-size: 0.94rem;
