@@ -9,8 +9,8 @@ import { useSyncExternalStore } from "react";
 export type Theme = "dark" | "light";
 
 const THEME_COLORS: Record<Theme, string> = {
-  dark: "#120f10",
-  light: "#f5f3f4",
+  dark: "#19070c",
+  light: "#f8e3dd",
 };
 
 const readTheme = (): Theme =>

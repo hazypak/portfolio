@@ -5,7 +5,7 @@ import { MacWindow } from "@/components/MacWindow";
 export function NotFound() {
   return (
     <main className="not-found">
-      <Wallpaper id="nf-arch" />
+      <Wallpaper id="nf-wave" />
       <MacWindow title="Page not found">
         <div className="not-found__body">
           <h1>There is nothing at this address</h1>

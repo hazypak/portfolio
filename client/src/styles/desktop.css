@@ -129,10 +129,6 @@
   text-align: center;
 }
 
-.about__mark {
-  width: 3.4rem;
-}
-
 .about__name {
   margin-top: 0.7rem;
   font-size: 1.08rem;
@@ -177,9 +173,6 @@
   .about {
     padding-block: 1rem 1.15rem;
   }
-  .about__mark {
-    display: none;
-  }
   .about__name {
     margin-top: 0;
   }
@@ -205,7 +198,7 @@
   border-radius: 20px;
   background: var(--glass);
   padding: 0.45rem 0.5rem;
-  box-shadow: 0 14px 34px -14px rgb(54 29 32 / 0.4);
+  box-shadow: 0 14px 34px -14px rgb(61 24 28 / 0.4);
   backdrop-filter: blur(22px) saturate(170%);
 }
 
@@ -265,7 +258,7 @@
   width: 2.5rem;
   aspect-ratio: 1;
   border-radius: 24%;
-  box-shadow: 0 2px 5px rgb(34 20 21 / 0.24);
+  box-shadow: 0 2px 5px rgb(38 18 19 / 0.24);
 }
 
 .app-icon > * {
@@ -276,14 +269,13 @@
 .app-icon__mark {
   display: grid;
   place-items: center;
-  background: linear-gradient(#ffffff, #eae3e6);
-  color: #191617;
-  --accent: #812135;
-  --surface: #ffffff;
+  background: linear-gradient(150deg, #c22a45, #5a0d20);
+  color: #fff4f1;
+  --mark-wave: #f6b3a4;
 }
 
 .app-icon__mark svg {
-  width: 74%;
+  width: 88%;
 }
 
 .dock__tip {

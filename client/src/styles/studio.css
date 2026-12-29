@@ -1,12 +1,12 @@
 /* ---------- Studio: big coloured windows that pile up */
 [data-tone="roblox-games"] {
-  --tone: #792334;
+  --tone: #9c1230;
 }
 [data-tone="game-ui"] {
-  --tone: #e8dada;
+  --tone: #f8d4d0;
 }
 [data-tone="vfx"] {
-  --tone: #30191c;
+  --tone: #3a0b17;
 }
 [data-tone="ai-videos"] {
   --tone: #0d5f68;
@@ -29,11 +29,11 @@
   color: #fff;
   box-shadow:
     inset 0 0 0 0.5px rgb(255 255 255 / 0.28),
-    0 -10px 34px -12px rgb(42 17 20 / 0.42);
+    0 -10px 34px -12px rgb(48 11 16 / 0.42);
 }
 
 .panel[data-tone="game-ui"] {
-  color: #191617;
+  color: #2b0d14;
 }
 
 .panel__bar {
@@ -135,35 +135,35 @@
   stroke-linejoin: round;
 }
 .block--ice polygon:nth-child(1) {
-  fill: #f6eff2;
+  fill: #ffedea;
 }
 .block--ice polygon:nth-child(2) {
-  fill: #d8bebf;
+  fill: #e0bbb6;
 }
 .block--ice polygon:nth-child(3) {
-  fill: #c2a0a1;
+  fill: #cc9c96;
 }
 .block--mid polygon:nth-child(1) {
-  fill: #d79ea0;
+  fill: #e7978d;
 }
 .block--mid polygon:nth-child(2) {
-  fill: #9b4c56;
+  fill: #ae3849;
 }
 .block--mid polygon:nth-child(3) {
-  fill: #863744;
+  fill: #991d36;
 }
 .block--bit polygon:nth-child(1) {
   fill: #fff;
 }
 .block--bit polygon:nth-child(2) {
-  fill: #ede4e5;
+  fill: #f8e1dd;
 }
 .block--bit polygon:nth-child(3) {
-  fill: #dcc9c9;
+  fill: #f1c1bb;
 }
 
 .face {
-  fill: #30191c;
+  fill: #361518;
 }
 .eye {
   fill: none;
@@ -171,7 +171,7 @@
   stroke-width: 5;
 }
 .pole {
-  stroke: #30191c;
+  stroke: #361518;
   stroke-width: 4;
 }
 .tip,
@@ -180,16 +180,16 @@
 }
 
 .hud__sky {
-  fill: #b79192;
+  fill: #ef9a8c;
 }
 .hud__far {
-  fill: #874951;
+  fill: #c0354c;
 }
 .hud__near {
-  fill: #511d25;
+  fill: #7d0f2a;
 }
 .hud__glass {
-  fill: rgb(35 17 19 / 0.72);
+  fill: rgb(40 14 16 / 0.72);
 }
 .hud__heart {
   fill: #ff8a8a;
@@ -206,7 +206,7 @@
 .hud__road,
 .hud__items path {
   fill: none;
-  stroke: #ede4e5;
+  stroke: #f8e1dd;
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -222,7 +222,7 @@
 
 .burst__ring {
   fill: none;
-  stroke: #d9b1b3;
+  stroke: #e5ada5;
   stroke-width: 3;
 }
 .burst__ring--broken {
@@ -231,10 +231,10 @@
   opacity: 0.55;
 }
 .burst__shard {
-  fill: #f5ebef;
+  fill: #ffe8e5;
 }
 .burst__bit {
-  fill: #d79ea0;
+  fill: #e7978d;
 }
 .burst__ring,
 .burst__core {

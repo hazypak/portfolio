@@ -1,7 +1,7 @@
 import { Desktop } from "@/components/Desktop";
 import { Wallpaper } from "@/components/Wallpaper";
 import { profile } from "@/data/portfolio";
-import { ringAt } from "@/lib/arches";
+import { ringAt } from "@/lib/waves";
 import { goToSite } from "@/lib/cascade";
 
 /** The things he says he builds, each leading to one he built. */
@@ -46,7 +46,7 @@ export function Hero() {
         if (!on.closest("a, button, p, h1, .desk-window, .dock")) ringAt(event.clientX, event.clientY);
       }}
     >
-      <Wallpaper id="hero-arch" />
+      <Wallpaper id="hero-wave" />
       <div className="hero__text">
         <h1 className="hero__name" id="hero-title">
           {profile.firstName} {profile.lastName}{" "}

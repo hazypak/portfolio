@@ -1,46 +1,9 @@
-/** The Neural Anchor mark: text colour with an accent inner arch. */
-const NODES = [
-  [64, 12],
-  [31, 27],
-  [19, 57],
-  [97, 27],
-  [109, 57],
-  [29, 18],
-  [99, 18],
-] as const;
-
+/** An H whose crossbar is one of the wallpaper's waves. */
 export function BrandMark({ className = "" }: { className?: string }) {
   return (
-    <svg
-      aria-hidden="true"
-      className={`brand-mark ${className}`}
-      fill="none"
-      viewBox="0 0 128 128"
-    >
-      <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M28 104V68a36 36 0 0 1 72 0v36" strokeWidth="8" />
-        <path
-          className="brand-mark__inner"
-          d="M40 104V68a24 24 0 0 1 48 0v36"
-          strokeWidth="6"
-        />
-        <path
-          d="M64 44V16M53 47 35 29M44 57 20 57M75 47 93 29M84 57 108 57M47 48 31 20M81 48 97 20"
-          strokeWidth="6"
-        />
-        <circle className="brand-mark__hub" cx="64" cy="48" r="12" strokeWidth="7" />
-        {NODES.map(([cx, cy]) => (
-          <circle
-            className="brand-mark__node"
-            cx={cx}
-            cy={cy}
-            key={`${cx}-${cy}`}
-            r="5"
-            strokeWidth="5"
-          />
-        ))}
-      </g>
-      <path d="M12 105h32M84 105h32" stroke="currentColor" strokeWidth="8" />
+    <svg aria-hidden="true" className={`brand-mark ${className}`} fill="none" viewBox="0 0 128 128">
+      <path className="brand-mark__wave" d="M38 72C54 46 74 90 90 58" strokeWidth="15" />
+      <path d="M38 32v64M90 32v64" stroke="currentColor" strokeLinecap="round" strokeWidth="20" />
     </svg>
   );
 }

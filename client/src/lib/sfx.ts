@@ -105,6 +105,6 @@ export function playBell(freq: number, delay = 0) {
       osc.stop(t + decay + 0.05);
     }
   } catch {
-    // The arches still light up without sound.
+    // The waves still light up without sound.
   }
 }

@@ -5,13 +5,13 @@ main {
   overflow: clip;
   border-radius: 0 0 clamp(1.5rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 2.75rem);
   background: var(--page);
-  box-shadow: 0 24px 60px -10px rgb(27 9 11 / 0.55);
+  box-shadow: 0 24px 60px -10px rgb(31 6 8 / 0.55);
 }
 
 .footer {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(#4c1f25, #792334);
+  background: linear-gradient(100deg, #4a0817, #a3142f);
   color: #fff;
 }
 
@@ -71,18 +71,10 @@ main {
   font-size: 0.95rem;
 }
 
-.footer__mark {
+.footer__waves {
   position: absolute;
-  right: -3rem;
-  bottom: -5rem;
-  width: clamp(16rem, 34vw, 30rem);
-  opacity: 0.09;
-}
-
-.footer__mark .brand-mark__inner {
-  stroke: currentColor;
-}
-.footer__mark .brand-mark__node,
-.footer__mark .brand-mark__hub {
-  fill: currentColor;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: rgb(255 140 130 / 0.09);
 }

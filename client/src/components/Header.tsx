@@ -1,7 +1,6 @@
 /** A frosted menu bar: his name, the sections, UAE time and the theme. */
 import { Github, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
-import { BrandMark } from "@/components/BrandMark";
 import { NavMenu, links } from "@/components/NavMenu";
 import { profile } from "@/data/portfolio";
 import { playThemeSwitch } from "@/lib/sfx";
@@ -68,7 +67,6 @@ export function Header() {
     <header className="header">
       <div className="header__inner">
         <a aria-label="Muhammad Hazqeel, back to the top" className="header__brand" href="#top">
-          <BrandMark />
           <span>{profile.lastName}</span>
         </a>
         <NavMenu current={current} />

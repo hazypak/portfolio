@@ -14,7 +14,7 @@
   width: 100%;
   border-radius: 5px;
   aspect-ratio: 1800 / 1290;
-  box-shadow: 0 16px 36px -16px rgb(44 22 25 / 0.45);
+  box-shadow: 0 16px 36px -16px rgb(50 18 21 / 0.45);
   transition: transform 260ms var(--ease-out);
 }
 

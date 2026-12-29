@@ -16,7 +16,7 @@ export function Experience() {
         <article aria-labelledby="mun-title" className="mun">
           <div className="mun__intro">
             <div aria-hidden="true" className="placard">
-              <Wallpaper id="mun-arch" />
+              <Wallpaper id="mun-wave" />
               <div className="placard__face">
                 <span>Croatia</span>
                 <small>{mun.committee}</small>

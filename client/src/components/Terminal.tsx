@@ -13,7 +13,7 @@ import {
 } from "@/data/portfolio";
 import { siteHeaders } from "@/data/siteHeaders";
 import { describeSite, useSiteStatus } from "@/hooks/useSiteStatus";
-import { playArches } from "@/lib/arches";
+import { playWaves } from "@/lib/waves";
 import { goToSite } from "@/lib/cascade";
 import { hostname } from "@/lib/format";
 import { toggleTheme } from "@/lib/theme";
@@ -34,7 +34,7 @@ const HELP = [
   ["headers", "this site's security headers"],
   ["theme", "switch light and dark"],
   ["play", "help Bit jump over bugs"],
-  ["chime", "ring the arches"],
+  ["chime", "ring the waves"],
   ["guestbook", "draw me a card"],
   ["contact", "write to me"],
   ["clear", "empty this window"],
@@ -114,8 +114,8 @@ export function Terminal({ request, onPlay }: TerminalProps) {
       case "status":
         return <StatusRows />;
       case "chime":
-        playArches();
-        return "Listen. You can press the arches yourself too.";
+        playWaves();
+        return "Listen. You can press the waves yourself too.";
       case "studio":
       case "roblox":
         jumpTo("studio");

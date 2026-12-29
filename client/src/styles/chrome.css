@@ -27,10 +27,6 @@
   letter-spacing: -0.015em;
 }
 
-.header__brand .brand-mark {
-  width: 1.65rem;
-}
-
 .header__nav {
   display: none;
   gap: 0.15rem;
@@ -132,12 +128,12 @@
   width: calc(50% - 3px);
   border-radius: 999px;
   background: var(--surface);
-  box-shadow: 0 1px 3px rgb(34 20 21 / 0.22);
+  box-shadow: 0 1px 3px rgb(38 18 19 / 0.22);
   transition: transform 260ms var(--ease-drawer);
 }
 
 [data-theme="dark"] .theme-toggle__knob {
-  background: #413032;
+  background: #5c2230;
   transform: translateX(100%);
 }
 
@@ -147,14 +143,8 @@
 }
 
 /* ---------- Brand mark */
-.brand-mark__inner {
-  stroke: var(--accent);
-}
-.brand-mark__node {
-  fill: var(--accent);
-}
-.brand-mark__hub {
-  fill: var(--surface);
+.brand-mark__wave {
+  stroke: var(--mark-wave, var(--accent));
 }
 
 /* ---------- Window frame */
@@ -258,8 +248,16 @@
   height: 100%;
 }
 
-.wallpaper__arch {
-  stroke: var(--arch-edge);
+/* On a phone the words come first and the waves rise behind the window. */
+@media (max-width: 999px) {
+  .hero .wallpaper svg {
+    inset: auto 0 0;
+    height: 66%;
+  }
+}
+
+.wallpaper__wave {
+  stroke: var(--wave-edge);
   stroke-width: 1.5;
 }
 

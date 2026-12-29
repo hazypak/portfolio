@@ -90,7 +90,7 @@ export function Contact() {
 
   return (
     <section aria-labelledby="contact-heading" className="contact" id="contact">
-      <Wallpaper id="contact-arch" />
+      <Wallpaper id="contact-wave" />
       <div className="wrap contact__grid">
         <div className="contact__text">
           <h2 id="contact-heading">

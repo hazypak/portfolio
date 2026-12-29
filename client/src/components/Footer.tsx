@@ -4,9 +4,9 @@
  * section is near, so it costs nothing while the page loads.
  */
 import { useEffect, useState } from "react";
-import { BrandMark } from "@/components/BrandMark";
 import { links } from "@/components/NavMenu";
 import { profile } from "@/data/portfolio";
+import { CRESTS } from "@/lib/waves";
 
 export function Footer() {
   const [near, setNear] = useState(false);
@@ -24,7 +24,11 @@ export function Footer() {
       // Tabbing here before scrolling would focus a link the page still covers.
       onFocus={() => window.scrollTo({ top: document.body.scrollHeight })}
     >
-      <BrandMark className="footer__mark" />
+      <svg aria-hidden="true" className="footer__waves" preserveAspectRatio="xMaxYMax slice" viewBox="0 0 1440 900">
+        {[1, 3, 4].map(i => (
+          <path d={`${CRESTS[i]}V960H0Z`} key={i} />
+        ))}
+      </svg>
       <div className="wrap footer__inner">
         <p className="footer__name">
           {profile.firstName} {profile.lastName}

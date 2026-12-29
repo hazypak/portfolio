@@ -30,13 +30,13 @@ type AppId = (typeof apps)[number]["id"];
 const LINES_DESKTOP = [
   "Drag a window by its title bar.",
   "Press an icon in the Dock and I'll hop over.",
-  "Press the arches behind me. They ring.",
+  "Press the waves behind me. They ring.",
   "Fancy a game? Open Bit Run.",
   "Need something built? The form is at the bottom.",
 ];
 const LINES_PHONE = [
   "Tap an icon and I'll hop over.",
-  "Press the arches behind me. They ring.",
+  "Press the waves behind me. They ring.",
   "Fancy a game? Open Bit Run.",
   "Need something built? The form is at the bottom.",
 ];

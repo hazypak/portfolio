@@ -85,9 +85,9 @@ export class BitRunner {
     this.canvas.height = this.h * scale;
     this.ctx.setTransform(scale, 0, 0, scale, 0, 0);
     const css = getComputedStyle(document.documentElement);
-    for (const name of ["page", "arch-1-out", "arch-2-out", "arch-4-out", "arch-6-in", "text"])
+    for (const name of ["page", "wave-0", "wave-1", "wave-2", "wave-5", "text"])
       this.colors[name] = css.getPropertyValue(`--${name}`).trim();
-    this.colors.leg = css.colorScheme === "dark" ? "#a29393" : "#332627";
+    this.colors.leg = css.colorScheme === "dark" ? "#3f9da0" : "#0a3a40";
     if (this.phase !== "running") this.y = this.ground - BIT.h;
     this.draw();
   }
@@ -199,7 +199,7 @@ export class BitRunner {
     for (const [cx, cy, w, h] of cells) this.ctx.fillRect(x + cx, y + cy, w, h);
   }
 
-  private arch(cx: number, r: number, color: string) {
+  private hill(cx: number, r: number, color: string) {
     const { ctx } = this;
     ctx.fillStyle = color;
     // Rows of a half circle on two straight legs, so the edge is made of pixels.
@@ -215,18 +215,18 @@ export class BitRunner {
     const { ctx, w, h, colors } = this;
     ctx.fillStyle = colors.page!;
     ctx.fillRect(0, 0, w, h);
-    // The wallpaper's arches as hills, in two depths.
+    // Round hills in the wallpaper's colours, in two depths.
     for (const [every, r, rate, outer, inner] of [
-      [104, 38, 0.16, "arch-1-out", "arch-2-out"],
-      [76, 21, 0.34, "arch-2-out", "arch-4-out"],
+      [104, 38, 0.16, "wave-0", "wave-1"],
+      [76, 21, 0.34, "wave-1", "wave-2"],
     ] as const) {
       const shift = Math.floor((this.far * rate) % every);
       for (let x = -shift; x < w + every; x += every) {
-        this.arch(x + 20, r, colors[outer]!);
-        this.arch(x + 20, Math.round(r * 0.62), colors[inner]!);
+        this.hill(x + 20, r, colors[outer]!);
+        this.hill(x + 20, Math.round(r * 0.62), colors[inner]!);
       }
     }
-    ctx.fillStyle = colors["arch-6-in"]!;
+    ctx.fillStyle = colors["wave-5"]!;
     ctx.fillRect(0, this.ground, w, h);
     ctx.fillStyle = "rgb(255 255 255 / 0.3)";
     ctx.fillRect(0, this.ground, w, 1);
@@ -244,7 +244,7 @@ export class BitRunner {
     const beat = this.ticks % 16 < 8;
     if (thing.kind === "spark") {
       this.rects([[2, 0, 2, 6], [0, 2, 6, 2], [1, 1, 4, 4]], x, y, "#a7626a");
-      this.rects([[2, 2, 2, 2]], x, y, "#faf1f5");
+      this.rects([[2, 2, 2, 2]], x, y, "#fff0ee");
       return;
     }
     for (const dx of thing.kind === "pair" ? [0, 10] : [0]) {
@@ -265,11 +265,11 @@ export class BitRunner {
     const leg = this.colors.leg!;
     this.rects(beat ? [[4, 12, 2, 1], [10, 12, 2, 2]] : [[4, 12, 2, 2], [10, 12, 2, air ? 1 : 2]], x, y, leg);
     this.rects([[7, 2, 2, 1]], x, y, leg);
-    this.rects([[7, 0, 2, 2]], x, y, over ? "#c62f45" : "#c09092");
-    this.rects(BIT_BODY, x, y, "#b35b67");
-    this.rects([[3, 4, 3, 1], [2, 5, 1, 2]], x, y, "#dbb6b7");
-    this.rects([[13, 5, 1, 6], [3, 11, 10, 1]], x, y, "#872539");
-    this.rects([[4, 5, 8, 4]], x, y, "#1e1112");
-    this.rects(over ? [[5, 7, 2, 1], [9, 7, 2, 1]] : [[6, 6, 2, 2], [10, 6, 2, 2]], x, y, "#f7eef1");
+    this.rects([[7, 0, 2, 2]], x, y, over ? "#c62f45" : "#e98d80");
+    this.rects(BIT_BODY, x, y, "#23858b");
+    this.rects([[3, 4, 3, 1], [2, 5, 1, 2]], x, y, "#8fd0cf");
+    this.rects([[13, 5, 1, 6], [3, 11, 10, 1]], x, y, "#0f5a61");
+    this.rects([[4, 5, 8, 4]], x, y, "#07262b");
+    this.rects(over ? [[5, 7, 2, 1], [9, 7, 2, 1]] : [[6, 6, 2, 2], [10, 6, 2, 2]], x, y, "#eafffb");
   }
 }

@@ -1,6 +1,6 @@
 /*
- * Pearl grey, burgundy and soft rose. Dark mode is a near-black with a breath
- * of wine in it. The arch colours run from the page colour to the accent.
+ * Blush, cherry and deep wine, with teal kept for Bit. The wave colours run from
+ * the page to the deepest wine; each has a crest and a lower, shaded colour.
  */
 @font-face {
   font-family: "Mona Sans";
@@ -21,26 +21,26 @@
 }
 
 :root {
-  --page: #f5f3f4;
-  --surface: #ffffff;
-  --fill: #ebe8e9;
-  --bar: #f1eeef;
-  --text: #191617;
-  --muted: #534b4c;
-  --accent: #812135;
-  --accent-fill: #812135;
-  --accent-fill-hover: #671728;
+  --page: #f8e3dd;
+  --surface: #fffaf8;
+  --fill: #f3d2ca;
+  --bar: #fbece7;
+  --text: #2b0d14;
+  --muted: #6b3d45;
+  --accent: #a3142f;
+  --accent-fill: #a3142f;
+  --accent-fill-hover: #810c23;
   --on-accent: #ffffff;
-  --line: rgb(32 25 25 / 0.1);
-  --line-strong: rgb(32 25 25 / 0.2);
-  --glass: rgb(255 255 255 / 0.62);
+  --line: rgb(74 14 28 / 0.13);
+  --line-strong: rgb(74 14 28 / 0.24);
+  --glass: rgb(255 247 244 / 0.62);
   --glass-line: rgb(255 255 255 / 0.7);
   --danger: #b3261e;
   --ok: #17713c;
-  --skel: #e6e1e3;
-  --skel-hi: #f2f0f1;
-  --dot: rgb(70 41 44 / 0.26);
-  --band: #1a1416;
+  --skel: #f0cfc7;
+  --skel-hi: #f8e0da;
+  --dot: rgb(122 20 44 / 0.24);
+  --band: #25090f;
 
   --shadow-window:
     0 0 0 0.5px rgb(42 25 27 / 0.22), 0 2px 6px rgb(42 25 27 / 0.08),
@@ -49,21 +49,21 @@
     0 0 0 0.5px rgb(42 25 27 / 0.26), 0 4px 10px rgb(42 25 27 / 0.1),
     0 44px 80px -22px rgb(54 29 32 / 0.5);
 
-  --arch-0-out: #f5f0f2;
-  --arch-0-in: #e9e1e4;
-  --arch-1-out: #f1eaed;
-  --arch-1-in: #ded5d6;
-  --arch-2-out: #e9e1e1;
-  --arch-2-in: #d6c4c5;
-  --arch-3-out: #e3d4d4;
-  --arch-3-in: #cab2b3;
-  --arch-4-out: #d9c5c5;
-  --arch-4-in: #bc9e9f;
-  --arch-5-out: #ceb3b4;
-  --arch-5-in: #af8d8e;
-  --arch-6-out: #caa0a1;
-  --arch-6-in: #9c7074;
-  --arch-edge: rgb(255 255 255 / 0.8);
+  --wave-0: #f7cfc4;
+  --wave-0-low: #f0b3a6;
+  --wave-1: #f3b2a3;
+  --wave-1-low: #e88d81;
+  --wave-2: #ea8e83;
+  --wave-2-low: #d86060;
+  --wave-3: #d95f64;
+  --wave-3-low: #bb3349;
+  --wave-4: #bd2f49;
+  --wave-4-low: #970f2e;
+  --wave-5: #96102f;
+  --wave-5-low: #6d0a22;
+  --wave-6: #6e0c25;
+  --wave-6-low: #420615;
+  --wave-edge: rgb(255 240 235 / 0.55);
 
   --font: "Mona Sans", "Mona Fallback", system-ui, sans-serif;
   --mono:
@@ -79,25 +79,25 @@
 }
 
 :root[data-theme="dark"] {
-  --page: #120f10;
-  --surface: #1e191b;
-  --fill: #2f292c;
-  --bar: #292326;
-  --text: #f6f3f4;
-  --muted: #b1a8ac;
-  --accent: #de9ea0;
-  --accent-fill: #8d2d3f;
-  --accent-fill-hover: #9b3c4c;
-  --line: rgb(241 233 233 / 0.1);
-  --line-strong: rgb(241 233 233 / 0.2);
-  --glass: rgb(36 30 33 / 0.62);
-  --glass-line: rgb(241 233 233 / 0.13);
+  --page: #19070c;
+  --surface: #270d14;
+  --fill: #40161f;
+  --bar: #35121b;
+  --text: #fff1ed;
+  --muted: #d3aaa8;
+  --accent: #ffa698;
+  --accent-fill: #b71f3b;
+  --accent-fill-hover: #cc3450;
+  --line: rgb(255 214 205 / 0.12);
+  --line-strong: rgb(255 214 205 / 0.22);
+  --glass: rgb(52 17 26 / 0.62);
+  --glass-line: rgb(255 214 205 / 0.15);
   --danger: #ff9b91;
   --ok: #74d69b;
-  --skel: #2f292c;
-  --skel-hi: #322b2b;
-  --dot: rgb(214 187 188 / 0.24);
-  --band: #1d1719;
+  --skel: #36131b;
+  --skel-hi: #431923;
+  --dot: rgb(255 176 162 / 0.22);
+  --band: #2b0c14;
 
   --shadow-window:
     0 0 0 0.5px rgb(0 0 0 / 0.8), inset 0 0 0 0.5px rgb(241 233 233 / 0.16),
@@ -106,20 +106,20 @@
     0 0 0 0.5px rgb(0 0 0 / 0.9), inset 0 0 0 0.5px rgb(241 233 233 / 0.22),
     0 44px 80px -20px rgb(0 0 0 / 0.85);
 
-  --arch-0-out: #1a1416;
-  --arch-0-in: #120f10;
-  --arch-1-out: #221b1b;
-  --arch-1-in: #181315;
-  --arch-2-out: #302122;
-  --arch-2-in: #201a1a;
-  --arch-3-out: #3f2a2c;
-  --arch-3-in: #302021;
-  --arch-4-out: #44272a;
-  --arch-4-in: #41292b;
-  --arch-5-out: #4d292d;
-  --arch-5-in: #452529;
-  --arch-6-out: #62363b;
-  --arch-6-in: #4a252a;
-  --arch-edge: rgb(217 177 178 / 0.14);
+  --wave-0: #2f0c16;
+  --wave-0-low: #210810;
+  --wave-1: #45101e;
+  --wave-1-low: #300b15;
+  --wave-2: #611427;
+  --wave-2-low: #450d1b;
+  --wave-3: #821a32;
+  --wave-3-low: #5f1024;
+  --wave-4: #a5243f;
+  --wave-4-low: #7c152d;
+  --wave-5: #c63d50;
+  --wave-5-low: #9c2039;
+  --wave-6: #e06a68;
+  --wave-6-low: #b93348;
+  --wave-edge: rgb(255 196 184 / 0.2);
   color-scheme: dark;
 }
